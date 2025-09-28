@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Economic Development 💰 — IGCSE Geography</title>
+  <style>
+    /* --- Base Variables (from geo.html) --- */
+    :root{
+      --bg:#f4f7fb;
+      --card-shadow: 0 6px 18px rgba(15,23,42,0.08);
+      --accent: #2b6cb0;
+      --text:#1f2937;
+      --muted:#556077;
+      --maxw:1100px;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      transition: background .25s ease, color .25s ease;
+      padding-bottom:40px;
+    }
+    body.dark{
+      --bg:#0f1724;
+      --card-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --accent:#60a5fa;
+      --text:#e6eef8;
+      --muted:#9fb5d6;
+    }
+
+    /* --- Header (from geo.html) --- */
+    header{
+      max-width:var(--maxw);
+      margin:18px auto;
+      padding:18px 20px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .brand h1{
+      margin:0;
+      font-size:1.25rem;
+      letter-spacing: -0.2px;
+    }
+    nav.toplinks a{ /* Simplified for sub-page, only 'Back to Topics' */
+      margin-left:12px;
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+    }
+    nav.toplinks a.active{ color:var(--accent); text-decoration:underline; }
+
+    .theme-toggle{
+      padding:8px 12px;
+      border-radius:10px;
+      border:none;
+      background:#fff;
+      color:var(--accent);
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .theme-toggle{
+      background: rgba(255,255,255,0.04);
+      color: var(--accent);
+    }
+
+    /* --- Main Container (from geo.html) --- */
+    main.container{
+      max-width:var(--maxw);
+      margin: 12px auto;
+      padding: 0 20px;
+    }
+
+    /* --- Intro (from geo.html) --- */
+    .intro{
+      background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));
+      border-radius:14px;
+      padding:18px;
+      box-shadow: var(--card-shadow);
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    body.dark .intro{ background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03)); }
+
+    .intro .left { flex:1; }
+    .intro h2{ margin:0 0 6px 0; font-size:1.25rem; }
+    .intro p{ margin:0; color:var(--muted); }
+
+    /* --- Card styling (from geo.html, with specific topic color) --- */
+    .topic-card{
+      border-radius:12px;
+      padding:18px; /* Slightly more padding for content cards */
+      margin: 14px 0;
+      box-shadow: var(--card-shadow);
+      transition: transform .18s ease, box-shadow .18s ease;
+      text-decoration:none;
+    }
+    .topic-card:hover{ transform: translateY(-6px); box-shadow: 0 16px 30px rgba(2,6,23,0.08); }
+
+    .topic-card h3, .topic-card h4{ margin:0 0 10px 0; font-size:1.1rem; }
+    .topic-card h4 { font-size: 1rem; margin-top: 15px; }
+    .topic-card p, .topic-card ul{ margin:0 0 8px 0; font-size:0.95rem; line-height:1.6; color: rgba(0,0,0,0.7); }
+    .topic-card ul { padding-left: 20px; }
+    .topic-card li { margin-bottom: 4px; }
+    .topic-card strong { color: rgba(0,0,0,0.85); }
+
+
+    /* --- Specific color for Economic Development (from geo.html) --- */
+    .economic-topic {
+        background: linear-gradient(135deg,#b7f0c9,#6ee7b7); /* Light mode */
+        color:#111;
+    }
+    body.dark .economic-topic {
+        background: linear-gradient(135deg,#1b6b4b,#2bb07a); /* Dark mode */
+        color:var(--text); /* Use --text for dark mode content */
+    }
+    /* Ensure text within dark mode cards is readable */
+    body.dark .topic-card p, body.dark .topic-card ul, body.dark .topic-card strong {
+        color: var(--text);
+    }
+
+    .icon { font-size: 1.5rem; margin-right: 8px; vertical-align: middle; }
+
+
+    /* Exam tip style (matching Maths/Geo main) */
+    .exam-tip {
+      background: rgba(0,0,0,0.05); /* Slightly transparent background */
+      border-left: 4px solid var(--accent); /* Accent color border */
+      padding: 10px 15px;
+      margin-top: 15px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: var(--muted);
+    }
+    body.dark .exam-tip {
+      background: rgba(255,255,255,0.05);
+      border-left-color: var(--accent);
+      color: var(--muted);
+    }
+
+    /* --- Progress Check (from geo.html) --- */
+    .progress{
+      margin-top:28px; /* Slightly more space */
+      padding:18px; /* Slightly more padding */
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.9));
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .progress{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04)); }
+
+    .progress label{ display:block; margin-top:10px; font-weight:700; }
+    .progress input[type="text"]{ width:100%; padding:8px; border-radius:8px; border:1px solid rgba(0,0,0,0.12); margin-top:6px; }
+    body.dark .progress input[type="text"]{ border-color: rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); color:var(--text); }
+
+    .progress button{
+      margin-top:12px;
+      padding:10px 14px;
+      border-radius:9px;
+      border:none;
+      background:var(--accent);
+      color:white;
+      cursor:pointer;
+      font-weight:800;
+    }
+    .progress button:hover { opacity: 0.9; }
+    .feedback{ margin-top:10px; font-weight:700; }
+
+    /* --- Footer (from geo.html) --- */
+    footer{
+      max-width:var(--maxw);
+      margin:28px auto 60px;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* small screen tweaks */
+    @media (max-width:520px){
+      .intro{ flex-direction:column; text-align:center; gap:8px;}
+      .theme-toggle { position:static; margin-top:6px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div style="font-size:22px">🌍</div>
+      <div>
+        <h1>IGCSE Geography</h1>
+        <div style="font-size:0.85rem; color:var(--muted)">Clear topic guides • exam tips • progress checks</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <nav class="toplinks">
+        <a href="geo.html">Back to Topics</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="left">
+        <h2 id="intro-title">Economic Development — Detailed Topic</h2>
+        <p>Explore the indicators, strategies, and challenges of economic development and sustainability.</p>
+      </div>
+      <div style="text-align:right; min-width:140px;">
+        <div style="font-weight:800; color:var(--muted)">Topic</div>
+        <div style="font-weight:700; font-size:0.95rem;">Economic Development</div>
+      </div>
+    </section>
+
+    <div class="topic-card economic-topic">
+      <h3>1. What is Economic Development?</h3>
+      <p><strong>Economic Development</strong> refers to the sustained growth of real national income and the improvement of living standards, health, and quality of life for a country's population. It's not just about wealth, but also about access to essential services, education, infrastructure, and overall well-being.</p>
+      <ul>
+        <li>It involves moving from lower-income, often agriculturally-based economies, to higher-income, industrial and service-based economies.</li>
+        <li>It implies a reduction in poverty and inequality, and increased opportunities for citizens.</li>
+      </ul>
+    </div>
+
+    <div class="topic-card economic-topic">
+      <h3>2. <span class="icon">📊</span>Indicators of Development</h3>
+      <p>Development is measured using various indicators, which can be grouped into economic, social, and demographic categories.</p>
+      <h4>Economic Indicators:</h4>
+      <ul>
+        <li><strong>Gross Domestic Product (GDP) per capita:</strong> Total value of goods and services produced in a country in a year, divided by its population.</li>
+        <li><strong>Gross National Income (GNI) per capita:</strong> Similar to GDP, but includes income from abroad.</li>
+        <li><strong>Employment Structure:</strong> The proportion of the workforce employed in different sectors:
+          <ul>
+            <li><strong>Primary Sector:</strong> Raw materials (agriculture, fishing, mining).</li>
+            <li><strong>Secondary Sector:</strong> Manufacturing and industry.</li>
+            <li><strong>Tertiary Sector:</strong> Services (retail, healthcare, education, tourism).</li>
+            <li><strong>Quaternary Sector:</strong> Information and research.</li>
+          </ul>
+        </li>
+      </ul>
+      <h4>Social Indicators:</h4>
+      <ul>
+        <li><strong>Literacy Rate / Education Levels:</strong> Percentage of adults who can read and write; school enrolment rates.</li>
+        <li><strong>Life Expectancy:</strong> The average number of years a person is expected to live from birth.</li>
+        <li><strong>Healthcare Access:</strong> Number of doctors per 1000 people, access to medicines.</li>
+        <li><strong>Access to Clean Water & Sanitation:</strong> Percentage of population with access to safe drinking water and adequate sanitation facilities.</li>
+      </ul>
+      <h4>Demographic Indicators:</h4>
+      <ul>
+        <li><strong>Infant Mortality Rate (IMR):</strong> Number of deaths of infants under one year old per 1,000 live births. (Lower IMR indicates better healthcare and nutrition).</li>
+        <li><strong>Birth Rate & Death Rate:</strong> Indicate population growth and health status.</li>
+      </ul>
+      <div class="exam-tip">Exam tip: When comparing development levels, it's best to use a combination of economic, social, and demographic indicators to give a holistic picture. Relying on just one can be misleading.</div>
+    </div>
+
+    <div class="topic-card economic-topic">
+      <h3>3. <span class="icon">💡</span>Strategies for Development</h3>
+      <p>Countries employ various strategies to promote economic development, often a mix of internal policies and international cooperation.</p>
+      <ul>
+        <li><strong>Trade:</strong>
+          <ul>
+            <li><strong>Export-led Growth:</strong> Focusing on producing goods and services for export to earn foreign currency.</li>
+            <li><strong>Fair Trade:</strong> Ensuring producers in LEDCs receive a fair price for their goods.</li>
+          </ul>
+        </li>
+        <li><strong>Aid:</strong>
+          <ul>
+            <li><strong>International Aid:</strong> Financial or technical assistance from wealthier countries or international organisations. Can be grants (donations) or loans.</li>
+            <li>Used for infrastructure (roads, power), healthcare, education, or emergency relief.</li>
+          </ul>
+        </li>
+        <li><strong>Investment:</strong>
+          <ul>
+            <li><strong>Foreign Direct Investment (FDI):</strong> Investments made by foreign companies (Transnational Corporations - TNCs) into a country's economy (e.g., building factories, offices).</li>
+            <li>Can bring jobs, technology, and skills.</li>
+          </ul>
+        </li>
+        <li><strong>Industrialization:</strong>
+          <ul>
+            <li>Shifting from a primary-based economy to secondary (manufacturing) industries. Often seen as a key step in development.</li>
+          </ul>
+        </li>
+        <li><strong>Tourism:</strong>
+          <ul>
+            <li>Developing natural and cultural attractions to draw tourists, generating income and jobs.</li>
+            <li>Can be a volatile industry, susceptible to global events.</li>
+          </ul>
+        </li>
+        <li><strong>Technology & Innovation:</strong>
+          <ul>
+            <li>Investing in Information and Communication Technology (ICT), research, and education to boost productivity and diversify the economy.</li>
+          </ul>
+        </li>
+        <li><strong>Microfinance:</strong> Providing small loans to poor entrepreneurs who cannot access traditional banking services, enabling them to start or expand businesses.</li>
+      </ul>
+      <div class="exam-tip">Exam tip: For each strategy, consider both its potential benefits and drawbacks. For example, aid can lead to dependency, and TNCs might exploit local labour or resources.</div>
+    </div>
+
+    <div class="topic-card economic-topic">
+      <h3>4. <span class="icon">🌱</span>Sustainable Development</h3>
+      <p>Sustainable development is crucial for long-term well-being. It means meeting the needs of the present without compromising the ability of future generations to meet their own needs.</p>
+      <h4>Key Principles:</h4>
+      <ul>
+        <li>Balancing economic growth with environmental protection.</li>
+        <li>Ensuring social equity and reducing poverty.</li>
+        <li>Prudent use of natural resources.</li>
+      </ul>
+      <h4>Strategies for Sustainable Development:</h4>
+      <ul>
+        <li><strong>Renewable Energy Projects:</strong> Investing in solar, wind, hydro, and geothermal power to reduce reliance on fossil fuels.</li>
+        <li><strong>Sustainable Agriculture:</strong> Practices like organic farming, crop rotation, water-efficient irrigation, and reducing pesticide use to protect soil and biodiversity.</li>
+        <li><strong>Eco-tourism:</strong> Tourism that minimises environmental impact and benefits local communities.</li>
+        <li><strong>Waste Management & Recycling:</strong> Implementing systems to reduce, reuse, and recycle waste.</li>
+        <li><strong>Education & Empowerment:</strong> Investing in education, particularly for women and girls, and empowering local communities to manage their resources.</li>
+        <li><strong>Conservation:</strong> Protecting natural habitats and biodiversity.</li>
+      </ul>
+      <div class="exam-tip">Exam tip: Link economic development strategies with their social and environmental impacts. For example, how can industrialisation be made more sustainable? Or how can tourism be developed without harming local ecosystems?</div>
+    </div>
+
+    <section class="progress" aria-labelledby="progress-title">
+      <h3 id="progress-title">Quick Progress Check — Economic Development</h3>
+      <p>Identify one economic indicator and one social indicator used to measure development.</p>
+
+      <label for="econInd">Economic Indicator (e.g., GDP per capita)</label>
+      <input type="text" id="econInd" placeholder="Your economic indicator">
+
+      <label for="socialInd">Social Indicator (e.g., Life Expectancy)</label>
+      <input type="text" id="socialInd" placeholder="Your social indicator">
+
+      <button id="checkBtn">Check Answers</button>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2025 SaveMyLife — IGCSE Geography | Economic Development.
+  </footer>
+
+  <script>
+    // Theme persistence across pages using localStorage (Adapted for the new structure)
+    const themeToggle = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('sml_theme');
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.body.classList.add('dark');
+        themeToggle.textContent = '☀️'; // Sun icon for dark mode
+      } else {
+        document.body.classList.remove('dark');
+        themeToggle.textContent = '🌙'; // Moon icon for light mode
+      }
+    }
+
+    // Initialize
+    if (saved === 'dark') applyTheme('dark');
+    else applyTheme('light');
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      localStorage.setItem('sml_theme', isDark ? 'dark' : 'light');
+      applyTheme(isDark ? 'dark' : 'light');
+    });
+
+
+    // Progress Check Logic for Economic Development (Adapted for the new structure)
+    document.getElementById('checkBtn').addEventListener('click', () => {
+      const econInd = document.getElementById('econInd').value.trim().toLowerCase();
+      const socialInd = document.getElementById('socialInd').value.trim().toLowerCase();
+      const feedbackEl = document.getElementById('feedback');
+
+      const validEcon = ['gdp per capita', 'gni per capita', 'employment structure', 'poverty rate'];
+      const validSocial = ['literacy rate', 'life expectancy', 'healthcare access', 'access to clean water', 'infant mortality rate', 'education levels', 'human development index'];
+
+      let econCorrect = validEcon.some(indicator => econInd.includes(indicator));
+      let socialCorrect = validSocial.some(indicator => socialInd.includes(indicator));
+
+      if (econInd.length < 3 || socialInd.length < 3) {
+        feedbackEl.textContent = 'Please provide a clear answer for both indicators.';
+        feedbackEl.style.color = '#d9480f';
+      } else if (econCorrect && socialCorrect) {
+        feedbackEl.textContent = '✅ Correct! You identified both an economic and a social indicator.';
+        feedbackEl.style.color = '#16a34a';
+      } else if (econCorrect) {
+        feedbackEl.textContent = '❌ You correctly identified an economic indicator, but check your social indicator. (Examples: Literacy Rate, Life Expectancy)';
+        feedbackEl.style.color = '#dc2626';
+      } else if (socialCorrect) {
+        feedbackEl.textContent = '❌ You correctly identified a social indicator, but check your economic indicator. (Examples: GDP per capita, GNI per capita)';
+        feedbackEl.style.color = '#dc2626';
+      } else {
+        feedbackEl.textContent = '❌ Both indicators need review. Think about different aspects of development.';
+        feedbackEl.style.color = '#dc2626';
+      }
+    });
+  </script>
+</body>
+</html>

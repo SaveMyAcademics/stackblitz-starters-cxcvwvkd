@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IGCSE Mathematics — Topics</title>
+  <style>
+    /* --- Base Variables --- */
+    :root{
+      --bg:#f4f7fb;
+      --card-shadow: 0 6px 18px rgba(15,23,42,0.08);
+      --accent: #e53e3e; /* Defaulting to Maths accent */
+      --text:#1f2937;
+      --muted:#556077;
+      --maxw:1100px;
+
+      /* Subject-specific accents */
+      --geo-accent: #2b6cb0; /* Blue */
+      --chem-accent: #28a745; /* Green */
+      --bio-accent: #6c42f0; /* Purple */
+      --phys-accent: #f0a500; /* Orange */
+      --maths-accent: #e53e3e; /* Red */
+      --english-accent: #008080; /* Teal */
+
+      --geo-accent-dark: #60a5fa;
+      --chem-accent-dark: #6be082;
+      --bio-accent-dark: #a182f0;
+      --phys-accent-dark: #f0c54d;
+      --maths-accent-dark: #ff6b6b;
+      --english-accent-dark: #00a0a0;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      transition: background .25s ease, color .25s ease;
+      padding-bottom:40px;
+    }
+    body.dark{
+      --bg:#0f1724;
+      --card-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --accent:var(--maths-accent-dark); /* Use dark maths accent */
+      --text:#e6eef8;
+      --muted:#9fb5d6;
+    }
+
+    /* --- Header --- */
+    header{
+      max-width:var(--maxw);
+      margin:18px auto;
+      padding:18px 20px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .brand h1{
+      margin:0;
+      font-size:1.25rem;
+      letter-spacing: -0.2px;
+    }
+    nav.toplinks a{
+      margin-left:12px;
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      padding-bottom: 2px; /* For underline */
+    }
+    nav.toplinks a.active{ 
+      color:var(--accent); 
+      text-decoration:underline; 
+      text-decoration-color: var(--accent);
+      text-underline-offset: 4px;
+    }
+    /* Specific active link colors for each subject */
+    body.dark nav.toplinks a.geo.active { color: var(--geo-accent-dark); text-decoration-color: var(--geo-accent-dark); }
+    body.dark nav.toplinks a.chem.active { color: var(--chem-accent-dark); text-decoration-color: var(--chem-accent-dark); }
+    body.dark nav.toplinks a.bio.active { color: var(--bio-accent-dark); text-decoration-color: var(--bio-accent-dark); }
+    body.dark nav.toplinks a.phys.active { color: var(--phys-accent-dark); text-decoration-color: var(--phys-accent-dark); }
+    body.dark nav.toplinks a.math.active { color: var(--maths-accent-dark); text-decoration-color: var(--maths-accent-dark); }
+    body.dark nav.toplinks a.eng.active { color: var(--english-accent-dark); text-decoration-color: var(--english-accent-dark); }
+
+    nav.toplinks a.geo.active { color: var(--geo-accent); text-decoration-color: var(--geo-accent); }
+    nav.toplinks a.chem.active { color: var(--chem-accent); text-decoration-color: var(--chem-accent); }
+    nav.toplinks a.bio.active { color: var(--bio-accent); text-decoration-color: var(--bio-accent); }
+    nav.toplinks a.phys.active { color: var(--phys-accent); text-decoration-color: var(--phys-accent); }
+    nav.toplinks a.math.active { color: var(--maths-accent); text-decoration-color: var(--maths-accent); }
+    nav.toplinks a.eng.active { color: var(--english-accent); text-decoration-color: var(--english-accent); }
+
+    .theme-toggle{
+      padding:8px 12px;
+      border-radius:10px;
+      border:none;
+      background:#fff;
+      color:var(--accent);
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .theme-toggle{
+      background: rgba(255,255,255,0.04);
+      color: var(--accent);
+    }
+
+    /* --- Main Container --- */
+    main.container{
+      max-width:var(--maxw);
+      margin: 12px auto;
+      padding: 0 20px;
+    }
+
+    /* --- Intro --- */
+    .intro{
+      background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));
+      border-radius:14px;
+      padding:18px;
+      box-shadow: var(--card-shadow);
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    body.dark .intro{ background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03)); }
+
+    .intro .left { flex:1; }
+    .intro h2{ margin:0 0 6px 0; font-size:1.25rem; }
+    .intro p{ margin:0; color:var(--muted); }
+
+    /* --- Topic Cards Grid --- */
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .card{
+      border-radius:12px;
+      padding:14px;
+      color:#111; /* Default text color for light mode cards */
+      min-height:120px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      box-shadow: var(--card-shadow);
+      transition: transform .18s ease, box-shadow .18s ease;
+      text-decoration:none;
+    }
+    .card:hover{ transform: translateY(-6px); box-shadow: 0 16px 30px rgba(2,6,23,0.08); }
+
+    .card h3{ margin:0 0 6px 0; font-size:1.05rem; }
+    .card p{ margin:0; font-size:0.92rem; color: rgba(0,0,0,0.6); }
+
+    /* Maths-specific colors (adapted to the new style) */
+    .maths-card-1 { background: linear-gradient(135deg,#ffd6d6,#ffb1b1); } /* Number - Red Light */
+    .maths-card-2 { background: linear-gradient(135deg,#ffe8a3,#ffd166); } /* Algebra - Yellow Light */
+    .maths-card-3 { background: linear-gradient(135deg,#c5f7ff,#90e0ef); } /* Coords - Aqua Light */
+    .maths-card-4 { background: linear-gradient(135deg,#b7f0c9,#6ee7b7); } /* Geometry - Green Light */
+    .maths-card-5 { background: linear-gradient(135deg,#cfe3ff,#9ec5ff); } /* Mensuration - Blue Light */
+    .maths-card-6 { background: linear-gradient(135deg,#e6d4ff,#c4a6ff); } /* Transform - Purple Light */
+    .maths-card-7 { background: linear-gradient(135deg,#ffd1fc,#ff9bd6); } /* Stats - Pink Light */
+    .maths-card-8 { background: linear-gradient(135deg,#dff7e2,#b6f2c3); } /* Probability - Light Green */
+
+    /* Dark mode for topic colours */
+    body.dark .maths-card-1 { background: linear-gradient(135deg,#7b2b2b,#b84242); } /* Dark Red */
+    body.dark .maths-card-2 { background: linear-gradient(135deg,#6a5b23,#a07c21); } /* Dark Yellow */
+    body.dark .maths-card-3 { background: linear-gradient(135deg,#1b6b79,#3aa0b3); } /* Dark Aqua */
+    body.dark .maths-card-4 { background: linear-gradient(135deg,#1b6b4b,#2bb07a); } /* Dark Green */
+    body.dark .maths-card-5 { background: linear-gradient(135deg,#1e4a78,#2b6fb5); } /* Dark Blue */
+    body.dark .maths-card-6 { background: linear-gradient(135deg,#5a3b8e,#8158c5); } /* Dark Purple */
+    body.dark .maths-card-7 { background: linear-gradient(135deg,#7a2b4d,#b03a6b); } /* Dark Pink */
+    body.dark .maths-card-8 { background: linear-gradient(135deg,#2d6b2f,#3fa64a); } /* Dark Light Green */
+
+    .card .go {
+      margin-top:12px;
+      display:inline-block;
+      padding:8px 10px;
+      border-radius:8px;
+      background:rgba(0,0,0,0.08);
+      color:inherit;
+      text-decoration:none;
+      font-weight:700;
+    }
+    .card .go:hover{ filter:brightness(.95) }
+
+    body.dark .card { color:var(--text); }
+    body.dark .card p { color:var(--text); }
+    body.dark .card .go { background: rgba(255,255,255,0.08); }
+
+    /* --- Progress Check (optional for topics overview page, but kept for consistency if you want one) --- */
+    .progress{
+      margin-top:22px;
+      padding:14px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.9));
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .progress{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04)); }
+
+    .progress label{ display:block; margin-top:10px; font-weight:700; }
+    .progress input[type="text"]{ width:100%; padding:8px; border-radius:8px; border:1px solid rgba(0,0,0,0.12); margin-top:6px; }
+    body.dark .progress input[type="text"]{ border-color: rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); color:var(--text); }
+
+    .progress button{
+      margin-top:12px;
+      padding:10px 14px;
+      border-radius:9px;
+      border:none;
+      background:var(--accent);
+      color:white;
+      cursor:pointer;
+      font-weight:800;
+    }
+    body.dark .progress button { background: var(--maths-accent-dark); } /* Use specific dark accent for button */
+    .progress button:hover { opacity: 0.9; }
+    .feedback{ margin-top:10px; font-weight:700; }
+
+    /* small screen tweaks */
+    @media (max-width:520px){
+      .intro{ flex-direction:column; text-align:center; gap:8px;}
+      .theme-toggle { position:static; margin-top:6px; }
+      .cards { grid-template-columns: 1fr; } /* Stack cards on small screens */
+    }
+
+    footer{
+      max-width:var(--maxw);
+      margin:28px auto 60px;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div style="font-size:22px">📐</div> <!-- Changed icon for Maths -->
+      <div>
+        <h1>IGCSE Mathematics</h1>
+        <div style="font-size:0.85rem; color:var(--muted)">Clear topic guides • exam tips • progress checks</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <nav class="toplinks">
+        <a href="index.html">Home</a>
+        <a href="geo.html" class="geo">Geography</a>
+        <a href="chem.html" class="chem">Chemistry</a>
+        <a href="bio.html" class="bio">Biology</a>
+        <a href="physics.html" class="phys">Physics</a>
+        <a href="maths.html" class="active math" aria-current="page">Maths</a>
+        <a href="english.html" class="eng">English</a> <!-- Added English for consistency -->
+      </nav>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="left">
+        <h2 id="intro-title">Mathematics — Topic Overview</h2>
+        <p>Click a topic to open a full page with clear explanations, worked examples, exam tips and a progress check question.</p>
+      </div>
+      <div style="text-align:right; min-width:140px;">
+        <div style="font-weight:800; color:var(--muted)">Levels</div>
+        <div style="font-weight:700; font-size:0.95rem;">Core & Extended</div>
+      </div>
+    </section>
+
+    <section class="cards" aria-label="Maths topics">
+      <a class="card maths-card-1" href="maths_number.html">
+        <div>
+          <h3>Number</h3>
+          <p>Types of numbers, primes, HCF/LCM, fractions, decimals, percentages, interest & conversions.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+
+      <a class="card maths-card-2" href="maths_algebra.html">
+        <div>
+          <h3>Algebra & Graphs</h3>
+          <p>Simplifying expressions, equations, simultaneous eqns, quadratics, inequalities and function basics.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+
+      <a class="card maths-card-3" href="maths_coordinate.html">
+        <div>
+          <h3>Coordinate Geometry</h3>
+          <p>Cartesian plane, equations of a line, gradient, intercepts and interpreting graphs.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+
+      <a class="card maths-card-4" href="maths_geometry.html">
+        <div>
+          <h3>Geometry & Trigonometry</h3>
+          <p>Angles, circle theorems, Pythagoras, trig ratios, sine & cosine rules (Extended).</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+
+      <a class="card maths-card-5" href="maths_mensuration.html">
+        <div>
+          <h3>Mensuration</h3>
+          <p>Area, perimeter, circumference, surface area & volume of 2D & 3D shapes, compound solids.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+
+      <a class="card maths-card-6" href="maths_transform.html">
+        <div>
+          <h3>Transformations & Vectors</h3>
+          <p>Reflection, rotation, translation, enlargement; vector basics and operations (Extended).</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+
+      <a class="card maths-card-7" href="maths_statistics.html">
+        <div>
+          <h3>Statistics</h3>
+          <p>Data collection, charts, averages, dispersion, line of best fit and interpretation.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+
+      <a class="card maths-card-8" href="maths_probability.html">
+        <div>
+          <h3>Probability</h3>
+          <p>Basic probability, sample spaces, Venns, two-way tables and tree diagrams (Extended).</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+    </section>
+
+    <section class="progress" aria-labelledby="progress-title">
+      <h3 id="progress-title">Quick Progress Check — Number</h3>
+      <p>Calculate the annual percentage growth rate: A population grows from 100 to 108 in one year. What is the % growth (1 decimal place)?</p>
+
+      <label for="ans">Your answer (%)</label>
+      <input id="ans" type="text" placeholder="e.g. 8.0">
+
+      <button id="checkBtn" onclick="checkOverviewProgress()">Check answer</button> <!-- Added onclick -->
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 IGCSE Maths Guide. All rights reserved.</p> <!-- Updated copyright year -->
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    // Use 'theme' as the localStorage key for consistency across all pages
+    const currentTheme = localStorage.getItem('theme') || 'light'; 
+    if (currentTheme === 'dark') {
+      body.classList.add('dark');
+      themeToggle.textContent = '☀️';
+    } else {
+      themeToggle.textContent = '🌙';
+    }
+    themeToggle.addEventListener('click', () => {
+      if (body.classList.contains('dark')) {
+        body.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+        themeToggle.textContent = '🌙';
+      } else {
+        body.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        themeToggle.textContent = '☀️';
+      }
+    });
+
+    // Renamed function for consistency with other pages, adapted for Maths logic
+    function checkOverviewProgress() {
+      const input = document.getElementById('ans').value.trim();
+      const feedbackEl = document.getElementById('feedback');
+
+      const parsed = parseFloat(input.replace(',', '.'));
+      if (isNaN(parsed)) {
+        feedbackEl.textContent = 'Please enter a number, e.g. 8.0';
+        feedbackEl.style.color = 'red'; // Changed to direct red for consistency
+        return;
+      }
+
+      const correct = 8.0;
+      const diff = Math.abs(parsed - correct);
+
+      if (diff <= 0.2) {
+        feedbackEl.textContent = '✅ Correct — the growth is 8.0%. Good job!';
+        feedbackEl.style.color = 'green'; // Changed to direct green for consistency
+      } else {
+        feedbackEl.textContent = '❌ Not quite. The correct answer is 8.0% ( (108-100)/100 × 100 ).';
+        feedbackEl.style.color = 'red'; // Changed to direct red for consistency
+      }
+    }
+  </script>
+</body>
+</html>

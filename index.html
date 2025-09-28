@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gradr - Ignite Your Learning Journey!</title>
+  
+  <!-- Google Fonts for Poppins & Playfair Display -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  
+  <style>
+    /* Basic Reset & Body styles */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #f0f8ff, #e6e6fa); /* Light, inviting gradient */
+      color: #333;
+      transition: background 0.5s ease-in-out, color 0.3s;
+    }
+
+    /* Dark theme styles */
+    body.dark-theme {
+      background: linear-gradient(135deg, #1a1a2e, #16213e); /* Deep, cosmic gradient */
+      color: #e0e0e0;
+    }
+
+    /* Navbar styles */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent white */
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px); /* Frosted glass effect */
+    }
+    body.dark-theme .navbar {
+      background-color: rgba(28, 28, 48, 0.9);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8em;
+      font-weight: 700;
+      color: #6a0572; /* Vibrant purple */
+      display: flex;
+      align-items: center;
+    }
+    body.dark-theme .brand {
+      color: #9d57d7; /* Lighter purple for dark theme */
+    }
+    .brand i {
+      margin-right: 8px;
+      color: #ff6f61; /* Coral accent */
+    }
+    body.dark-theme .brand i {
+      color: #ff9a8d;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      font-weight: 600;
+      padding: 5px 0;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 3px;
+      background-color: #ff6f61; /* Coral accent */
+      left: 0;
+      bottom: -5px;
+      transition: width 0.3s ease;
+    }
+    body.dark-theme .nav-links a::after {
+      background-color: #ff9a8d;
+    }
+    .nav-links a:hover {
+      color: #ff6f61; /* Coral hover */
+    }
+    body.dark-theme .nav-links a:hover {
+      color: #ff9a8d;
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-controls button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-left: 15px;
+      font-size: 1.4em;
+      color: #6a0572; /* Vibrant purple */
+      transition: transform 0.2s ease, color 0.3s ease;
+    }
+    body.dark-theme .nav-controls button {
+      color: #9d57d7;
+    }
+    .nav-controls button:hover {
+      transform: scale(1.1);
+      color: #ff6f61; /* Coral hover */
+    }
+    body.dark-theme .nav-controls button:hover {
+      color: #ff9a8d;
+    }
+
+    /* Hero styles */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 80px 20px;
+      background: linear-gradient(45deg, #ffc3a0 0%, #ff6f61 100%); /* Warm, inviting gradient */
+      color: #fff;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    body.dark-theme .hero {
+      background: linear-gradient(45deg, #331f4a 0%, #1a0f2b 100%); /* Deep, rich gradient */
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="30" fill="%23ffffff" fill-opacity="0.1" /></svg>'); /* Subtle pattern */
+      background-size: 200px;
+      opacity: 0.2;
+      animation: hero-pattern-move 60s linear infinite;
+    }
+
+    @keyframes hero-pattern-move {
+      0% { background-position: 0 0; }
+      100% { background-position: 2000px 2000px; }
+    }
+
+    .hero-content {
+      max-width: 800px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5em;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+    .hero p {
+      font-size: 1.3em;
+      margin-bottom: 30px;
+    }
+    .emoji {
+      animation: bounce 1.5s infinite;
+      display: inline-block;
+    }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-15px); }
+      60% { transform: translateY(-7px); }
+    }
+
+    .streak {
+      font-size: 1.1em;
+      margin-top: 25px;
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 10px 20px;
+      border-radius: 25px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .streak i {
+      color: #ffd700; /* Gold */
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    #streak-count {
+      font-weight: 700;
+      font-size: 1.2em;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 35px;
+      margin-top: 30px;
+      border: none;
+      border-radius: 50px; /* Pill shape */
+      background-color: #6a0572; /* Vibrant purple */
+      color: #fff;
+      cursor: pointer;
+      font-size: 1.1em;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    body.dark-theme .btn {
+      background-color: #9d57d7;
+    }
+    .btn:hover {
+      background-color: #ff6f61; /* Coral hover */
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    body.dark-theme .btn:hover {
+      background-color: #ff9a8d;
+    }
+
+    /* Container & subjects */
+    .container {
+      padding: 50px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8em;
+      color: #6a0572; /* Vibrant purple */
+      position: relative;
+    }
+    body.dark-theme .section-title {
+      color: #9d57d7;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(to right, #ff6f61, #6a0572); /* Gradient underline */
+      margin: 15px auto 0;
+      border-radius: 2px;
+    }
+    body.dark-theme .section-title::after {
+      background: linear-gradient(to right, #ff9a8d, #9d57d7);
+    }
+
+    .cards-grid {
+      display: grid;
+      gap: 30px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Larger cards */
+    }
+
+    .interactive-card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px; /* Softer edges */
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    body.dark-theme .interactive-card {
+      background: #2a2a4a;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+    .interactive-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+      transform: rotate(45deg);
+      transition: opacity 0.4s ease;
+      opacity: 0;
+    }
+    body.dark-theme .interactive-card::before {
+      background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 70%);
+    }
+
+    .interactive-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      background: #fdf2f0; /* Subtle hover background */
+    }
+    body.dark-theme .interactive-card:hover {
+      background: #3e3e60;
+    }
+    .interactive-card:hover::before {
+      opacity: 1;
+      animation: shine 1s forwards;
+    }
+
+    @keyframes shine {
+      0% { left: -50%; top: -50%; }
+      100% { left: 100%; top: 100%; }
+    }
+
+    .card-icon {
+      font-size: 3.5em; /* Larger icons */
+      margin-bottom: 20px;
+      color: #ff6f61; /* Coral */
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+    body.dark-theme .card-icon {
+      color: #ff9a8d;
+    }
+    .interactive-card:hover .card-icon {
+      color: #6a0572; /* Purple on hover */
+      transform: scale(1.1) rotate(5deg);
+    }
+    body.dark-theme .interactive-card:hover .card-icon {
+      color: #9d57d7;
+    }
+
+    .interactive-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8em;
+      margin-bottom: 10px;
+      color: #6a0572; /* Vibrant purple */
+    }
+    body.dark-theme .interactive-card h3 {
+      color: #9d57d7;
+    }
+    .interactive-card p {
+      font-size: 1em;
+      line-height: 1.6;
+      margin-bottom: 15px;
+      color: #555;
+    }
+    body.dark-theme .interactive-card p {
+      color: #bbb;
+    }
+
+    .card-link {
+      font-weight: 600;
+      color: #ff6f61; /* Coral */
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      transition: color 0.3s ease;
+    }
+    body.dark-theme .card-link {
+      color: #ff9a8d;
+    }
+    .interactive-card:hover .card-link {
+      color: #6a0572; /* Purple on hover */
+    }
+    body.dark-theme .interactive-card:hover .card-link {
+      color: #9d57d7;
+    }
+    .card-link i {
+      transition: transform 0.3s ease;
+    }
+    .interactive-card:hover .card-link i {
+      transform: translateX(5px);
+    }
+
+    /* Footer styles */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background-color: #f0f0f0;
+      color: #555;
+      font-size: 0.95em;
+      margin-top: 50px;
+    }
+    body.dark-theme footer {
+      background-color: #1c1c2e;
+      color: #aaa;
+    }
+    footer p {
+        margin: 0;
+    }
+    footer .emoji {
+        font-size: 1.2em;
+        vertical-align: middle;
+    }
+
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="brand">
+      <i class="fas fa-rocket"></i> Gradr
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="geo.html">Geography</a></li>
+      <li><a href="chem.html">Chemistry</a></li>
+      <li><a href="bio.html">Biology</a></li>
+      <li><a href="physics.html">Physics</a></li>
+      <li><a href="maths.html">Maths</a></li>
+      <li><a href="english.html">English</a></li>
+    </ul>
+    <div class="nav-controls">
+      <!-- Theme toggle -->
+      <button class="theme-toggle" aria-label="Toggle dark/light theme">
+        <i class="fas fa-sun"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero section -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Ready for takeoff? Make every study session count! <span class="emoji">🚀</span></h1>
+      <p>Embark on an exciting IGCSE learning adventure with vibrant topics, insightful progress tracking, and inspiring resources.</p>
+      <div class="streak">
+        <i class="fas fa-fire-alt"></i> Your current weekly study streak: <span id="streak-count">0</span> days
+      </div>
+      <!-- Button linking to subjects -->
+      <a href="#subjects" class="btn btn-primary cta-button">Ignite Your Learning!</a>
+    </div>
+  </header>
+
+  <!-- Subjects section with id for scroll -->
+  <main class="container" id="subjects">
+    <h2 class="section-title">Explore a Universe of Knowledge 🌟</h2>
+    <div class="cards-grid">
+      <a href="geo.html" class="card geo-card interactive-card">
+        <div class="card-icon"><i class="fas fa-earth-africa"></i></div>
+        <h3>Geography</h3>
+        <p>Uncover the mysteries of our planet, from landscapes to human impact. Interactive maps await!</p>
+        <span class="card-link">Start Your Geo-Quest <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a href="chem.html" class="card chem-card interactive-card">
+        <div class="card-icon"><i class="fas fa-flask"></i></div>
+        <h3>Chemistry</h3>
+        <p>Dive into the atomic world! Explore reactions, the periodic table, and chemical wonders.</p>
+        <span class="card-link">Experiment with Chemistry <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a href="bio.html" class="card bio-card interactive-card">
+        <div class="card-icon"><i class="fas fa-microscope"></i></div>
+        <h3>Biology</h3>
+        <p>Journey through life's intricate systems – cells, genetics, ecosystems, and human biology.</p>
+        <span class="card-link">Discover Biology's Secrets <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a href="physics.html" class="card physics-card interactive-card">
+        <div class="card-icon"><i class="fas fa-bolt"></i></div>
+        <h3>Physics</h3>
+        <p>Grasp the fundamental laws of the universe: forces, energy, light, and mind-bending concepts.</p>
+        <span class="card-link">Unleash Physics Power <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a href="maths.html" class="card maths-card interactive-card">
+        <div class="card-icon"><i class="fas fa-square-root-alt"></i></div>
+        <h3>Maths</h3>
+        <p>Conquer numbers and equations! Practice problem-solving, algebra, geometry, and calculus basics.</p>
+        <span class="card-link">Master Maths Challenges <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a href="english.html" class="card english-card interactive-card">
+        <div class="card-icon"><i class="fas fa-feather-alt"></i></div>
+        <h3>English</h3>
+        <p>Refine your writing, elevate your reading, and explore the beauty of literature and language.</p>
+        <span class="card-link">Craft Your English Skills <i class="fas fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Gradr. Fueling Futures, One Subject at a Time! ✨</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Theme toggle logic
+      const themeBtn = document.querySelector('.theme-toggle');
+      const body = document.body;
+      const themeIcon = themeBtn.querySelector('i');
+
+      // Load theme from localStorage
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+        body.classList.add('dark-theme');
+        themeIcon.classList.remove('fa-sun');
+        themeIcon.classList.add('fa-moon');
+      } else {
+        body.classList.remove('dark-theme');
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+      }
+
+      // Toggle theme
+      themeBtn.addEventListener('click', () => {
+        body.classList.toggle('dark-theme');
+        if (body.classList.contains('dark-theme')) {
+          localStorage.setItem('theme', 'dark');
+          themeIcon.classList.remove('fa-sun');
+          themeIcon.classList.add('fa-moon');
+        } else {
+          localStorage.setItem('theme', 'light');
+          themeIcon.classList.remove('fa-moon');
+          themeIcon.classList.add('fa-sun');
+        }
+      });
+
+      // Basic streak counter (can be expanded with more complex logic)
+      const streakCountElement = document.getElementById('streak-count');
+      let streak = parseInt(localStorage.getItem('studyStreak')) || 0;
+      const lastStudyDate = localStorage.getItem('lastStudyDate');
+      const today = new Date().toDateString();
+
+      if (lastStudyDate === today) {
+        // Streak continues, do nothing
+      } else if (new Date(lastStudyDate).setDate(new Date(lastStudyDate).getDate() + 1) === new Date(today).getTime()) {
+        // If yesterday was the last study, increment streak
+        streak++;
+        localStorage.setItem('studyStreak', streak);
+        localStorage.setItem('lastStudyDate', today);
+      } else {
+        // Break in streak, reset
+        streak = 0;
+        localStorage.setItem('studyStreak', streak);
+        localStorage.setItem('lastStudyDate', today);
+      }
+      streakCountElement.textContent = streak;
+
+      // You might want to have a way to "log study" to update the streak.
+      // For now, it just calculates based on last visit.
+    });
+  </script>
+</body>
+</html>

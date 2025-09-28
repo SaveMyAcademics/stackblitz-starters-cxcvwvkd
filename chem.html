@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IGCSE Chemistry — Topics</title>
+  <style>
+    /* --- Base Variables --- */
+    :root{
+      --bg:#f4f7fb;
+      --card-shadow: 0 6px 18px rgba(15,23,42,0.08);
+      --accent: #2b6cb0; /* Adjusted for Chemistry, can be customized */
+      --text:#1f2937;
+      --muted:#556077;
+      --maxw:1100px;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      transition: background .25s ease, color .25s ease;
+      padding-bottom:40px;
+    }
+    body.dark{
+      --bg:#0f1724;
+      --card-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --accent:#60a5fa; /* Adjusted for Chemistry, can be customized */
+      --text:#e6eef8;
+      --muted:#9fb5d6;
+    }
+
+    /* --- Header --- */
+    header{
+      max-width:var(--maxw);
+      margin:18px auto;
+      padding:18px 20px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .brand h1{
+      margin:0;
+      font-size:1.25rem;
+      letter-spacing: -0.2px;
+    }
+    nav.toplinks a{
+      margin-left:12px;
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+    }
+    nav.toplinks a.active{ color:var(--accent); text-decoration:underline; }
+
+    .theme-toggle{
+      padding:8px 12px;
+      border-radius:10px;
+      border:none;
+      background:#fff;
+      color:var(--accent);
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .theme-toggle{
+      background: rgba(255,255,255,0.04);
+      color: var(--accent);
+    }
+
+    /* --- Main Container --- */
+    main.container{
+      max-width:var(--maxw);
+      margin: 12px auto;
+      padding: 0 20px;
+    }
+
+    /* --- Intro --- */
+    .intro{
+      background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));
+      border-radius:14px;
+      padding:18px;
+      box-shadow: var(--card-shadow);
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    body.dark .intro{ background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03)); }
+
+    .intro .left { flex:1; }
+    .intro h2{ margin:0 0 6px 0; font-size:1.25rem; }
+    .intro p{ margin:0; color:var(--muted); }
+
+    /* --- Topic Cards Grid --- */
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .card{
+      border-radius:12px;
+      padding:14px;
+      color:#111; /* Default text color for light mode cards */
+      min-height:120px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      box-shadow: var(--card-shadow);
+      transition: transform .18s ease, box-shadow .18s ease;
+      text-decoration:none;
+    }
+    .card:hover{ transform: translateY(-6px); box-shadow: 0 16px 30px rgba(2,6,23,0.08); }
+
+    .card h3{ margin:0 0 6px 0; font-size:1.05rem; }
+    .card p{ margin:0; font-size:0.92rem; color: rgba(0,0,0,0.6); }
+
+    /* Chemistry Topic colors - matched to original template but adjusted for dark mode */
+    .overview { background: linear-gradient(135deg,#ffe8a3,#ffd166); } /* Light yellow */
+    .atoms { background: linear-gradient(135deg,#c5f7ff,#90e0ef); } /* Light cyan */
+    .elements { background: linear-gradient(135deg,#dff7e2,#b6f2c3); } /* Light green */
+    .compounds { background: linear-gradient(135deg,#ffcccb,#ff9b9a); } /* Light red */
+    .molecules { background: linear-gradient(135deg,#cfe3ff,#9ec5ff); } /* Light blue */
+    .formulae { background: linear-gradient(135deg,#e6d4ff,#c4a6ff); } /* Light purple */
+    .states { background: linear-gradient(135deg,#ffd1fc,#ff9bd6); } /* Light pink */
+
+
+    /* buttons in cards */
+    .card .go {
+      margin-top:12px;
+      display:inline-block;
+      padding:8px 10px;
+      border-radius:8px;
+      background:rgba(0,0,0,0.08);
+      color:inherit; /* Inherit color from the card */
+      text-decoration:none;
+      font-weight:700;
+    }
+    .card .go:hover{ filter:brightness(.95) }
+
+    /* ensure readability in dark mode for card text */
+    body.dark .card { color:var(--text); } /* Text color for dark mode cards */
+    body.dark .card p { color:var(--text); } /* Muted text also becomes main text color in dark mode */
+    body.dark .card .go { background: rgba(255,255,255,0.08); } /* Dark mode button background */
+
+
+    /* Dark mode for topic colours - adapted to match the style of the Maths dark mode */
+    body.dark .overview { background: linear-gradient(135deg,#6a5b23,#a07c21); }
+    body.dark .atoms { background: linear-gradient(135deg,#1b6b79,#3aa0b3); }
+    body.dark .elements { background: linear-gradient(135deg,#2d6b2f,#3fa64a); }
+    body.dark .compounds { background: linear-gradient(135deg,#8e4141,#c45e5e); }
+    body.dark .molecules { background: linear-gradient(135deg,#1e4a78,#2b6fb5); }
+    body.dark .formulae { background: linear-gradient(135deg,#5a3b8e,#8158c5); }
+    body.dark .states { background: linear-gradient(135deg,#7a2b4d,#b03a6b); }
+
+
+    /* --- Progress Check (optional for topics overview page, but kept for consistency if you want one) --- */
+    .progress{
+      margin-top:22px;
+      padding:14px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.9));
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .progress{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04)); }
+
+    .progress label{ display:block; margin-top:10px; font-weight:700; }
+    .progress input[type="text"]{ width:100%; padding:8px; border-radius:8px; border:1px solid rgba(0,0,0,0.12); margin-top:6px; }
+    body.dark .progress input[type="text"]{ border-color: rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); color:var(--text); }
+
+    .progress button{
+      margin-top:12px;
+      padding:10px 14px;
+      border-radius:9px;
+      border:none;
+      background:var(--accent);
+      color:white;
+      cursor:pointer;
+      font-weight:800;
+    }
+    .progress button:hover { opacity: 0.9; }
+    .feedback{ margin-top:10px; font-weight:700; }
+
+    /* --- Footer --- */
+    footer{
+      max-width:var(--maxw);
+      margin:28px auto 60px;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* small screen tweaks */
+    @media (max-width:520px){
+      .intro{ flex-direction:column; text-align:center; gap:8px;}
+      .theme-toggle { position:static; margin-top:6px; }
+      .cards { grid-template-columns: 1fr; } /* Stack cards on small screens */
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div style="font-size:22px">⚗️</div>
+      <div>
+        <h1>IGCSE Chemistry</h1>
+        <div style="font-size:0.85rem; color:var(--muted)">Clear topic guides • exam tips • progress checks</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <nav class="toplinks">
+        <a href="index.html">Home</a>
+        <a href="geo.html">Geography</a>
+        <a href="chem.html" class="active" aria-current="page">Chemistry</a>
+        <a href="bio.html">Biology</a>
+        <a href="physics.html">Physics</a>
+        <a href="math.html">Maths</a>
+        <a href="english.html">English</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="left">
+        <h2 id="intro-title">Chemistry — Topic Overview</h2>
+        <p>Click a topic to open a full page with clear explanations, worked examples, exam tips and a progress check question.</p>
+      </div>
+      <div style="text-align:right; min-width:140px;">
+        <div style="font-weight:800; color:var(--muted)">Levels</div>
+        <div style="font-weight:700; font-size:0.95rem;">Core & Extended</div>
+      </div>
+    </section>
+
+    <section class="cards" aria-label="Chemistry topics">
+      <a class="card overview" href="chem_overview.html">
+        <div>
+          <h3>Atoms, Elements & Compounds</h3>
+          <p>Fundamental concepts: atoms, elements, compounds.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="card atoms" href="chem_atoms.html">
+        <div>
+          <h3>Atoms</h3>
+          <p>Structure: protons, neutrons, electrons.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="card elements" href="chem_elements.html">
+        <div>
+          <h3>Elements</h3>
+          <p>Pure substances, examples: H, O, Na.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="card compounds" href="chem_compounds.html">
+        <div>
+          <h3>Compounds</h3>
+          <p>Two or more elements chemically combined.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="card molecules" href="chem_molecules.html">
+        <div>
+          <h3>Molecules & Ions</h3>
+          <p>Covalent molecules and ions: cations/anions.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="card formulae" href="chem_formulae.html">
+        <div>
+          <h3>Formulae & Equations</h3>
+          <p>Empirical/molecular formula, balancing equations.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="card states" href="chem_states.html">
+        <div>
+          <h3>States of Elements & Compounds</h3>
+          <p>Atoms, molecules, and ionic lattices in different states.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+    </section>
+
+    <!-- Optional: A general progress check for the overview page, you can remove this if not needed -->
+    <section class="progress" aria-labelledby="progress-title-overview">
+      <h3 id="progress-title-overview">Quick Check</h3>
+      <p>Can you define what an element is?</p>
+      <label for="q-overview">Definition of an element:</label>
+      <input type="text" id="q-overview" placeholder="Your answer...">
+      <button onclick="checkOverviewProgress()">Check Answer</button>
+      <div id="feedback-overview" class="feedback"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 IGCSE Chemistry Guide. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Theme toggle functionality
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    // Check for saved theme preference or set default
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    if (currentTheme === 'dark') {
+      body.classList.add('dark');
+      themeToggle.textContent = '☀️';
+    } else {
+      themeToggle.textContent = '🌙';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      if (body.classList.contains('dark')) {
+        body.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+        themeToggle.textContent = '🌙';
+      } else {
+        body.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        themeToggle.textContent = '☀️';
+      }
+    });
+
+    // Optional: Progress check for the overview page
+    function checkOverviewProgress() {
+      const userAnswer = document.getElementById('q-overview').value.trim().toLowerCase();
+      const feedbackElement = document.getElementById('feedback-overview');
+      const correctAnswer = "An element is a pure substance consisting only of atoms that all have the same numbers of protons in their atomic nuclei.";
+
+      if (userAnswer.includes("pure substance") && userAnswer.includes("same number of protons") && userAnswer.includes("atoms")) {
+        feedbackElement.style.color = 'green';
+        feedbackElement.textContent = `✅ Correct! ${correctAnswer}`;
+      } else if (userAnswer) {
+        feedbackElement.style.color = 'orange';
+        feedbackElement.textContent = `🤔 Close, but refine your answer. ${correctAnswer}`;
+      } else {
+        feedbackElement.style.color = 'red';
+        feedbackElement.textContent = `❌ Please provide an answer. ${correctAnswer}`;
+      }
+    }
+  </script>
+</body>
+</html>

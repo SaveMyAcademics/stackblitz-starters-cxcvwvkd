@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather & Climate ☀️🌧️ — IGCSE Geography</title>
+  <style>
+    /* --- Base Variables --- */
+    :root{
+      --bg:#f4f7fb;
+      --card-shadow: 0 6px 18px rgba(15,23,42,0.08);
+      --accent: #2b6cb0;
+      --text:#1f2937;
+      --muted:#556077;
+      --maxw:1100px;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      transition: background .25s ease, color .25s ease;
+      padding-bottom:40px;
+    }
+    body.dark{
+      --bg:#0f1724;
+      --card-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --accent:#60a5fa;
+      --text:#e6eef8;
+      --muted:#9fb5d6;
+    }
+
+    /* --- Header --- */
+    header{
+      max-width:var(--maxw);
+      margin:18px auto;
+      padding:18px 20px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .brand h1{
+      margin:0;
+      font-size:1.25rem;
+      letter-spacing: -0.2px;
+    }
+    nav.toplinks a{
+      margin-left:12px;
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+    }
+    nav.toplinks a.active{ color:var(--accent); text-decoration:underline; }
+
+    .theme-toggle{
+      padding:8px 12px;
+      border-radius:10px;
+      border:none;
+      background:#fff;
+      color:var(--accent);
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .theme-toggle{
+      background: rgba(255,255,255,0.04);
+      color: var(--accent);
+    }
+
+    /* --- Main Container --- */
+    main.container{
+      max-width:var(--maxw);
+      margin: 12px auto;
+      padding: 0 20px;
+    }
+
+    /* --- Intro --- */
+    .intro{
+      background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));
+      border-radius:14px;
+      padding:18px;
+      box-shadow: var(--card-shadow);
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    body.dark .intro{ background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03)); }
+
+    .intro .left { flex:1; }
+    .intro h2{ margin:0 0 6px 0; font-size:1.25rem; }
+    .intro p{ margin:0; color:var(--muted); }
+
+    /* --- Card styling (with specific topic color) --- */
+    .topic-card{
+      border-radius:12px;
+      padding:18px;
+      margin: 14px 0;
+      box-shadow: var(--card-shadow);
+      transition: transform .18s ease, box-shadow .18s ease;
+      text-decoration:none;
+    }
+    .topic-card:hover{ transform: translateY(-6px); box-shadow: 0 16px 30px rgba(2,6,23,0.08); }
+
+    .topic-card h3, .topic-card h4 { margin:0 0 10px 0; font-size:1.1rem; }
+    .topic-card h4 { font-size: 1rem; margin-top: 15px; }
+    .topic-card p, .topic-card ul, .topic-card table{ margin:0 0 8px 0; font-size:0.95rem; line-height:1.6; color: rgba(0,0,0,0.7); }
+    .topic-card ul { padding-left: 20px; }
+    .topic-card li { margin-bottom: 4px; }
+    .topic-card strong { color: rgba(0,0,0,0.85); }
+
+
+    /* --- Specific color for Weather & Climate --- */
+    .weather-topic {
+        background: linear-gradient(135deg,#ffd6d6,#ffb1b1); /* Light mode */
+        color:#111;
+    }
+    body.dark .weather-topic {
+        background: linear-gradient(135deg,#7b2b2b,#b84242); /* Dark mode */
+        color:var(--text); /* Use --text for dark mode content */
+    }
+    /* Ensure text within dark mode cards is readable */
+    body.dark .topic-card p, body.dark .topic-card ul, body.dark .topic-card strong, body.dark .topic-card table {
+        color: var(--text);
+    }
+    .icon { font-size: 1.3rem; margin-right: 8px; vertical-align: middle; }
+
+
+    /* Exam tip style */
+    .exam-tip {
+      background: rgba(0,0,0,0.05);
+      border-left: 4px solid var(--accent);
+      padding: 10px 15px;
+      margin-top: 15px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: var(--muted);
+    }
+    body.dark .exam-tip {
+      background: rgba(255,255,255,0.05);
+      border-left-color: var(--accent);
+      color: var(--muted);
+    }
+
+    /* --- Progress Check --- */
+    .progress{
+      margin-top:28px;
+      padding:18px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.9));
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .progress{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04)); }
+
+    .progress label{ display:block; margin-top:10px; font-weight:700; }
+    .progress input[type="text"]{ width:100%; padding:8px; border-radius:8px; border:1px solid rgba(0,0,0,0.12); margin-top:6px; }
+    body.dark .progress input[type="text"]{ border-color: rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); color:var(--text); }
+
+    .progress button{
+      margin-top:12px;
+      padding:10px 14px;
+      border-radius:9px;
+      border:none;
+      background:var(--accent);
+      color:white;
+      cursor:pointer;
+      font-weight:800;
+    }
+    .progress button:hover { opacity: 0.9; }
+    .feedback{ margin-top:10px; font-weight:700; }
+
+    /* Table styling for topic cards */
+    .topic-card table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+    }
+    .topic-card th, .topic-card td {
+        border: 1px solid rgba(0,0,0,0.2);
+        padding: 8px;
+        text-align: center;
+    }
+    .topic-card th {
+        background-color: rgba(0,0,0,0.08);
+        font-weight: bold;
+    }
+    body.dark .topic-card th {
+        background-color: rgba(255,255,255,0.08);
+    }
+    body.dark .topic-card table, body.dark .topic-card th, body.dark .topic-card td {
+        border-color: rgba(255,255,255,0.2);
+    }
+
+
+    /* --- Footer --- */
+    footer{
+      max-width:var(--maxw);
+      margin:28px auto 60px;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* small screen tweaks */
+    @media (max-width:520px){
+      .intro{ flex-direction:column; text-align:center; gap:8px;}
+      .theme-toggle { position:static; margin-top:6px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div style="font-size:22px">🌍</div>
+      <div>
+        <h1>IGCSE Geography</h1>
+        <div style="font-size:0.85rem; color:var(--muted)">Clear topic guides • exam tips • progress checks</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <nav class="toplinks">
+        <a href="geo.html">Back to Topics</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="left">
+        <h2 id="intro-title">Weather & Climate — Detailed Topic</h2>
+        <p>Understand the dynamic atmospheric processes that shape our daily weather and long-term climate patterns.</p>
+      </div>
+      <div style="text-align:right; min-width:140px;">
+        <div style="font-weight:800; color:var(--muted)">Topic</div>
+        <div style="font-weight:700; font-size:0.95rem;">Weather & Climate</div>
+      </div>
+    </section>
+
+    <div class="topic-card weather-topic">
+      <h3><span class="icon">☀️</span>Weather vs. Climate: Key Definitions</h3>
+      <ul>
+        <li><strong>Weather:</strong> The day-to-day conditions of the atmosphere at a specific place and time. This includes elements like temperature, precipitation, wind speed and direction, humidity, and atmospheric pressure. It can change rapidly.</li>
+        <li><strong>Climate:</strong> The average weather conditions over a long period, typically 30 years, for a particular region. It describes the general atmospheric patterns and extremes.</li>
+      </ul>
+      <p>Understanding the difference is fundamental. Weather is what you get, climate is what you expect!</p>
+    </div>
+
+    <div class="topic-card weather-topic">
+      <h3><span class="icon">💨</span>1. Atmospheric Processes & Global Circulation</h3>
+      <p>The Earth's atmosphere is in constant motion, driven by uneven heating from the sun, creating distinct pressure belts and wind patterns.</p>
+      <h4>a) Global Pressure Belts & Wind Patterns</h4>
+      <ul>
+        <li><strong>Equator (0°):</strong> Characterised by <strong>low pressure</strong> (Equatorial Low). Warm, moist air rises, leading to heavy rainfall and often tropical rainforest climates. Known as the Intertropical Convergence Zone (ITCZ).</li>
+        <li><strong>30°N/S (Subtropical Highs):</strong> Characterised by <strong>high pressure</strong>. Cool, dry air descends, creating stable, dry conditions, leading to the world's major deserts (e.g., Sahara, Atacama).</li>
+        <li><strong>60°N/S (Subpolar Lows):</strong> Characterised by <strong>low pressure</strong>. Warmer air from the mid-latitudes meets colder polar air, causing it to rise, resulting in cyclonic (frontal) rainfall and temperate climates.</li>
+        <li><strong>Poles (90°N/S - Polar Highs):</strong> Characterised by <strong>high pressure</strong>. Very cold, dense air sinks, leading to extremely dry conditions, often associated with polar deserts.</li>
+      </ul>
+      <p>These pressure differences drive global wind patterns:</p>
+      <ul>
+        <li><strong>Trade Winds:</strong> Blow from the Subtropical Highs (30°N/S) towards the Equatorial Low (0°).</li>
+        <li><strong>Westerlies:</strong> Blow from the Subtropical Highs (30°N/S) towards the Subpolar Lows (60°N/S).</li>
+        <li><strong>Polar Easterlies:</strong> Blow from the Polar Highs (90°N/S) towards the Subpolar Lows (60°N/S).</li>
+      </ul>
+      <div class="exam-tip">When drawing global circulation diagrams, ensure your pressure belts are correctly labelled (High/Low) and wind arrows show the correct direction and origin (e.g., Trade winds towards the equator).</div>
+    </div>
+
+    <div class="topic-card weather-topic">
+      <h3><span class="icon">🌧️</span>2. Types of Rainfall</h3>
+      <p>Rainfall forms when moist air rises, cools, condenses into clouds, and eventually precipitates. The way the air is forced to rise determines the type of rainfall.</p>
+      <h4>a) Convectional Rainfall</h4>
+      <ul>
+        <li><strong>Process:</strong> The sun heats the ground intensely, which in turn heats the air above it. This warm air becomes less dense and rises rapidly. As it rises, it cools, and water vapor condenses to form cumulonimbus clouds. Heavy rainfall, often with thunder and lightning, then occurs, typically in the afternoon.</li>
+        <li><strong>Location:</strong> Common in tropical rainforest regions (e.g., Amazon Basin, Congo Basin) and in inland areas during hot summers.</li>
+      </ul>
+      <h4>b) Orographic (Relief) Rainfall</h4>
+      <ul>
+        <li><strong>Process:</strong> Moist air is forced to rise as it encounters mountains or high land. As the air rises, it cools, condenses, and forms clouds, leading to precipitation on the <strong>windward side</strong> (the side facing the prevailing wind) of the mountain. After passing over the mountain, the now-dry air descends on the <strong>leeward side</strong>, warming up and creating a dry area known as a <strong>rain shadow</strong>.</li>
+        <li><strong>Location:</strong> Found in mountainous regions worldwide (e.g., Himalayas, Andes, Scottish Highlands).</li>
+      </ul>
+      <h4>c) Frontal (Cyclonic) Rainfall</h4>
+      <ul>
+        <li><strong>Process:</strong> Occurs when a mass of warm, moist air meets a mass of colder, denser air. The less dense warm air is forced to rise over the cold air. As the warm air rises, it cools, condenses, and forms clouds along the 'front' between the two air masses, resulting in prolonged, steady rainfall.</li>
+        <li><strong>Location:</strong> Characteristic of temperate latitudes (e.g., much of Western Europe, North America), associated with mid-latitude depressions (low-pressure systems).</li>
+      </ul>
+      <div class="exam-tip">Be able to describe the full sequence for each rainfall type, starting from air movement, cooling, condensation, cloud formation, and finally precipitation. Use diagrams to illustrate.</div>
+    </div>
+
+    <div class="topic-card weather-topic">
+      <h3><span class="icon">🌐</span>3. Major Climate Zones</h3>
+      <p>The interaction of global pressure belts, wind patterns, and relief creates distinct climate zones across the Earth.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Zone</th>
+            <th>Latitude Range</th>
+            <th>Temperature Characteristics</th>
+            <th>Rainfall Characteristics</th>
+            <th>Typical Vegetation / Environment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tropical Rainforest</strong></td>
+            <td>0° – 10° N/S</td>
+            <td>High and stable (25-30°C) all year, small diurnal range.</td>
+            <td>Very high, >2000mm/year, evenly distributed with convectional storms.</td>
+            <td>Dense, multi-layered broadleaf evergreen forest (e.g., Amazon).</td>
+          </tr>
+          <tr>
+            <td><strong>Tropical Savanna</strong></td>
+            <td>10° – 20° N/S</td>
+            <td>High, with a seasonal variation.</td>
+            <td>Distinct wet (high sun) and dry (low sun) seasons.</td>
+            <td>Grasslands with scattered trees and shrubs (e.g., Serengeti).</td>
+          </tr>
+          <tr>
+            <td><strong>Desert</strong></td>
+            <td>15° – 30° N/S (Subtropical Highs)</td>
+            <td>Very high daytime, cold nights; large diurnal range.</td>
+            <td>Very low, <250mm/year, infrequent and unreliable.</td>
+            <td>Sparse, xerophytic plants (cacti, succulents) or barren land.</td>
+          </tr>
+          <tr>
+            <td><strong>Mediterranean</strong></td>
+            <td>30° – 40° N/S</td>
+            <td>Hot, dry summers; mild, wet winters.</td>
+            <td>Seasonal, concentrated in winter months.</td>
+            <td>Evergreen shrubs, tough grasses, olive trees, vines.</td>
+          </tr>
+          <tr>
+            <td><strong>Temperate</strong></td>
+            <td>40° – 60° N/S</td>
+            <td>Moderate seasonal variation (warm summers, cool winters).</td>
+            <td>Moderate, relatively even distribution throughout the year (frontal rainfall).</td>
+            <td>Deciduous broadleaf forest, coniferous forest (further poleward).</td>
+          </tr>
+          <tr>
+            <td><strong>Polar / Tundra</strong></td>
+            <td>60° – 90° N/S</td>
+            <td>Very low, below freezing for most of the year.</td>
+            <td>Low precipitation, often as snow (frozen desert).</td>
+            <td>Mosses, lichens, low shrubs, permafrost (e.g., Arctic regions).</td>
+          </tr>
+          <tr>
+            <td><strong>Mountain / Highland</strong></td>
+            <td>Varies</td>
+            <td>Temperature decreases significantly with altitude (lapse rate).</td>
+            <td>Highly variable, often high orographic rainfall; snow common.</td>
+            <td>Altitude zonation: forests, alpine meadows, bare rock/ice.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="exam-tip">Memorise the key characteristics of each climate zone, especially the latitude range, temperature, and rainfall patterns, as these are frequently tested.</div>
+    </div>
+
+    <div class="topic-card weather-topic">
+      <h3><span class="icon">📊</span>4. Climate Graphs and Data Interpretation</h3>
+      <p>Climate graphs typically show monthly average temperature (as a line graph) and monthly total precipitation (as bar charts) for a specific location.</p>
+      <h4>How to Interpret a Climate Graph:</h4>
+      <ul>
+        <li><strong>Temperature:</strong> Look at the line graph.
+          <ul>
+            <li>Is it consistently high (tropical)?</li>
+            <li>Is there a distinct seasonal curve (temperate, Mediterranean)?</li>
+            <li>Is it always low (polar)?</li>
+            <li>Note the highest and lowest monthly temperatures and calculate the annual temperature range.</li>
+          </ul>
+        </li>
+        <li><strong>Precipitation:</strong> Look at the bar chart.
+          <ul>
+            <li>Is it high all year (rainforest)?</li>
+            <li>Are there distinct wet and dry seasons (savanna, monsoon)?</li>
+            <li>Is it low all year (desert)?</li>
+            <li>Is there a winter peak (Mediterranean)?</li>
+            <li>Calculate the total annual precipitation.</li>
+          </ul>
+        </li>
+        <li><strong>Identify the Climate Zone:</strong> Based on the combined temperature and rainfall patterns, deduce which climate zone the graph represents.</li>
+        <li><strong>Suggest Location:</strong> With some geographical knowledge, you might be able to suggest a country or region.</li>
+      </ul>
+      <div class="exam-tip">Practice describing climate graphs: identify trends, calculate ranges, and explain *why* those patterns might exist (e.g., "The high, consistent temperature and rainfall suggest a tropical rainforest climate, influenced by the ITCZ").</div>
+    </div>
+
+    <section class="progress" aria-labelledby="progress-title">
+      <h3 id="progress-title">Quick Progress Check — Weather & Climate</h3>
+      <p>Answer the following questions to test your knowledge.</p>
+
+      <label for="eq_pressure">Which type of atmospheric pressure (High/Low) is characteristic of the Equator?</label>
+      <input type="text" id="eq_pressure" placeholder="Type High or Low">
+
+      <label for="desert_lat">What latitude range is typically associated with desert climates due to descending dry air?</label>
+      <input type="text" id="desert_lat" placeholder="e.g., 30°N/S">
+
+      <label for="tropical_rain">Name the type of rainfall that dominates in tropical rainforests.</label>
+      <input type="text" id="tropical_rain" placeholder="Type answer">
+
+      <label for="rain_shadow_side">On which side of a mountain (windward/leeward) would you expect to find a rain shadow?</label>
+      <input type="text" id="rain_shadow_side" placeholder="Type windward or leeward">
+
+      <button id="checkBtn">Check Answers</button>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2025 SaveMyLife — IGCSE Geography | Weather & Climate.
+  </footer>
+
+  <script>
+    // Theme persistence across pages using localStorage
+    const themeToggle = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('sml_theme'); // sml = SaveMyLife
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.body.classList.add('dark');
+        themeToggle.textContent = '☀️';
+      } else {
+        document.body.classList.remove('dark');
+        themeToggle.textContent = '🌙';
+      }
+    }
+
+    // Initialize
+    if (saved === 'dark') applyTheme('dark');
+    else applyTheme('light');
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      localStorage.setItem('sml_theme', isDark ? 'dark' : 'light');
+      applyTheme(isDark ? 'dark' : 'light');
+    });
+
+    // Progress check logic for Weather & Climate
+    document.getElementById('checkBtn').addEventListener('click', () => {
+      const eqPressure = document.getElementById('eq_pressure').value.trim().toLowerCase();
+      const desertLat = document.getElementById('desert_lat').value.trim().toLowerCase();
+      const tropicalRain = document.getElementById('tropical_rain').value.trim().toLowerCase();
+      const rainShadowSide = document.getElementById('rain_shadow_side').value.trim().toLowerCase();
+      const feedbackEl = document.getElementById('feedback');
+
+      let feedbackMessages = [];
+      let correctCount = 0;
+
+      // Question 1: Equator pressure
+      if (eqPressure === 'low') {
+        feedbackMessages.push('✅ Equator Pressure: Correct! It\'s a low-pressure belt.');
+        correctCount++;
+      } else {
+        feedbackMessages.push('❌ Equator Pressure: Incorrect. The Equator is associated with low pressure.');
+      }
+
+      // Question 2: Desert latitude
+      const desertLatCorrect = ['30n/s', '30°n/s', '30 degrees north and south'];
+      if (desertLatCorrect.some(answer => desertLat.includes(answer))) {
+        feedbackMessages.push('✅ Desert Latitude: Correct! Deserts are typically found around 30°N/S.');
+        correctCount++;
+      } else {
+        feedbackMessages.push('❌ Desert Latitude: Incorrect. Deserts are mainly found around 30°N/S.');
+      }
+
+      // Question 3: Tropical rainforest rainfall type
+      const tropicalRainCorrect = ['convectional', 'convection'];
+      if (tropicalRainCorrect.some(answer => tropicalRain.includes(answer))) {
+        feedbackMessages.push('✅ Tropical Rainfall: Correct! Convectional rainfall is common in rainforests.');
+        correctCount++;
+      } else {
+        feedbackMessages.push('❌ Tropical Rainfall: Incorrect. Convectional rainfall is the main type in rainforests.');
+      }
+
+      // Question 4: Rain shadow side
+      if (rainShadowSide === 'leeward') {
+        feedbackMessages.push('✅ Rain Shadow Side: Correct! Rain shadows are found on the leeward side of mountains.');
+        correctCount++;
+      } else {
+        feedbackMessages.push('❌ Rain Shadow Side: Incorrect. The rain shadow is on the leeward side.');
+      }
+
+      if (correctCount === 4) {
+        feedbackEl.innerHTML = '<strong>✅ All answers are correct! Well done.</strong><br>' + feedbackMessages.join('<br>');
+        feedbackEl.style.color = '#16a34a';
+      } else {
+        feedbackEl.innerHTML = '<strong>❌ Some answers are incorrect. Please review the topic.</strong><br>' + feedbackMessages.join('<br>');
+        feedbackEl.style.color = '#dc2626';
+      }
+    });
+  </script>
+</body>
+</html>

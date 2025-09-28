@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Population Growth 🌱 — IGCSE Geography</title>
+  <style>
+    /* --- Base Variables --- */
+    :root{
+      --bg:#f4f7fb;
+      --card-shadow: 0 6px 18px rgba(15,23,42,0.08);
+      --accent: #2b6cb0;
+      --text:#1f2937;
+      --muted:#556077;
+      --maxw:1100px;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      transition: background .25s ease, color .25s ease;
+      padding-bottom:40px;
+    }
+    body.dark{
+      --bg:#0f1724;
+      --card-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --accent:#60a5fa;
+      --text:#e6eef8;
+      --muted:#9fb5d6;
+    }
+
+    /* --- Header --- */
+    header{
+      max-width:var(--maxw);
+      margin:18px auto;
+      padding:18px 20px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .brand h1{
+      margin:0;
+      font-size:1.25rem;
+      letter-spacing: -0.2px;
+    }
+    nav.toplinks a{
+      margin-left:12px;
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+    }
+    nav.toplinks a.active{ color:var(--accent); text-decoration:underline; }
+
+    .theme-toggle{
+      padding:8px 12px;
+      border-radius:10px;
+      border:none;
+      background:#fff;
+      color:var(--accent);
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .theme-toggle{
+      background: rgba(255,255,255,0.04);
+      color: var(--accent);
+    }
+
+    /* --- Navigation Tabs --- */
+    .tab-navigation {
+      max-width:var(--maxw);
+      margin: 0 auto 20px;
+      padding: 0 20px;
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid rgba(0,0,0,0.1);
+    }
+    body.dark .tab-navigation {
+      border-bottom-color: rgba(255,255,255,0.1);
+    }
+    .tab-btn {
+      padding: 12px 20px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .tab-btn:hover {
+      color: var(--accent);
+    }
+
+    /* --- Main Container --- */
+    main.container{
+      max-width:var(--maxw);
+      margin: 12px auto;
+      padding: 0 20px;
+    }
+
+    /* --- Tab Content --- */
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    /* --- Intro --- */
+    .intro{
+      background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));
+      border-radius:14px;
+      padding:18px;
+      box-shadow: var(--card-shadow);
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    body.dark .intro{ background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03)); }
+
+    .intro .left { flex:1; }
+    .intro h2{ margin:0 0 6px 0; font-size:1.25rem; }
+    .intro p{ margin:0; color:var(--muted); }
+
+    /* --- Card styling --- */
+    .topic-card{
+      border-radius:12px;
+      padding:18px;
+      margin: 14px 0;
+      color:#111;
+      box-shadow: var(--card-shadow);
+      transition: transform .18s ease, box-shadow .18s ease;
+      text-decoration:none;
+    }
+    .topic-card:hover{ transform: translateY(-2px); box-shadow: 0 16px 30px rgba(2,6,23,0.08); }
+
+    .topic-card h3{ margin:0 0 10px 0; font-size:1.1rem; }
+    .topic-card h4{ margin:15px 0 8px 0; font-size:1.05rem; }
+    .topic-card p, .topic-card ul{ margin:0 0 8px 0; font-size:0.95rem; line-height:1.6; color: rgba(0,0,0,0.7); }
+    .topic-card ul { padding-left: 20px; }
+    .topic-card li { margin-bottom: 4px; }
+    .topic-card strong { color: rgba(0,0,0,0.85); }
+    .topic-card code { 
+      background: rgba(0,0,0,0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Monaco', 'Consolas', monospace;
+    }
+
+    /* --- Population Growth topic color --- */
+    .population-growth-topic {
+        background: linear-gradient(135deg,#e6d4ff,#c4a6ff);
+        color:#111;
+    }
+    body.dark .population-growth-topic {
+        background: linear-gradient(135deg,#5a3b8e,#8158c5);
+        color:var(--text);
+    }
+    body.dark .topic-card p, body.dark .topic-card ul, body.dark .topic-card strong {
+        color: var(--text);
+    }
+    body.dark .topic-card code {
+        background: rgba(255,255,255,0.1);
+        color: var(--text);
+    }
+
+    /* Exam tip style */
+    .exam-tip {
+      background: rgba(0,0,0,0.05);
+      border-left: 4px solid var(--accent);
+      padding: 10px 15px;
+      margin-top: 15px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: var(--muted);
+    }
+    body.dark .exam-tip {
+      background: rgba(255,255,255,0.05);
+      border-left-color: var(--accent);
+      color: var(--muted);
+    }
+
+    /* --- Quiz Styles --- */
+    .quiz-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .question-card {
+      background: linear-gradient(135deg,#e6d4ff,#c4a6ff);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .question-card {
+      background: linear-gradient(135deg,#5a3b8e,#8158c5);
+      color: var(--text);
+    }
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .question-number {
+      background: var(--accent);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.9em;
+    }
+    .question-type {
+      background: rgba(0,0,0,0.1);
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 0.8em;
+      font-weight: 600;
+    }
+    .question-text {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+    .answer-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .answer-option {
+      background: rgba(255,255,255,0.3);
+      border: 2px solid transparent;
+      padding: 12px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 500;
+    }
+    body.dark .answer-option {
+      background: rgba(255,255,255,0.1);
+    }
+    .answer-option:hover {
+      background: rgba(255,255,255,0.5);
+      border-color: var(--accent);
+    }
+    body.dark .answer-option:hover {
+      background: rgba(255,255,255,0.2);
+    }
+    .answer-option.selected {
+      background: rgba(43, 108, 176, 0.2);
+      border-color: var(--accent);
+    }
+    .answer-option.correct {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: #22c55e;
+    }
+    .answer-option.incorrect {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #ef4444;
+    }
+    .text-answer {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid rgba(0,0,0,0.1);
+      border-radius: 8px;
+      font-size: 1rem;
+      background: rgba(255,255,255,0.8);
+    }
+    body.dark .text-answer {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.2);
+      color: var(--text);
+    }
+    .quiz-controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin: 30px 0;
+    }
+    .quiz-btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .quiz-btn.primary {
+      background: var(--accent);
+      color: white;
+    }
+    .quiz-btn.primary:hover {
+      opacity: 0.9;
+    }
+    .quiz-btn.secondary {
+      background: rgba(0,0,0,0.1);
+      color: var(--text);
+    }
+    body.dark .quiz-btn.secondary {
+      background: rgba(255,255,255,0.1);
+    }
+    .quiz-results {
+      text-align: center;
+      padding: 30px;
+      background: linear-gradient(135deg,#e6d4ff,#c4a6ff);
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+    body.dark .quiz-results {
+      background: linear-gradient(135deg,#5a3b8e,#8158c5);
+    }
+    .score-display {
+      font-size: 3rem;
+      font-weight: bold;
+      color: var(--accent);
+      margin: 10px 0;
+    }
+
+    /* --- Timer Styles --- */
+    .timer {
+      background: #ef4444;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.9em;
+    }
+    .timer.warning {
+      background: #f59e0b;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    /* --- Progress Check --- */
+    .progress{
+      margin-top:28px;
+      padding:18px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.9));
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .progress{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04)); }
+
+    .progress label{ display:block; margin-top:10px; font-weight:700; }
+    .progress input[type="text"]{ width:100%; padding:8px; border-radius:8px; border:1px solid rgba(0,0,0,0.12); margin-top:6px; }
+    body.dark .progress input[type="text"]{ border-color: rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); color:var(--text); }
+
+    .progress button{
+      margin-top:12px;
+      padding:10px 14px;
+      border-radius:9px;
+      border:none;
+      background:var(--accent);
+      color:white;
+      cursor:pointer;
+      font-weight:800;
+    }
+    .progress button:hover { opacity: 0.9; }
+    .feedback{ margin-top:10px; font-weight:700; }
+
+    /* --- Footer --- */
+    footer{
+      max-width:var(--maxw);
+      margin:28px auto 60px;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* small screen tweaks */
+    @media (max-width:520px){
+      .intro{ flex-direction:column; text-align:center; gap:8px;}
+      .theme-toggle { position:static; margin-top:6px; }
+      .tab-navigation { flex-wrap: wrap; }
+      .question-header { flex-direction: column; gap: 8px; align-items: flex-start; }
+    }
+  </style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div style="font-size:22px">🌍</div>
+      <div>
+        <h1>IGCSE Geography</h1>
+        <div style="font-size:0.85rem; color:var(--muted)">Clear topic guides • exam tips • progress checks</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <nav class="toplinks">
+        <a href="#" class="tab-link active" data-tab="content">Topic Guide</a>
+        <a href="#" class="tab-link" data-tab="quiz">Interactive Quiz</a>
+        <a href="#" class="tab-link" data-tab="exam">Exam Simulator</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <nav class="tab-navigation">
+    <button class="tab-btn active" data-tab="content" id="content-tab">📚 Topic Deep Dive</button>
+    <button class="tab-btn" data-tab="quiz" id="quiz-tab">🧩 Interactive Quiz</button>
+    <button class="tab-btn" data-tab="exam" id="exam-tab">⏱️ Exam Simulator</button>
+  </nav>
+
+  <main class="container">
+    <!-- TOPIC DEEP DIVE TAB -->
+    <div id="content" class="tab-content active">
+      <section class="intro" aria-labelledby="intro-title">
+        <div class="left">
+          <h2 id="intro-title">Population Growth — Detailed Topic Guide</h2>
+          <p>Master key concepts, factors, formulas, and implications of population growth for your IGCSE Geography exam.</p>
+        </div>
+        <div style="text-align:right; min-width:140px;">
+          <div style="font-weight:800; color:var(--muted)">Topic</div>
+          <div style="font-weight:700; font-size:0.95rem;">Population Growth 🌱</div>
+        </div>
+      </section>
+
+      <div class="topic-card population-growth-topic">
+        <h3>1. Key Terms & Definitions</h3>
+        <ul>
+          <li><strong>Population Growth Rate (PGR):</strong> The rate at which a population increases or decreases, usually expressed as a percentage per year. <em>E.g., Niger has one of the highest PGRs in the world (~3.8%)</em></li>
+          <li><strong>Natural Increase:</strong> Difference between the birth rate (CBR) and death rate (CDR). Positive if births > deaths. <em>NIR = 1.2% if CBR=20, CDR=8</em></li>
+          <li><strong>Birth Rate (CBR):</strong> Number of live births per 1,000 people per year. <em>E.g., Japan ~7 per 1,000</em></li>
+          <li><strong>Death Rate (CDR):</strong> Number of deaths per 1,000 people per year. <em>E.g., Afghanistan ~13 per 1,000</em></li>
+          <li><strong>Fertility Rate (TFR):</strong> Average number of children a woman is expected to have in her lifetime. <em>Global average ~2.4</em></li>
+          <li><strong>Infant Mortality Rate (IMR):</strong> Deaths of infants under 1 year per 1,000 live births. <em>Niger ~52/1,000; Japan ~2/1,000</em></li>
+          <li><strong>Life Expectancy:</strong> Average years a person is expected to live from birth. <em>Japan ~84 years; Sierra Leone ~55 years</em></li>
+          <li><strong>Migration:</strong> Movement of people intending to settle. Includes immigration (in) and emigration (out). <em>Brain drain: skilled workers leaving LEDCs</em></li>
+        </ul>
+        <div class="exam-tip">📝 Exam Tip: Rates per 1,000 (CBR/CDR) ≠ percentages (NIR). Always check units!</div>
+      </div>
+
+      <div class="topic-card population-growth-topic">
+        <h3>2. Factors Affecting Population Growth</h3>
+        
+        <h4>A. Birth Rates</h4>
+        <p><strong>Social/Cultural Factors:</strong></p>
+        <ul>
+          <li>Women's education: More education → delayed marriage & fewer children</li>
+          <li>Religion: Some religions encourage large families</li>
+        </ul>
+        
+        <p><strong>Economic Factors:</strong></p>
+        <ul>
+          <li>Cost of raising children: Expensive in MEDCs → smaller families</li>
+          <li>Children as economic assets: LEDCs may rely on children for labor</li>
+        </ul>
+        
+        <p><strong>Healthcare & Family Planning:</strong></p>
+        <ul>
+          <li>Access to contraception lowers fertility</li>
+          <li>Maternal/child healthcare reduces child mortality → fewer births needed</li>
+        </ul>
+        
+        <p><strong>Government Policies:</strong></p>
+        <ul>
+          <li>Pro-natalist (e.g., Hungary's baby bonuses)</li>
+          <li>Anti-natalist (e.g., China's One-Child Policy → now relaxed)</li>
+        </ul>
+
+        <h4>B. Death Rates</h4>
+        <ul>
+          <li><strong>Healthcare Access:</strong> Hospitals, medicines, vaccinations → lower CDR</li>
+          <li><strong>Sanitation & Hygiene:</strong> Clean water & waste management reduce disease</li>
+          <li><strong>Nutrition & Food Security:</strong> Malnutrition increases mortality</li>
+          <li><strong>Conflict & Natural Disasters:</strong> Wars, famines, floods → spikes in death rates</li>
+        </ul>
+
+        <h4>C. Migration Impact</h4>
+        <ul>
+          <li><strong>Immigration:</strong> Increases population, often young workers → boosts workforce</li>
+          <li><strong>Emigration:</strong> Reduces population; "brain drain" if skilled leave</li>
+        </ul>
+
+        <div class="exam-tip">📝 Exam Tip: Always explain how each factor changes birth/death rate.</div>
+      </div>
+
+      <div class="topic-card population-growth-topic">
+        <h3>3. Measuring Population Change</h3>
+        <p><strong>Population Change Formula:</strong></p>
+        <p><code>Population Change = (B - D) + (I - E)</code></p>
+        <p>Where: B = Births, D = Deaths, I = Immigration, E = Emigration</p>
+        
+        <p><strong>Natural Increase Rate (NIR) Calculation:</strong></p>
+        <p><code>NIR (%) = (CBR - CDR) / 10</code></p>
+        
+        <p><strong>Example:</strong> CBR = 20, CDR = 8 → NIR = (20-8)/10 = 1.2%</p>
+        
+        <p><strong>Mini Exam Question:</strong></p>
+        <p>Country X: CBR=28, CDR=12 → NIR = ?</p>
+        <p>Immigration = 50, Emigration = 30 → Total population change?</p>
+        
+        <div class="exam-tip">📝 Exam Tip: Remember that birth and death rates are usually 'per 1,000', while NIR is usually 'a percentage'. Don't mix them up!</div>
+      </div>
+
+      <div class="topic-card population-growth-topic">
+        <h3>4. Demographic Transition Model (DTM)</h3>
+        <p><strong>Five Stages:</strong></p>
+        <ul>
+          <li><strong>Stage 1: High Stationary</strong> - High CBR & CDR, Stable/slow growth (Pre-industrial societies)</li>
+          <li><strong>Stage 2: Early Expanding</strong> - High CBR, Falling CDR, Rapid growth (Niger, Afghanistan)</li>
+          <li><strong>Stage 3: Late Expanding</strong> - Falling CBR, Low CDR, Slower growth (India, Brazil)</li>
+          <li><strong>Stage 4: Low Stationary</strong> - Low CBR & CDR, Stable growth (UK, USA)</li>
+          <li><strong>Stage 5: Declining</strong> - Very low CBR, CDR exceeds CBR, Declining (Japan, Germany)</li>
+        </ul>
+        
+        <p><strong>Key Skills:</strong></p>
+        <ul>
+          <li>Sketch and label a DTM graph</li>
+          <li>Recognize which stage a country is in using data</li>
+          <li>Explain causes of birth/death changes (industrialization, healthcare, family planning)</li>
+        </ul>
+        
+        <div class="exam-tip">📝 Mini Exam Question: "Explain why Stage 3 countries experience falling birth rates despite low death rates."</div>
+      </div>
+
+      <div class="topic-card population-growth-topic">
+        <h3>5. Consequences of Population Growth / Decline</h3>
+        
+        <h4>A. Rapid Population Growth (Stage 2 LEDCs)</h4>
+        <ul>
+          <li><strong>Environmental:</strong> Deforestation, water scarcity, pollution</li>
+          <li><strong>Social:</strong> Strain on schools, healthcare, housing; unemployment</li>
+          <li><strong>Economic:</strong> Young workforce = potential for growth (demographic dividend), but high dependency ratio</li>
+        </ul>
+
+        <h4>B. Population Decline / Aging (Stage 5 MEDCs)</h4>
+        <ul>
+          <li><strong>Social:</strong> High elderly dependency → healthcare strain, isolation risks</li>
+          <li><strong>Economic:</strong> Shrinking workforce → higher taxes, reduced economic growth, school closures</li>
+        </ul>
+
+        <div class="exam-tip">💡 Evaluation Tip: Consider both positive and negative impacts; e.g., youth can be a resource or a burden.</div>
+      </div>
+
+      <div class="progress" aria-labelledby="progress-title">
+        <h3 id="progress-title">Quick Progress Check — Natural Increase Rate</h3>
+        <p>A country has a birth rate of 25 per 1,000 and a death rate of 10 per 1,000. Calculate its Natural Increase Rate (NIR) as a percentage.</p>
+
+        <label for="ans">Your answer (%)</label>
+        <input id="ans" type="text" placeholder="e.g. 1.5">
+
+        <button id="checkBtn">Check answer</button>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE QUIZ TAB -->
+    <div id="quiz" class="tab-content">
+      <section class="intro">
+        <div class="left">
+          <h2>🧩 Interactive Quiz</h2>
+          <p>Test your understanding with these practice questions covering all key Population Growth concepts.</p>
+        </div>
+        <div style="text-align:right; min-width:140px;">
+          <div style="font-weight:800; color:var(--muted)">Questions</div>
+          <div style="font-weight:700; font-size:0.95rem;" id="quiz-progress">0 / 8</div>
+        </div>
+      </section>
+
+      <div class="quiz-container">
+        <div id="quiz-content">
+          <!-- Quiz questions will be dynamically loaded here -->
+        </div>
+        
+        <div class="quiz-controls">
+          <button class="quiz-btn secondary" id="prev-btn">Previous</button>
+          <button class="quiz-btn primary" id="next-btn">Next Question</button>
+          <button class="quiz-btn primary" id="submit-btn" style="display:none;">Submit Quiz</button>
+        </div>
+        
+        <div id="quiz-results" class="quiz-results" style="display:none;">
+          <h3>Quiz Complete! 🎉</h3>
+          <div class="score-display" id="final-score">0/8</div>
+          <p id="score-message">Great effort!</p>
+          <button class="quiz-btn primary" id="restart-quiz-btn">Try Again</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXAM SIMULATOR TAB -->
+    <div id="exam" class="tab-content">
+      <section class="intro">
+        <div class="left">
+          <h2>⏱️ Exam Simulator</h2>
+          <p>Practice under exam conditions with a timed test covering Population Growth topics.</p>
+        </div>
+        <div style="text-align:right; min-width:140px;">
+          <div style="font-weight:800; color:var(--muted)">Duration</div>
+          <div style="font-weight:700; font-size:0.95rem;">15 Minutes</div>
+        </div>
+      </section>
+
+      <div class="quiz-container">
+        <div id="exam-setup" style="text-align:center; padding:40px;">
+          <h3>Population Growth Exam Simulation</h3>
+          <p>This exam contains 10 questions covering all aspects of Population Growth.</p>
+          <p><strong>Time Limit:</strong> 15 minutes</p>
+          <p><strong>Question Types:</strong> Multiple choice, calculations, and short answers</p>
+          <br>
+          <button class="quiz-btn primary" id="start-exam-btn" style="font-size:1.1em; padding:15px 30px;">Start Exam</button>
+        </div>
+
+        <div id="exam-content" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <div>Question <span id="exam-current">1</span> of <span id="exam-total">10</span></div>
+            <div class="timer" id="exam-timer">15:00</div>
+          </div>
+          
+          <div id="exam-questions">
+            <!-- Exam questions will be loaded here -->
+          </div>
+          
+          <div class="quiz-controls">
+            <button class="quiz-btn secondary" id="exam-prev">Previous</button>
+            <button class="quiz-btn primary" id="exam-next">Next Question</button>
+            <button class="quiz-btn primary" id="exam-submit" style="display:none;">Submit Exam</button>
+          </div>
+        </div>
+
+        <div id="exam-results" class="quiz-results" style="display:none;">
+          <h3>Exam Complete! 📊</h3>
+          <div class="score-display" id="exam-final-score">0/10</div>
+          <p id="exam-score-message">Well done!</p>
+          <p><strong>Time Taken:</strong> <span id="time-taken">0 minutes</span></p>
+          <button class="quiz-btn primary" id="retake-exam-btn">Retake Exam</button>
+          <button class="quiz-btn secondary" id="review-exam-btn">Review Answers</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 IGCSE Geography Hub — Population Growth Study Guide
+  </footer>
+
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('population_theme');
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.body.classList.add('dark');
+        themeToggle.textContent = '☀️';
+      } else {
+        document.body.classList.remove('dark');
+        themeToggle.textContent = '🌙';
+      }
+    }
+
+    // Apply saved theme or default to light
+    if (saved === 'dark') {
+      applyTheme('dark');
+    } else {
+      applyTheme('light');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      localStorage.setItem('population_theme', isDark ? 'dark' : 'light');
+      themeToggle.textContent = isDark ? '☀️' : '🌙';
+    });
+
+    // Tab navigation
+    function showTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-link').forEach(link => {
+        link.classList.remove('active');
+      });
+      
+      document.getElementById(tabName).classList.add('active');
+      document.querySelector(`.tab-btn[data-tab="${tabName}"]`).classList.add('active');
+      document.querySelector(`.tab-link[data-tab="${tabName}"]`).classList.add('active');
+    }
+
+    // Add event listeners to tab buttons
+    document.querySelectorAll('.tab-btn, .tab-link').forEach(element => {
+      element.addEventListener('click', function(e) {
+        e.preventDefault();
+        const tabName = this.getAttribute('data-tab');
+        showTab(tabName);
+      });
+    });
+
+    // Progress check logic
+    document.getElementById('checkBtn').addEventListener('click', () => {
+      const input = document.getElementById('ans').value.trim();
+      const feedbackEl = document.getElementById('feedback');
+
+      const parsed = parseFloat(input.replace(',', '.'));
+      const correct = 1.5;
+
+      if (isNaN(parsed)) {
+        feedbackEl.textContent = 'Please enter a number, e.g. 1.5';
+        feedbackEl.style.color = '#d9480f';
+        return;
+      }
+
+      const diff = Math.abs(parsed - correct);
+
+      if (diff <= 0.1) {
+        feedbackEl.textContent = '✅ Correct — the Natural Increase Rate is ' + correct + '%.';
+        feedbackEl.style.color = '#16a34a';
+      } else {
+        feedbackEl.textContent = '❌ Not quite. Remember: NIR (%) = (Birth Rate - Death Rate) / 10. The correct answer is ' + correct + '%.';
+        feedbackEl.style.color = '#dc2626';
+      }
+    });
+
+    // Quiz Data
+    const quizQuestions = [
+      {
+        id: 1,
+        type: "multiple-choice",
+        question: "What does CBR stand for in population studies?",
+        options: [
+          "Central Birth Registry",
+          "Crude Birth Rate", 
+          "Child Birth Ratio",
+          "Community Birth Record"
+        ],
+        correct: 1,
+        explanation: "CBR stands for Crude Birth Rate - the number of live births per 1,000 people per year."
+      },
+      {
+        id: 2,
+        type: "calculation",
+        question: "Country X has a CBR of 30 and CDR of 8. Calculate the Natural Increase Rate (NIR) as a percentage.",
+        answer: 2.2,
+        tolerance: 0.1,
+        explanation: "NIR = (CBR - CDR) / 10 = (30 - 8) / 10 = 2.2%"
+      },
+      {
+        id: 3,
+        type: "multiple-choice",
+        question: "Which stage of the DTM is characterized by rapid population growth?",
+        options: [
+          "Stage 1: High Stationary",
+          "Stage 2: Early Expanding",
+          "Stage 3: Late Expanding", 
+          "Stage 4: Low Stationary"
+        ],
+        correct: 1,
+        explanation: "Stage 2 (Early Expanding) has high birth rates and rapidly falling death rates, causing rapid population growth."
+      },
+      {
+        id: 4,
+        type: "multiple-choice",
+        question: "What is 'brain drain' in population geography?",
+        options: [
+          "Loss of memory in aging populations",
+          "Skilled workers emigrating from LEDCs",
+          "Reduced education spending",
+          "Mental health issues in cities"
+        ],
+        correct: 1,
+        explanation: "Brain drain refers to the emigration of highly trained or qualified people from a country."
+      },
+      {
+        id: 5,
+        type: "calculation", 
+        question: "If a country has 1,000 births, 600 deaths, 200 immigrants, and 150 emigrants in a year, what is the total population change?",
+        answer: 450,
+        tolerance: 0,
+        explanation: "Population Change = (Births - Deaths) + (Immigration - Emigration) = (1000 - 600) + (200 - 150) = 400 + 50 = 450"
+      },
+      {
+        id: 6,
+        type: "multiple-choice",
+        question: "Which factor typically leads to LOWER birth rates?",
+        options: [
+          "Religious beliefs favoring large families",
+          "Children as economic assets",
+          "Women's education and career opportunities",
+          "Pro-natalist government policies"
+        ],
+        correct: 2,
+        explanation: "Higher levels of women's education typically lead to delayed marriage and fewer children."
+      },
+      {
+        id: 7,
+        type: "multiple-choice",
+        question: "What is a typical consequence of an aging population (Stage 5 DTM)?",
+        options: [
+          "High unemployment among youth",
+          "Strain on education services",
+          "Increased elderly dependency ratio",
+          "Environmental degradation"
+        ],
+        correct: 2,
+        explanation: "Aging populations lead to a higher elderly dependency ratio, straining healthcare and social services."
+      },
+      {
+        id: 8,
+        type: "multiple-choice",
+        question: "Which of these is an example of a pro-natalist policy?",
+        options: [
+          "China's One-Child Policy",
+          "Family planning education programs",
+          "Hungary's baby bonuses",
+          "Contraception distribution programs"
+        ],
+        correct: 2,
+        explanation: "Pro-natalist policies encourage higher birth rates. Baby bonuses provide financial incentives to have children."
+      }
+    ];
+
+    // Exam questions (more comprehensive)
+    const examQuestions = [
+      {
+        id: 1,
+        type: "multiple-choice",
+        question: "Niger has a Population Growth Rate of approximately 3.8%. This means:",
+        options: [
+          "The population decreases by 3.8% annually",
+          "The population increases by 3.8% annually",
+          "3.8 people are born per 1,000 each year",
+          "The death rate is 3.8 per 1,000"
+        ],
+        correct: 1,
+        explanation: "A positive PGR means the population is increasing by that percentage each year."
+      },
+      {
+        id: 2,
+        type: "calculation",
+        question: "Calculate the NIR for a country with CBR = 25 and CDR = 7.",
+        answer: 1.8,
+        tolerance: 0.1,
+        explanation: "NIR = (25 - 7) / 10 = 1.8%"
+      },
+      {
+        id: 3,
+        type: "short-answer",
+        question: "Name TWO factors that can cause death rates to increase rapidly.",
+        sampleAnswers: ["Wars/conflicts", "Natural disasters", "Famines", "Disease outbreaks", "Poor sanitation", "Lack of healthcare"],
+        explanation: "Any two factors that directly threaten human life and increase mortality rates."
+      },
+      {
+        id: 4,
+        type: "multiple-choice", 
+        question: "Japan has a life expectancy of ~84 years while Sierra Leone has ~55 years. This difference is mainly due to:",
+        options: [
+          "Climate differences",
+          "Population density",
+          "Healthcare and living standards",
+          "Natural resources"
+        ],
+        correct: 2,
+        explanation: "Developed countries like Japan have better healthcare, nutrition, and living conditions."
+      },
+      {
+        id: 5,
+        type: "multiple-choice",
+        question: "Why do Stage 3 countries experience falling birth rates despite low death rates?",
+        options: [
+          "Government anti-natalist policies only",
+          "Increased healthcare costs",
+          "Urbanization and women's education", 
+          "Natural population cycles"
+        ],
+        correct: 2,
+        explanation: "Urbanization, women's education, and economic development lead to smaller family preferences."
+      },
+      {
+        id: 6,
+        type: "calculation",
+        question: "Country Y: Population = 50 million, Births = 800,000, Deaths = 400,000. Calculate the CBR.",
+        answer: 16,
+        tolerance: 0.5,
+        explanation: "CBR = (Births / Total Population) × 1,000 = (800,000 / 50,000,000) × 1,000 = 16 per 1,000"
+      },
+      {
+        id: 7,
+        type: "short-answer",
+        question: "Explain ONE positive and ONE negative impact of rapid population growth.",
+        sampleAnswers: ["Positive: Young workforce, demographic dividend, economic growth potential", "Negative: Strain on resources, environmental degradation, unemployment"],
+        explanation: "Rapid growth can provide economic opportunities but also strain resources and infrastructure."
+      },
+      {
+        id: 8,
+        type: "multiple-choice",
+        question: "What characterizes Stage 5 of the DTM?",
+        options: [
+          "High birth and death rates",
+          "Rapidly falling death rates",
+          "Death rates exceed birth rates",
+          "Stable birth and death rates"
+        ],
+        correct: 2,
+        explanation: "Stage 5 shows population decline as death rates exceed birth rates."
+      },
+      {
+        id: 9,
+        type: "multiple-choice",
+        question: "Which is an example of an anti-natalist policy?",
+        options: [
+          "Free childcare provision",
+          "Maternity leave benefits", 
+          "China's One-Child Policy",
+          "Tax benefits for families"
+        ],
+        correct: 2,
+        explanation: "Anti-natalist policies discourage births. China's One-Child Policy limited family size."
+      },
+      {
+        id: 10,
+        type: "short-answer", 
+        question: "Suggest TWO policies a Stage 5 country might use to maintain its workforce.",
+        sampleAnswers: ["Immigration policies", "Encourage higher birth rates", "Extend working age", "Automation/technology", "Foreign workers programs"],
+        explanation: "Stage 5 countries need policies to address workforce shortages from population decline."
+      }
+    ];
+
+    // Quiz functionality
+    let currentQuizQuestion = 0;
+    let quizAnswers = {};
+    let quizCompleted = false;
+
+    function loadQuizQuestion() {
+      const question = quizQuestions[currentQuizQuestion];
+      const container = document.getElementById('quiz-content');
+      
+      let html = `
+        <div class="question-card">
+          <div class="question-header">
+            <span class="question-number">Question ${currentQuizQuestion + 1}</span>
+            <span class="question-type">${question.type.replace('-', ' ').toUpperCase()}</span>
+          </div>
+          <div class="question-text">${question.question}</div>
+      `;
+
+      if (question.type === 'multiple-choice') {
+        html += '<div class="answer-options">';
+        question.options.forEach((option, index) => {
+          const selected = quizAnswers[question.id] === index ? 'selected' : '';
+          html += `<div class="answer-option ${selected}" data-index="${index}">${option}</div>`;
+        });
+        html += '</div>';
+      } else if (question.type === 'calculation') {
+        const value = quizAnswers[question.id] || '';
+        html += `<input type="text" class="text-answer" placeholder="Enter your numerical answer" value="${value}">`;
+      }
+
+      html += '</div>';
+      container.innerHTML = html;
+
+      // Add event listeners to answer options
+      if (question.type === 'multiple-choice') {
+        document.querySelectorAll('.answer-option').forEach(option => {
+          option.addEventListener('click', function() {
+            const index = parseInt(this.getAttribute('data-index'));
+            selectQuizAnswer(question.id, index);
+          });
+        });
+      } else if (question.type === 'calculation') {
+        document.querySelector('.text-answer').addEventListener('change', function() {
+          setQuizAnswer(question.id, this.value);
+        });
+      }
+
+      // Update progress
+      document.getElementById('quiz-progress').textContent = `${currentQuizQuestion + 1} / ${quizQuestions.length}`;
+      
+      // Update navigation buttons
+      document.getElementById('prev-btn').disabled = currentQuizQuestion === 0;
+      const isLast = currentQuizQuestion === quizQuestions.length - 1;
+      document.getElementById('next-btn').style.display = isLast ? 'none' : 'inline-block';
+      document.getElementById('submit-btn').style.display = isLast ? 'inline-block' : 'none';
+    }
+
+    function selectQuizAnswer(questionId, answerIndex) {
+      quizAnswers[questionId] = answerIndex;
+      // Update UI
+      document.querySelectorAll('.answer-option').forEach((opt, idx) => {
+        opt.classList.toggle('selected', idx === answerIndex);
+      });
+    }
+
+    function setQuizAnswer(questionId, value) {
+      quizAnswers[questionId] = value;
+    }
+
+    function nextQuestion() {
+      if (currentQuizQuestion < quizQuestions.length - 1) {
+        currentQuizQuestion++;
+        loadQuizQuestion();
+      } else {
+        submitQuiz();
+      }
+    }
+
+    function previousQuestion() {
+      if (currentQuizQuestion > 0) {
+        currentQuizQuestion--;
+        loadQuizQuestion();
+      }
+    }
+
+    function submitQuiz() {
+      let score = 0;
+      
+      quizQuestions.forEach(question => {
+        const userAnswer = quizAnswers[question.id];
+        if (question.type === 'multiple-choice') {
+          if (userAnswer === question.correct) score++;
+        } else if (question.type === 'calculation') {
+          const numAnswer = parseFloat(userAnswer);
+          if (!isNaN(numAnswer) && Math.abs(numAnswer - question.answer) <= question.tolerance) score++;
+        }
+      });
+
+      document.getElementById('final-score').textContent = `${score}/${quizQuestions.length}`;
+      
+      let message = 'Great effort!';
+      const percentage = (score / quizQuestions.length) * 100;
+      if (percentage >= 80) message = 'Excellent work! 🌟';
+      else if (percentage >= 60) message = 'Good job! 👍';
+      else if (percentage >= 40) message = 'Keep practicing! 📚';
+      else message = 'Review the topic and try again! 💪';
+      
+      document.getElementById('score-message').textContent = message;
+      document.getElementById('quiz-results').style.display = 'block';
+      document.getElementById('quiz-content').style.display = 'none';
+      document.querySelector('.quiz-controls').style.display = 'none';
+    }
+
+    function restartQuiz() {
+      currentQuizQuestion = 0;
+      quizAnswers = {};
+      quizCompleted = false;
+      document.getElementById('quiz-results').style.display = 'none';
+      document.getElementById('quiz-content').style.display = 'block';
+      document.querySelector('.quiz-controls').style.display = 'flex';
+      loadQuizQuestion();
+    }
+
+    // Add event listeners for quiz buttons
+    document.getElementById('next-btn').addEventListener('click', nextQuestion);
+    document.getElementById('prev-btn').addEventListener('click', previousQuestion);
+    document.getElementById('submit-btn').addEventListener('click', submitQuiz);
+    document.getElementById('restart-quiz-btn').addEventListener('click', restartQuiz);
+
+    // Initialize quiz
+    loadQuizQuestion();
+
+    // Exam functionality
+    let currentExamQuestion = 0;
+    let examAnswers = {};
+    let examCompleted = false;
+    let examStartTime;
+    let examTimer;
+    let examTimeLeft = 15 * 60; // 15 minutes in seconds
+
+    function formatTime(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function startExamTimer() {
+      examStartTime = new Date();
+      examTimeLeft = 15 * 60; // Reset to 15 minutes
+      
+      const timerElement = document.getElementById('exam-timer');
+      timerElement.textContent = formatTime(examTimeLeft);
+      
+      examTimer = setInterval(() => {
+        examTimeLeft--;
+        
+        if (examTimeLeft <= 0) {
+          clearInterval(examTimer);
+          submitExam();
+          return;
+        }
+        
+        // Add warning class when less than 2 minutes remain
+        if (examTimeLeft <= 120) {
+          timerElement.classList.add('warning');
+        }
+        
+        timerElement.textContent = formatTime(examTimeLeft);
+      }, 1000);
+    }
+
+    function loadExamQuestion() {
+      const question = examQuestions[currentExamQuestion];
+      const container = document.getElementById('exam-questions');
+      
+      let html = `
+        <div class="question-card">
+          <div class="question-header">
+            <span class="question-number">Question ${currentExamQuestion + 1}</span>
+            <span class="question-type">${question.type.replace('-', ' ').toUpperCase()}</span>
+          </div>
+          <div class="question-text">${question.question}</div>
+      `;
+
+      if (question.type === 'multiple-choice') {
+        html += '<div class="answer-options">';
+        question.options.forEach((option, index) => {
+          const selected = examAnswers[question.id] === index ? 'selected' : '';
+          html += `<div class="answer-option ${selected}" data-index="${index}">${option}</div>`;
+        });
+        html += '</div>';
+      } else if (question.type === 'calculation') {
+        const value = examAnswers[question.id] || '';
+        html += `<input type="text" class="text-answer" placeholder="Enter your numerical answer" value="${value}">`;
+      } else if (question.type === 'short-answer') {
+        const value = examAnswers[question.id] || '';
+        html += `<textarea class="text-answer" placeholder="Type your answer here" rows="4">${value}</textarea>`;
+      }
+
+      html += '</div>';
+      container.innerHTML = html;
+
+      // Add event listeners to answer options
+      if (question.type === 'multiple-choice') {
+        document.querySelectorAll('.answer-option').forEach(option => {
+          option.addEventListener('click', function() {
+            const index = parseInt(this.getAttribute('data-index'));
+            selectExamAnswer(question.id, index);
+          });
+        });
+      } else if (question.type === 'calculation') {
+        document.querySelector('.text-answer').addEventListener('change', function() {
+          setExamAnswer(question.id, this.value);
+        });
+      } else if (question.type === 'short-answer') {
+        document.querySelector('.text-answer').addEventListener('change', function() {
+          setExamAnswer(question.id, this.value);
+        });
+      }
+
+      // Update progress
+      document.getElementById('exam-current').textContent = currentExamQuestion + 1;
+      document.getElementById('exam-total').textContent = examQuestions.length;
+      
+      // Update navigation buttons
+      document.getElementById('exam-prev').disabled = currentExamQuestion === 0;
+      const isLast = currentExamQuestion === examQuestions.length - 1;
+      document.getElementById('exam-next').style.display = isLast ? 'none' : 'inline-block';
+      document.getElementById('exam-submit').style.display = isLast ? 'inline-block' : 'none';
+    }
+
+    function selectExamAnswer(questionId, answerIndex) {
+      examAnswers[questionId] = answerIndex;
+      // Update UI
+      document.querySelectorAll('.answer-option').forEach((opt, idx) => {
+        opt.classList.toggle('selected', idx === answerIndex);
+      });
+    }
+
+    function setExamAnswer(questionId, value) {
+      examAnswers[questionId] = value;
+    }
+
+    function nextExamQuestion() {
+      if (currentExamQuestion < examQuestions.length - 1) {
+        currentExamQuestion++;
+        loadExamQuestion();
+      }
+    }
+
+    function previousExamQuestion() {
+      if (currentExamQuestion > 0) {
+        currentExamQuestion--;
+        loadExamQuestion();
+      }
+    }
+
+    function startExam() {
+      document.getElementById('exam-setup').style.display = 'none';
+      document.getElementById('exam-content').style.display = 'block';
+      currentExamQuestion = 0;
+      examAnswers = {};
+      examCompleted = false;
+      loadExamQuestion();
+      startExamTimer();
+    }
+
+    function submitExam() {
+      clearInterval(examTimer);
+      
+      let score = 0;
+      
+      examQuestions.forEach(question => {
+        const userAnswer = examAnswers[question.id];
+        
+        if (question.type === 'multiple-choice') {
+          if (userAnswer === question.correct) score++;
+        } else if (question.type === 'calculation') {
+          const numAnswer = parseFloat(userAnswer);
+          if (!isNaN(numAnswer) && Math.abs(numAnswer - question.answer) <= question.tolerance) score++;
+        } else if (question.type === 'short-answer') {
+          // For short answers, we'll just count them as attempted for now
+          // In a real app, these would need manual grading or more sophisticated checking
+          if (userAnswer && userAnswer.trim().length > 0) score++;
+        }
+      });
+
+      document.getElementById('exam-final-score').textContent = `${score}/${examQuestions.length}`;
+      
+      let message = 'Good effort!';
+      const percentage = (score / examQuestions.length) * 100;
+      if (percentage >= 80) message = 'Excellent work! 🌟';
+      else if (percentage >= 60) message = 'Good job! 👍';
+      else if (percentage >= 40) message = 'Keep practicing! 📚';
+      else message = 'Review the topic and try again! 💪';
+      
+      document.getElementById('exam-score-message').textContent = message;
+      
+      // Calculate time taken
+      const endTime = new Date();
+      const timeTaken = Math.floor((endTime - examStartTime) / 1000); // in seconds
+      const minutesTaken = Math.floor(timeTaken / 60);
+      const secondsTaken = timeTaken % 60;
+      document.getElementById('time-taken').textContent = `${minutesTaken} minutes ${secondsTaken} seconds`;
+      
+      document.getElementById('exam-results').style.display = 'block';
+      document.getElementById('exam-content').style.display = 'none';
+    }
+
+    function restartExam() {
+      document.getElementById('exam-results').style.display = 'none';
+      startExam();
+    }
+
+    function reviewExam() {
+      // This would show a review of all questions with correct answers
+      // For simplicity, we'll just restart the exam for now
+      restartExam();
+    }
+
+    // Add event listeners for exam buttons
+    document.getElementById('start-exam-btn').addEventListener('click', startExam);
+    document.getElementById('exam-next').addEventListener('click', nextExamQuestion);
+    document.getElementById('exam-prev').addEventListener('click', previousExamQuestion);
+    document.getElementById('exam-submit').addEventListener('click', submitExam);
+    document.getElementById('retake-exam-btn').addEventListener('click', restartExam);
+    document.getElementById('review-exam-btn').addEventListener('click', reviewExam);
+  </script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rivers & Coasts 🌊🏞️ — IGCSE Geography</title>
+  <style>
+    /* --- Base Variables --- */
+    :root{
+      --bg:#f4f7fb;
+      --card-shadow: 0 6px 18px rgba(15,23,42,0.08);
+      --accent: #2b6cb0;
+      --text:#1f2937;
+      --muted:#556077;
+      --maxw:1100px;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      transition: background .25s ease, color .25s ease;
+      padding-bottom:40px;
+    }
+    body.dark{
+      --bg:#0f1724;
+      --card-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --accent:#60a5fa;
+      --text:#e6eef8;
+      --muted:#9fb5d6;
+    }
+
+    /* --- Header --- */
+    header{
+      max-width:var(--maxw);
+      margin:18px auto;
+      padding:18px 20px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .brand h1{
+      margin:0;
+      font-size:1.25rem;
+      letter-spacing: -0.2px;
+    }
+    nav.toplinks a{
+      margin-left:12px;
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+    }
+    nav.toplinks a.active{ color:var(--accent); text-decoration:underline; }
+
+    .theme-toggle{
+      padding:8px 12px;
+      border-radius:10px;
+      border:none;
+      background:#fff;
+      color:var(--accent);
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .theme-toggle{
+      background: rgba(255,255,255,0.04);
+      color: var(--accent);
+    }
+
+    /* --- Main Container --- */
+    main.container{
+      max-width:var(--maxw);
+      margin: 12px auto;
+      padding: 0 20px;
+    }
+
+    /* --- Intro --- */
+    .intro{
+      background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));
+      border-radius:14px;
+      padding:18px;
+      box-shadow: var(--card-shadow);
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    body.dark .intro{ background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03)); }
+
+    .intro .left { flex:1; }
+    .intro h2{ margin:0 0 6px 0; font-size:1.25rem; }
+    .intro p{ margin:0; color:var(--muted); }
+
+    /* --- Card styling (with specific topic color) --- */
+    .topic-card{
+      border-radius:12px;
+      padding:18px;
+      margin: 14px 0;
+      box-shadow: var(--card-shadow);
+      transition: transform .18s ease, box-shadow .18s ease;
+      text-decoration:none;
+    }
+    .topic-card:hover{ transform: translateY(-6px); box-shadow: 0 16px 30px rgba(2,6,23,0.08); }
+
+    .topic-card h3, .topic-card h4 { margin:0 0 10px 0; font-size:1.1rem; }
+    .topic-card h4 { font-size: 1rem; margin-top: 15px; }
+    .topic-card p, .topic-card ul{ margin:0 0 8px 0; font-size:0.95rem; line-height:1.6; color: rgba(0,0,0,0.7); }
+    .topic-card ul { padding-left: 20px; }
+    .topic-card li { margin-bottom: 4px; }
+    .topic-card strong { color: rgba(0,0,0,0.85); }
+
+
+    /* --- Specific color for Rivers & Coasts --- */
+    .rivers-topic {
+        background: linear-gradient(135deg,#cfe3ff,#9ec5ff); /* Light mode */
+        color:#111;
+    }
+    body.dark .rivers-topic {
+        background: linear-gradient(135deg,#1e4a78,#2b6fb5); /* Dark mode */
+        color:var(--text); /* Use --text for dark mode content */
+    }
+    /* Ensure text within dark mode cards is readable */
+    body.dark .topic-card p, body.dark .topic-card ul, body.dark .topic-card strong {
+        color: var(--text);
+    }
+    .icon { font-size: 1.3rem; margin-right: 8px; vertical-align: middle; }
+
+
+    /* Exam tip style */
+    .exam-tip {
+      background: rgba(0,0,0,0.05);
+      border-left: 4px solid var(--accent);
+      padding: 10px 15px;
+      margin-top: 15px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: var(--muted);
+    }
+    body.dark .exam-tip {
+      background: rgba(255,255,255,0.05);
+      border-left-color: var(--accent);
+      color: var(--muted);
+    }
+
+    /* --- Progress Check --- */
+    .progress{
+      margin-top:28px;
+      padding:18px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.9));
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .progress{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04)); }
+
+    .progress label{ display:block; margin-top:10px; font-weight:700; }
+    .progress input[type="text"]{ width:100%; padding:8px; border-radius:8px; border:1px solid rgba(0,0,0,0.12); margin-top:6px; }
+    body.dark .progress input[type="text"]{ border-color: rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); color:var(--text); }
+
+    .progress button{
+      margin-top:12px;
+      padding:10px 14px;
+      border-radius:9px;
+      border:none;
+      background:var(--accent);
+      color:white;
+      cursor:pointer;
+      font-weight:800;
+    }
+    .progress button:hover { opacity: 0.9; }
+    .feedback{ margin-top:10px; font-weight:700; }
+
+    /* --- Footer --- */
+    footer{
+      max-width:var(--maxw);
+      margin:28px auto 60px;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* small screen tweaks */
+    @media (max-width:520px){
+      .intro{ flex-direction:column; text-align:center; gap:8px;}
+      .theme-toggle { position:static; margin-top:6px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div style="font-size:22px">🌍</div>
+      <div>
+        <h1>IGCSE Geography</h1>
+        <div style="font-size:0.85rem; color:var(--muted)">Clear topic guides • exam tips • progress checks</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <nav class="toplinks">
+        <a href="geo.html">Back to Topics</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="left">
+        <h2 id="intro-title">Rivers & Coasts — Detailed Topic</h2>
+        <p>Explore the fascinating processes and landforms associated with rivers and coastal environments, along with their management strategies.</p>
+      </div>
+      <div style="text-align:right; min-width:140px;">
+        <div style="font-weight:800; color:var(--muted)">Topic</div>
+        <div style="font-weight:700; font-size:0.95rem;">Rivers & Coasts</div>
+      </div>
+    </section>
+
+    <div class="topic-card rivers-topic">
+      <h3><span class="icon">🏞️</span>River Processes: Shaping the Landscape</h3>
+      <p>Rivers are powerful agents of change, constantly eroding, transporting, and depositing material as they flow from source to mouth.</p>
+      <h4>Erosion: Wearing Away the Land</h4>
+      <ul>
+        <li><strong>Hydraulic action:</strong> The force of water hitting river banks and beds, compressing air into cracks. This pressure eventually dislodges material.</li>
+        <li><strong>Abrasion (Corrasion):</strong> The river's load (pebbles, sand, silt) grinds against the bed and banks, like sandpaper, wearing them away.</li>
+        <li><strong>Attrition:</strong> Rocks and pebbles carried by the river collide with each other, breaking down into smaller, rounder, smoother pieces.</li>
+        <li><strong>Solution (Corrosion):</strong> Soluble rocks (e.g., limestone) are dissolved by weak acids in the river water.</li>
+      </ul>
+      <h4>Transportation: Moving the Load</h4>
+      <p>The river carries eroded material downstream in four main ways, collectively known as the 'river's load'.</p>
+      <ul>
+        <li><strong>Traction:</strong> Large, heavy rocks and boulders are rolled along the river bed, especially during high flow.</li>
+        <li><strong>Saltation:</strong> Smaller pebbles and stones are bounced or hopped along the river bed.</li>
+        <li><strong>Suspension:</strong> Fine particles of sand, silt, and clay are carried along within the water column, making the water look murky.</li>
+        <li><strong>Solution:</strong> Dissolved minerals are carried invisibly within the water.</li>
+      </ul>
+      <h4>Deposition: Dropping the Load</h4>
+      <p>Deposition occurs when the river loses energy and can no longer carry its load. This happens when:</p>
+      <ul>
+        <li>River velocity decreases (e.g., on the inside of bends, at the river mouth, or during dry spells).</li>
+        <li>The volume of water decreases.</li>
+        <li>The river enters a lake or the sea.</li>
+      </ul>
+      <div class="exam-tip">Exam tip: When describing river processes, always try to explain *how* they occur, not just name them. For example, 'Hydraulic action involves the force of water...'</div>
+    </div>
+
+    <div class="topic-card rivers-topic">
+      <h3><span class="icon">💧</span>River Landforms: From Source to Sea</h3>
+      <p>The dominant processes (erosion, transport, deposition) create distinct landforms in the upper, middle, and lower courses of a river.</p>
+      <h4>Upper Course (Erosional Dominance)</h4>
+      <ul>
+        <li><strong>V-shaped valleys:</strong> Formed by intense vertical erosion by the river, combined with weathering and mass movement on the valley sides.</li>
+        <li><strong>Interlocking spurs:</strong> As the river erodes downwards, it flows around alternating ridges of hard rock, creating a zigzag pattern.</li>
+        <li><strong>Waterfalls & Gorges:</strong> Occur where a band of hard rock lies over softer rock. The softer rock is eroded more quickly, creating a step. The hard rock eventually undercuts, collapses, and the waterfall retreats upstream, forming a steep-sided gorge.</li>
+      </ul>
+      <h4>Middle Course (Erosion & Deposition in Balance)</h4>
+      <ul>
+        <li><strong>Meanders:</strong> Large bends in the river. Formed by a combination of lateral erosion on the outer bend (faster flow) and deposition on the inner bend (slower flow).</li>
+        <li><strong>Ox-bow lakes:</strong> Form when a meander neck is progressively narrowed by erosion on its outer banks during floods, eventually cutting through. The main flow then follows the straighter path, abandoning the meander, which fills with sediment.</li>
+      </ul>
+      <h4>Lower Course (Depositional Dominance)</h4>
+      <ul>
+        <li><strong>Floodplains:</strong> Wide, flat areas of land either side of the river, formed by the deposition of silt and alluvium during floods.</li>
+        <li><strong>Levees:</strong> Raised banks along the sides of the river channel, formed by coarser sediments being deposited near the river bank during successive floods.</li>
+        <li><strong>Deltas:</strong> Fan-shaped areas of sediment deposited at the river mouth, where the river meets a large body of water (like a sea or lake) and loses energy rapidly.</li>
+      </ul>
+    </div>
+
+    <div class="topic-card rivers-topic">
+      <h3><span class="icon">🌊</span>Coastal Processes: The Dynamic Interface</h3>
+      <p>Coasts are shaped by marine processes (waves, tides, currents) and terrestrial processes (weathering, mass movement).</p>
+      <h4>Erosion: Waves Attacking the Shore</h4>
+      <ul>
+        <li><strong>Hydraulic action:</strong> The force of waves hitting the cliff face and forcing air into cracks.</li>
+        <li><strong>Abrasion (Corrasion):</strong> Sediment carried by waves is thrown against the cliff, wearing it away.</li>
+        <li><strong>Attrition:</strong> Pebbles and rocks on the beach are rounded and smoothed as they collide with each other.</li>
+        <li><strong>Solution (Corrosion):</strong> Chemical reaction between seawater and soluble rocks.</li>
+      </ul>
+      <h4>Transportation: Moving Sediment Along the Coast</h4>
+      <ul>
+        <li><strong>Longshore drift:</strong> The main process for moving sediment along the coast. Waves approach the shore at an angle (driven by prevailing winds), carrying sediment up the beach. The backwash then carries it straight back down. This zig-zag movement results in net transport along the coast.</li>
+        <li>Other methods: Traction, Saltation, Suspension, and Solution also occur, similar to rivers, but are driven by wave and current energy.</li>
+      </ul>
+      <h4>Deposition: Building Coastal Features</h4>
+      <p>Deposition occurs when wave energy decreases, typically in sheltered bays or when longshore drift is interrupted.</p>
+      <ul>
+        <li>Factors: Reduced wave energy, high sediment supply, presence of obstacles.</li>
+      </ul>
+    </div>
+
+    <div class="topic-card rivers-topic">
+      <h3><span class="icon">🏖️</span>Coastal Landforms: Sculpted by the Sea</h3>
+      <p>Coasts exhibit a variety of landforms, categorised by the dominant process that created them.</p>
+      <h4>Erosional Coastal Landforms</h4>
+      <ul>
+        <li><strong>Cliffs & Wave-Cut Platforms:</strong> Waves erode the base of a cliff, creating a wave-cut notch. The cliff above collapses, and the process repeats, causing the cliff to retreat and leaving a gently sloping wave-cut platform at its base.</li>
+        <li><strong>Headlands & Bays:</strong> Form on discordant coastlines where alternating bands of hard and soft rock meet the sea. Soft rock erodes faster, forming bays, while resistant hard rock remains as headlands.</li>
+        <li><strong>Caves, Arches, Stacks, Stumps:</strong> These form from the erosion of headlands. Weaknesses (cracks) in the headland are enlarged by hydraulic action and abrasion to form caves. If two caves on opposite sides of a headland join, or a cave goes through, an arch forms. The arch eventually collapses, leaving a stack (an isolated pillar of rock). The stack is then eroded to form a stump.</li>
+      </ul>
+      <h4>Depositional Coastal Landforms</h4>
+      <ul>
+        <li><strong>Beaches:</strong> Accumulations of sand, shingle, or pebbles found at the coast. Formed by deposition of material by constructive waves.</li>
+        <li><strong>Spits:</strong> Long, narrow ridges of sand or shingle attached to the land at one end, extending out into the sea or across a river estuary. Formed by longshore drift depositing material where the coastline changes direction or river currents interfere.</li>
+        <li><strong>Bars:</strong> Form when a spit grows across a bay, connecting two headlands and enclosing a lagoon behind it.</li>
+        <li><strong>Tombolos:</strong> A bar that connects an island to the mainland.</li>
+        <li><strong>Sand Dunes:</strong> Piles of sand blown inland from beaches by the wind, often stabilised by vegetation (e.g., marram grass).</li>
+      </ul>
+      <div class="exam-tip">Exam tip: When explaining the formation of a sequence like caves, arches, stacks, stumps, it's crucial to describe the *stages* of erosion in order. Visual diagrams can also be very helpful.</div>
+    </div>
+
+    <div class="topic-card rivers-topic">
+      <h3><span class="icon">🛡️</span>River & Coastal Management: Balancing Nature and Human Needs</h3>
+      <p>Rivers and coasts are vital but dynamic environments. Management strategies are used to protect human populations and infrastructure from flooding and erosion.</p>
+      <h4>Hard Engineering: Artificial Structures</h4>
+      <ul>
+        <li><strong>Dams & Reservoirs (Rivers):</strong> Large barriers built across rivers to store water, regulate flow, and prevent flooding downstream. Also used for hydroelectric power and water supply.</li>
+        <li><strong>Embankments/Levees (Rivers):</strong> Raised banks built along river channels to increase their capacity and prevent flooding of adjacent land.</li>
+        <li><strong>Groynes (Coasts):</strong> Timber or rock structures built at right angles to the beach to trap sediment moved by longshore drift, creating wider beaches. This helps to protect the land behind and reduces erosion further down the coast.</li>
+        <li><strong>Sea Walls (Coasts):</strong> Concrete or rock barriers built at the foot of cliffs or at the back of beaches to protect against wave attack and erosion. Very expensive but highly effective.</li>
+        <li><strong>Rock Armour (Rip-rap) (Coasts):</strong> Large boulders placed at the base of cliffs or in front of sea walls to absorb wave energy.</li>
+        <li><strong>Gabions (Coasts/Rivers):</strong> Wire cages filled with rocks, often used to stabilise slopes or create revetments.</li>
+      </ul>
+      <h4>Soft Engineering: Working with Nature</h4>
+      <ul>
+        <li><strong>Afforestation / Reforestation (Rivers):</strong> Planting trees in a river's drainage basin increases interception and absorption of rainfall, reducing surface runoff and the risk of flooding.</li>
+        <li><strong>River Restoration (Rivers):</strong> Restoring sections of rivers to their natural state, often by removing artificial banks or obstacles, allowing floodwaters to spread naturally.</li>
+        <li><strong>Beach Nourishment (Coasts):</strong> Importing sand or shingle and adding it to existing beaches to make them wider and higher, absorbing wave energy and protecting the coastline.</li>
+        <li><strong>Dune Stabilisation (Coasts):</strong> Planting vegetation (e.g., marram grass) on sand dunes to prevent them from being eroded by wind and waves, providing a natural barrier.</li>
+        <li><strong>Managed Retreat (Coasts):</strong> Allowing the coastline to erode naturally in areas where the land is of low value, sometimes creating new habitats (e.g., salt marshes). This is a sustainable, long-term approach.</li>
+        <li><strong>Wetland Creation (Rivers/Coasts):</strong> Creating or restoring marshy areas adjacent to rivers or coasts to store excess water, absorb wave energy, and provide wildlife habitats.</li>
+      </ul>
+      <div class="exam-tip">Compare hard and soft engineering strategies. Consider their costs, effectiveness, sustainability, environmental impact, and aesthetic appeal. Soft engineering is often more environmentally friendly and sustainable in the long term.</div>
+    </div>
+
+    <section class="progress" aria-labelledby="progress-title">
+      <h3 id="progress-title">Quick Progress Check — Rivers & Coasts</h3>
+      <p>Identify one erosional river landform, one depositional coastal landform, and one hard engineering management strategy.</p>
+
+      <label for="erosion">Erosional River Landform</label>
+      <input type="text" id="erosion" placeholder="e.g. Waterfall">
+
+      <label for="deposition">Depositional Coastal Landform</label>
+      <input type="text" id="deposition" placeholder="e.g. Beach">
+
+      <label for="management">Hard Engineering Management Strategy</label>
+      <input type="text" id="management" placeholder="e.g. Sea wall">
+
+      <button id="checkBtn">Check Answers</button>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2025 SaveMyLife — IGCSE Geography | Rivers & Coasts.
+  </footer>
+
+  <script>
+    // Theme persistence across pages using localStorage
+    const themeToggle = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('sml_theme'); // sml = SaveMyLife
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.body.classList.add('dark');
+        themeToggle.textContent = '☀️';
+      } else {
+        document.body.classList.remove('dark');
+        themeToggle.textContent = '🌙';
+      }
+    }
+
+    // Initialize
+    if (saved === 'dark') applyTheme('dark');
+    else applyTheme('light');
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      localStorage.setItem('sml_theme', isDark ? 'dark' : 'light');
+      applyTheme(isDark ? 'dark' : 'light');
+    });
+
+    // Progress check logic for Rivers & Coasts
+    document.getElementById('checkBtn').addEventListener('click', () => {
+      const erosion = document.getElementById('erosion').value.trim().toLowerCase();
+      const deposition = document.getElementById('deposition').value.trim().toLowerCase();
+      const management = document.getElementById('management').value.trim().toLowerCase();
+      const feedbackEl = document.getElementById('feedback');
+
+      const erosionCorrect = ['waterfall', 'v-shaped valley', 'gorge', 'interlocking spur'];
+      const depositionCorrect = ['beach', 'spit', 'bar', 'tombolo', 'sand dune', 'floodplain', 'levee', 'delta'];
+      const managementCorrect = ['dam', 'embankment', 'groyne', 'sea wall', 'rock armour', 'gabions'];
+
+      let erosionFlag = erosionCorrect.some(item => erosion.includes(item));
+      let depositionFlag = depositionCorrect.some(item => deposition.includes(item));
+      let managementFlag = managementCorrect.some(item => management.includes(item));
+
+      let allCorrect = erosionFlag && depositionFlag && managementFlag;
+
+      if (erosion.length < 3 || deposition.length < 3 || management.length < 3) {
+        feedbackEl.textContent = 'Please provide a more complete answer for all three.';
+        feedbackEl.style.color = '#d9480f';
+      } else if (allCorrect) {
+        feedbackEl.textContent = '✅ All answers are correct! Well done.';
+        feedbackEl.style.color = '#16a34a';
+      } else {
+        let feedbackText = '❌ Not quite. Review your answers. Examples:';
+        if (!erosionFlag) feedbackText += '\nErosional river landform: Waterfall, V-shaped valley, Gorge';
+        if (!depositionFlag) feedbackText += '\nDepositional coastal landform: Beach, Spit, Bar, Tombolo, Delta';
+        if (!managementFlag) feedbackText += '\nHard engineering: Dam, Groyne, Sea wall, Rock armour';
+        feedbackEl.textContent = feedbackText;
+        feedbackEl.style.color = '#dc2626';
+      }
+    });
+  </script>
+</body>
+</html>

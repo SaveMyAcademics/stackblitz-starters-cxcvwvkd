@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Population Structure 🏙️ — IGCSE Geography</title>
+  <style>
+    /* --- Base Variables (from geo.html) --- */
+    :root{
+      --bg:#f4f7fb;
+      --card-shadow: 0 6px 18px rgba(15,23,42,0.08);
+      --accent: #2b6cb0;
+      --text:#1f2937;
+      --muted:#556077;
+      --maxw:1100px;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      transition: background .25s ease, color .25s ease;
+      padding-bottom:40px;
+    }
+    body.dark{
+      --bg:#0f1724;
+      --card-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --accent:#60a5fa;
+      --text:#e6eef8;
+      --muted:#9fb5d6;
+    }
+
+    /* --- Header (from geo.html) --- */
+    header{
+      max-width:var(--maxw);
+      margin:18px auto;
+      padding:18px 20px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .brand h1{
+      margin:0;
+      font-size:1.25rem;
+      letter-spacing: -0.2px;
+    }
+    nav.toplinks a{ /* Simplified for sub-page, only 'Back to Topics' */
+      margin-left:12px;
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+    }
+    nav.toplinks a.active{ color:var(--accent); text-decoration:underline; }
+
+    .theme-toggle{
+      padding:8px 12px;
+      border-radius:10px;
+      border:none;
+      background:#fff;
+      color:var(--accent);
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .theme-toggle{
+      background: rgba(255,255,255,0.04);
+      color: var(--accent);
+    }
+
+    /* --- Main Container (from geo.html) --- */
+    main.container{
+      max-width:var(--maxw);
+      margin: 12px auto;
+      padding: 0 20px;
+    }
+
+    /* --- Intro (from geo.html) --- */
+    .intro{
+      background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));
+      border-radius:14px;
+      padding:18px;
+      box-shadow: var(--card-shadow);
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    body.dark .intro{ background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03)); }
+
+    .intro .left { flex:1; }
+    .intro h2{ margin:0 0 6px 0; font-size:1.25rem; }
+    .intro p{ margin:0; color:var(--muted); }
+
+    /* --- Card styling (from geo.html, with specific topic color) --- */
+    .topic-card{
+      border-radius:12px;
+      padding:18px; /* Slightly more padding for content cards */
+      margin: 14px 0;
+      color:#111; /* Default for light mode */
+      box-shadow: var(--card-shadow);
+      transition: transform .18s ease, box-shadow .18s ease;
+      text-decoration:none;
+    }
+    .topic-card:hover{ transform: translateY(-6px); box-shadow: 0 16px 30px rgba(2,6,23,0.08); }
+
+    .topic-card h3{ margin:0 0 10px 0; font-size:1.1rem; }
+    .topic-card p, .topic-card ul{ margin:0 0 8px 0; font-size:0.95rem; line-height:1.6; color: rgba(0,0,0,0.7); }
+    .topic-card ul { padding-left: 20px; }
+    .topic-card li { margin-bottom: 4px; }
+    .topic-card strong { color: rgba(0,0,0,0.85); }
+
+
+    /* --- Specific color for Population Structure (from geo.html) --- */
+    .population-structure-topic {
+        background: linear-gradient(135deg,#c5f7ff,#90e0ef); /* Light mode */
+        color:#111;
+    }
+    body.dark .population-structure-topic {
+        background: linear-gradient(135deg,#1b6b79,#3aa0b3); /* Dark mode */
+        color:var(--text); /* Use --text for dark mode content */
+    }
+    /* Ensure text within dark mode cards is readable */
+    body.dark .topic-card p, body.dark .topic-card ul, body.dark .topic-card strong {
+        color: var(--text);
+    }
+
+
+    /* Exam tip style (matching Maths/Geo main) */
+    .exam-tip {
+      background: rgba(0,0,0,0.05); /* Slightly transparent background */
+      border-left: 4px solid var(--accent); /* Accent color border */
+      padding: 10px 15px;
+      margin-top: 15px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: var(--muted);
+    }
+    body.dark .exam-tip {
+      background: rgba(255,255,255,0.05);
+      border-left-color: var(--accent);
+      color: var(--muted);
+    }
+
+    /* --- Progress Check (from geo.html) --- */
+    .progress{
+      margin-top:28px; /* Slightly more space */
+      padding:18px; /* Slightly more padding */
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.9));
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .progress{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04)); }
+
+    .progress label{ display:block; margin-top:10px; font-weight:700; }
+    .progress input[type="text"]{ width:100%; padding:8px; border-radius:8px; border:1px solid rgba(0,0,0,0.12); margin-top:6px; }
+    body.dark .progress input[type="text"]{ border-color: rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); color:var(--text); }
+    .progress input[type="number"]{ width:100%; padding:8px; border-radius:8px; border:1px solid rgba(0,0,0,0.12); margin-top:6px; }
+    body.dark .progress input[type="number"]{ border-color: rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); color:var(--text); }
+
+
+    .progress button{
+      margin-top:12px;
+      padding:10px 14px;
+      border-radius:9px;
+      border:none;
+      background:var(--accent);
+      color:white;
+      cursor:pointer;
+      font-weight:800;
+    }
+    .progress button:hover { opacity: 0.9; }
+    .feedback{ margin-top:10px; font-weight:700; }
+
+    /* --- Footer (from geo.html) --- */
+    footer{
+      max-width:var(--maxw);
+      margin:28px auto 60px;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* small screen tweaks */
+    @media (max-width:520px){
+      .intro{ flex-direction:column; text-align:center; gap:8px;}
+      .theme-toggle { position:static; margin-top:6px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div style="font-size:22px">🌍</div>
+      <div>
+        <h1>IGCSE Geography</h1>
+        <div style="font-size:0.85rem; color:var(--muted)">Clear topic guides • exam tips • progress checks</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <nav class="toplinks">
+        <!-- Only 'Back to Topics' link as requested -->
+        <a href="geo.html">Back to Topics</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="left">
+        <h2 id="intro-title">Population Structure — Detailed Topic</h2>
+        <p>Understand how populations are structured by age and sex, and the implications for a country's development.</p>
+      </div>
+      <div style="text-align:right; min-width:140px;">
+        <div style="font-weight:800; color:var(--muted)">Topic</div>
+        <div style="font-weight:700; font-size:0.95rem;">Population Structure</div>
+      </div>
+    </section>
+
+    <div class="topic-card population-structure-topic">
+      <h3>1. Key Terms & Concepts</h3>
+      <ul>
+        <li><strong>Population Structure:</strong> The composition of a population, usually in terms of age and sex.</li>
+        <li><strong>Age-Sex Pyramid (Population Pyramid):</strong> A graphical illustration that shows the distribution of various age groups in a population, which forms the shape of a pyramid when the population is growing. Males are typically on the left, females on the right, and age groups arranged vertically.</li>
+        <li><strong>Cohort:</strong> A group of individuals who share a common characteristic, such as being born in the same year or period.</li>
+        <li><strong>Dependency Ratio:</strong> A measure showing the ratio of dependents (people who are too young or too old to work) to the total working-age population.</li>
+        <li><strong>Youth Dependency Ratio:</strong> The ratio of those aged 0-14 to the working-age population (15-64).</li>
+        <li><strong>Old-Age Dependency Ratio:</strong> The ratio of those aged 65+ to the working-age population (15-64).</li>
+        <li><strong>Working-Age Population:</strong> Typically defined as individuals between 15 and 64 years old.</li>
+      </ul>
+      <div class="exam-tip">Exam Tip: Be precise with definitions. For population pyramid, mention both age AND sex distribution.</div>
+    </div>
+
+    <div class="topic-card population-structure-topic">
+      <h3>2. Interpreting Population Pyramids</h3>
+      <p>Population pyramids provide insights into a country's past, present, and future population trends. Key features to look for:</p>
+      <ul>
+        <li><strong>Base:</strong> Width indicates birth rate (wide base = high birth rate; narrow base = low birth rate).</li>
+        <li><strong>Middle:</strong> Represents the working-age population (15-64 years).</li>
+        <li><strong>Apex (Top):</strong> Reflects the life expectancy (narrow top = low life expectancy; wider top = high life expectancy).</li>
+        <li><strong>Indents/Bulges:</strong> Can show impacts of historical events like wars, famines (indents) or baby booms (bulges).</li>
+        <li><strong>Asymmetry:</strong> Differences between male and female sides can indicate gender-selective migration or conflict.</li>
+      </ul>
+      <h4>Common Pyramid Shapes & What They Indicate:</h4>
+      <p>
+        <strong>a) Expansive/Rapid Growth Pyramid:</strong>
+        <br>
+        <p>
+          <img src="https://via.placeholder.com/300x200?text=Expansive+Pyramid" alt="Expansive Population Pyramid" style="max-width:100%; height:auto; display:block; margin: 10px 0;">
+        </p>
+        <ul>
+          <li><strong>Shape:</strong> Wide base, rapidly tapering to a narrow top.</li>
+          <li><strong>Characteristics:</strong> High birth rates, high death rates (especially infant mortality), low life expectancy. Large proportion of young dependents.</li>
+          <li><strong>Typical of:</strong> LEDCs (e.g., Niger, Afghanistan).</li>
+          <li><strong>Implications:</strong> High youth dependency, strain on basic services (schools, healthcare), potential for large future workforce.</li>
+        </ul>
+      </p>
+      <p>
+        <strong>b) Stationary/Slow Growth Pyramid:</strong>
+        <br>
+        <p>
+          <img src="https://via.placeholder.com/300x200?text=Stationary+Pyramid" alt="Stationary Population Pyramid" style="max-width:100%; height:auto; display:block; margin: 10px 0;">
+        </p>
+        <ul>
+          <li><strong>Shape:</strong> More rectangular shape, slightly tapering towards the top.</li>
+          <li><strong>Characteristics:</strong> Declining birth rates, low and stable death rates, increasing life expectancy. More balanced age distribution.</li>
+          <li><strong>Typical of:</strong> NICs or countries in transition (e.g., Brazil, India).</li>
+          <li><strong>Implications:</strong> Moderate dependency burden, growing workforce, improving social services.</li>
+        </ul>
+      </p>
+      <p>
+        <strong>c) Constrictive/Declining Growth Pyramid:</strong>
+        <br>
+        <p>
+          <img src="https://via.placeholder.com/300x200?text=Constrictive+Pyramid" alt="Constrictive Population Pyramid" style="max-width:100%; height:auto; display:block; margin: 10px 0;">
+        </p>
+        <ul>
+          <li><strong>Shape:</strong> Narrow base, wider in the middle, then tapering at the top.</li>
+          <li><strong>Characteristics:</strong> Low birth rates, very low death rates, high life expectancy. A large proportion of elderly dependents.</li>
+          <li><strong>Typical of:</strong> MEDCs (e.g., Japan, Germany, Italy).</li>
+          <li><strong>Implications:</strong> Ageing population, high old-age dependency, shrinking workforce, strain on pensions and healthcare for the elderly.</li>
+        </ul>
+      </p>
+      <div class="exam-tip">When analyzing a pyramid, always describe its shape, explain what the shape tells you about birth/death rates and life expectancy, and then discuss the socio-economic implications.</div>
+    </div>
+
+    <div class="topic-card population-structure-topic">
+      <h3>3. Dependency Ratios & Their Significance</h3>
+      <p>Dependency ratios quantify the proportion of non-working to working individuals in a population.</p>
+      <h4>Formulas:</h4>
+      <ul>
+        <li><strong>Youth Dependency Ratio (%):</strong> <code>(Population 0-14 / Population 15-64) × 100</code></li>
+        <li><strong>Old-Age Dependency Ratio (%):</strong> <code>(Population 65+ / Population 15-64) × 100</code></li>
+        <li><strong>Total Dependency Ratio (%):</strong> <code>((Population 0-14 + Population 65+) / Population 15-64) × 100</code></li>
+      </ul>
+      <h4>Significance:</h4>
+      <ul>
+        <li><strong>Economic Burden:</strong> High dependency ratios (especially old-age) can strain the working population, who pay taxes to support dependents. This impacts public services like healthcare, pensions, and education.</li>
+        <li><strong>Labour Force:</strong> A high youth dependency ratio implies a potential future workforce, while a high old-age dependency ratio suggests a shrinking workforce.</li>
+        <li><strong>Social Planning:</strong> Understanding dependency ratios helps governments plan for future needs (e.g., more schools for youth, more care homes for the elderly).</li>
+      </ul>
+      <div class="exam-tip">Clearly state which age groups are included in 'dependents' and 'working-age' for each calculation. Always include the 'x 100' for a percentage.</div>
+    </div>
+
+    <div class="progress" aria-labelledby="progress-title">
+      <h3 id="progress-title">Quick Progress Check — Dependency Ratios</h3>
+      <p>In Country X, the population data is:</p>
+      <ul>
+        <li>Ages 0-14: 4,000,000</li>
+        <li>Ages 15-64: 7,500,000</li>
+        <li>Ages 65+: 1,500,000</li>
+      </ul>
+      <p>Calculate the following (to 1 decimal place):</p>
+
+      <label for="youth">Youth Dependency Ratio (%)</label>
+      <input type="number" id="youth" placeholder="e.g. 53.3">
+
+      <label for="old">Old-Age Dependency Ratio (%)</label>
+      <input type="number" id="old" placeholder="e.g. 20.0">
+
+      <label for="total">Total Dependency Ratio (%)</label>
+      <input type="number" id="total" placeholder="e.g. 73.3">
+
+      <button id="checkBtn">Check Answers</button>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2025 SaveMyLife — IGCSE Geography | Population Structure.
+  </footer>
+
+  <script>
+    // Theme persistence across pages using localStorage
+    const themeToggle = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('sml_theme'); // sml = SaveMyLife
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.body.classList.add('dark');
+        themeToggle.textContent = '☀️';
+      } else {
+        document.body.classList.remove('dark');
+        themeToggle.textContent = '🌙';
+      }
+    }
+
+    // Initialize
+    if (saved === 'dark') applyTheme('dark');
+    else applyTheme('light');
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      localStorage.setItem('sml_theme', isDark ? 'dark' : 'light');
+      applyTheme(isDark ? 'dark' : 'light');
+    });
+
+    // Progress check logic for Population Structure
+    document.getElementById('checkBtn').addEventListener('click', () => {
+      const youthInput = parseFloat(document.getElementById('youth').value);
+      const oldInput = parseFloat(document.getElementById('old').value);
+      const totalInput = parseFloat(document.getElementById('total').value);
+      const feedbackEl = document.getElementById('feedback');
+
+      // Correct calculations:
+      const youthCorrect = ((4000000 / 7500000) * 100).toFixed(1); // 53.3
+      const oldCorrect = ((1500000 / 7500000) * 100).toFixed(1);   // 20.0
+      const totalCorrect = (((4000000 + 1500000) / 7500000) * 100).toFixed(1); // 73.3
+
+      let allCorrect = true;
+      let feedbackText = '';
+
+      if (isNaN(youthInput) || isNaN(oldInput) || isNaN(totalInput)) {
+        feedbackText = 'Please enter numbers for all fields.';
+        feedbackEl.style.color = '#d9480f';
+        return;
+      }
+
+      // Check youth
+      if (Math.abs(youthInput - parseFloat(youthCorrect)) <= 0.2) {
+        feedbackText += '✅ Youth Dependency Ratio: Correct (' + youthCorrect + '%)\n';
+      } else {
+        feedbackText += '❌ Youth Dependency Ratio: Incorrect (Expected: ' + youthCorrect + '%)\n';
+        allCorrect = false;
+      }
+
+      // Check old-age
+      if (Math.abs(oldInput - parseFloat(oldCorrect)) <= 0.2) {
+        feedbackText += '✅ Old-Age Dependency Ratio: Correct (' + oldCorrect + '%)\n';
+      } else {
+        feedbackText += '❌ Old-Age Dependency Ratio: Incorrect (Expected: ' + oldCorrect + '%)\n';
+        allCorrect = false;
+      }
+
+      // Check total
+      if (Math.abs(totalInput - parseFloat(totalCorrect)) <= 0.2) {
+        feedbackText += '✅ Total Dependency Ratio: Correct (' + totalCorrect + '%)\n';
+      } else {
+        feedbackText += '❌ Total Dependency Ratio: Incorrect (Expected: ' + totalCorrect + '%)\n';
+        allCorrect = false;
+      }
+
+      feedbackEl.textContent = feedbackText;
+      feedbackEl.style.color = allCorrect ? '#16a34a' : '#dc2626';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IGCSE English — Topics</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card-shadow: 0 6px 18px rgba(15,23,42,0.08);
+      --accent: #008080;
+      --text:#1f2937;
+      --muted:#556077;
+      --maxw:1100px;
+
+      --geo-accent: #2b6cb0; 
+      --chem-accent: #28a745; 
+      --bio-accent: #6c42f0; 
+      --phys-accent: #f0a500; 
+      --maths-accent: #e53e3e; 
+      --english-accent: #008080; 
+
+      --geo-accent-dark: #60a5fa;
+      --chem-accent-dark: #6be082;
+      --bio-accent-dark: #a182f0;
+      --phys-accent-dark: #f0c54d;
+      --maths-accent-dark: #ff6b6b;
+      --english-accent-dark: #00a0a0;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      transition: background .25s ease, color .25s ease;
+      padding-bottom:40px;
+    }
+    body.dark{
+      --bg:#0f1724;
+      --card-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --accent:#00a0a0;
+      --text:#e6eef8;
+      --muted:#9fb5d6;
+    }
+    header{
+      max-width:var(--maxw);
+      margin:18px auto;
+      padding:18px 20px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand { display:flex; gap:12px; align-items:center; }
+    .brand h1{ margin:0; font-size:1.25rem; letter-spacing: -0.2px; }
+    nav.toplinks a{
+      margin-left:12px;
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      padding-bottom: 2px;
+    }
+    nav.toplinks a.active{ text-decoration:underline; text-underline-offset:4px; }
+    nav.toplinks a.geo.active { color: var(--geo-accent); text-decoration-color: var(--geo-accent); }
+    nav.toplinks a.chem.active { color: var(--chem-accent); text-decoration-color: var(--chem-accent); }
+    nav.toplinks a.bio.active { color: var(--bio-accent); text-decoration-color: var(--bio-accent); }
+    nav.toplinks a.phys.active { color: var(--phys-accent); text-decoration-color: var(--phys-accent); }
+    nav.toplinks a.math.active { color: var(--maths-accent); text-decoration-color: var(--maths-accent); }
+    nav.toplinks a.eng.active { color: var(--english-accent); text-decoration-color: var(--english-accent); }
+
+    body.dark nav.toplinks a.geo.active { color: var(--geo-accent-dark); text-decoration-color: var(--geo-accent-dark); }
+    body.dark nav.toplinks a.chem.active { color: var(--chem-accent-dark); text-decoration-color: var(--chem-accent-dark); }
+    body.dark nav.toplinks a.bio.active { color: var(--bio-accent-dark); text-decoration-color: var(--bio-accent-dark); }
+    body.dark nav.toplinks a.phys.active { color: var(--phys-accent-dark); text-decoration-color: var(--phys-accent-dark); }
+    body.dark nav.toplinks a.math.active { color: var(--maths-accent-dark); text-decoration-color: var(--maths-accent-dark); }
+    body.dark nav.toplinks a.eng.active { color: var(--english-accent-dark); text-decoration-color: var(--english-accent-dark); }
+
+    .theme-toggle{
+      padding:8px 12px;
+      border-radius:10px;
+      border:none;
+      background:#fff;
+      color:var(--accent);
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .theme-toggle{
+      background: rgba(255,255,255,0.04);
+      color: var(--accent);
+    }
+
+    main.container{ max-width:var(--maxw); margin: 12px auto; padding: 0 20px; }
+    .intro{
+      background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));
+      border-radius:14px;
+      padding:18px;
+      box-shadow: var(--card-shadow);
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    body.dark .intro{ background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03)); }
+    .intro .left { flex:1; }
+    .intro h2{ margin:0 0 6px 0; font-size:1.25rem; }
+    .intro p{ margin:0; color:var(--muted); }
+
+    .cards{ display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:14px; margin-top:14px; }
+    .card{
+      border-radius:12px;
+      padding:14px;
+      color:#111;
+      min-height:120px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      box-shadow: var(--card-shadow);
+      transition: transform .18s ease, box-shadow .18s ease;
+      text-decoration:none;
+    }
+    .card:hover{ transform: translateY(-6px); box-shadow: 0 16px 30px rgba(2,6,23,0.08); }
+    .card h3{ margin:0 0 6px 0; font-size:1.05rem; }
+    .card p{ margin:0; font-size:0.92rem; color: rgba(0,0,0,0.6); }
+
+    .esl { background: linear-gradient(135deg, #e0ffff, #b2d8d8); }
+    .lit { background: linear-gradient(135deg, #f0e68c, #ffe4b5); }
+    .poetry { background: linear-gradient(135deg, #d1c4e9, #b39ddb); }
+    .exam { background: linear-gradient(135deg, #ffd6a5, #ffb347); }
+
+    body.dark .esl { background: linear-gradient(135deg, #1a4d4d, #267373); }
+    body.dark .lit { background: linear-gradient(135deg, #8b6b3b, #bfa85e); }
+    body.dark .poetry { background: linear-gradient(135deg, #3e2a67, #60489c); }
+    body.dark .exam { background: linear-gradient(135deg, #7b5b2c, #b3833d); }
+
+    .card .go { margin-top:12px; display:inline-block; padding:8px 10px; border-radius:8px; background:rgba(0,0,0,0.08); color:inherit; text-decoration:none; font-weight:700; }
+    .card .go:hover{ filter:brightness(.95) }
+
+    body.dark .card { color:var(--text); }
+    body.dark .card p { color:var(--text); }
+    body.dark .card .go { background: rgba(255,255,255,0.08); }
+
+    .progress{
+      margin-top:22px;
+      padding:14px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.9));
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .progress{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04)); }
+    .progress label{ display:block; margin-top:10px; font-weight:700; }
+    .progress input[type="text"]{ width:100%; padding:8px; border-radius:8px; border:1px solid rgba(0,0,0,0.12); margin-top:6px; }
+    body.dark .progress input[type="text"]{ border-color: rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); color:var(--text); }
+    .progress button{
+      margin-top:12px;
+      padding:10px 14px;
+      border-radius:9px;
+      border:none;
+      background:var(--accent);
+      color:white;
+      cursor:pointer;
+      font-weight:800;
+    }
+    .progress button:hover { opacity: 0.9; }
+    .feedback{ margin-top:10px; font-weight:700; }
+
+    footer{
+      max-width:var(--maxw);
+      margin:28px auto 60px;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    @media (max-width:520px){
+      .intro{ flex-direction:column; text-align:center; gap:8px;}
+      .theme-toggle { position:static; margin-top:6px; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div style="font-size:22px">📘</div>
+      <div>
+        <h1>IGCSE English</h1>
+        <div style="font-size:0.85rem; color:var(--muted)">Clear topic guides • exam tips • progress checks</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <nav class="toplinks">
+        <a href="index.html">Home</a>
+        <a href="geo.html" class="geo">Geography</a>
+        <a href="chem.html" class="chem">Chemistry</a>
+        <a href="bio.html" class="bio">Biology</a>
+        <a href="physics.html" class="phys">Physics</a>
+        <a href="maths.html" class="math">Maths</a>
+        <a href="english.html" class="active eng" aria-current="page">English</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="left">
+        <h2 id="intro-title">English — Topic Overview</h2>
+        <p>Click a topic to open a full page with clear explanations, worked examples, exam tips and a progress check question.</p>
+      </div>
+      <div style="text-align:right; min-width:140px;">
+        <div style="font-weight:800; color:var(--muted)">Levels</div>
+        <div style="font-weight:700; font-size:0.95rem;">Core & Extended</div>
+      </div>
+    </section>
+
+    <section class="cards" aria-label="English topics">
+      <a class="card esl" href="english_esl.html">
+        <div>
+          <h3>English as a Second Language</h3>
+          <p>Grammar, vocabulary, comprehension, writing.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="card lit" href="english_literature.html">
+        <div>
+          <h3>Literature</h3>
+          <p>Prose, drama, poetry, themes, analysis techniques.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="card poetry" href="english_poetry.html">
+        <div>
+          <h3>Poetry Skills</h3>
+          <p>Language devices, imagery, structure, interpretation.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="card exam" href="english_exam.html">
+        <div>
+          <h3>Exam Practice</h3>
+          <p>Past papers, strategies, time management tips.</p>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+    </section>
+
+    <section class="progress" aria-labelledby="progress-title-overview">
+      <h3 id="progress-title-overview">Quick Check</h3>
+      <p>What is the difference between descriptive and narrative writing?</p>
+      <label for="q-overview">Your answer:</label>
+      <input type="text" id="q-overview" placeholder="Your answer...">
+      <button id="checkBtn">Check Answer</button>
+      <div id="feedback-overview" class="feedback"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 IGCSE English Guide. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Theme toggle functionality
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    // Initialize theme from localStorage or default to light
+    function initializeTheme() {
+      const savedTheme = localStorage.getItem('igcse-theme');
+      if (savedTheme === 'dark') {
+        body.classList.add('dark');
+        themeToggle.textContent = '☀️';
+      } else {
+        body.classList.remove('dark');
+        themeToggle.textContent = '🌙';
+      }
+    }
+
+    // Toggle theme function
+    function toggleTheme() {
+      if (body.classList.contains('dark')) {
+        body.classList.remove('dark');
+        localStorage.setItem('igcse-theme', 'light');
+        themeToggle.textContent = '🌙';
+      } else {
+        body.classList.add('dark');
+        localStorage.setItem('igcse-theme', 'dark');
+        themeToggle.textContent = '☀️';
+      }
+    }
+
+    // Event listener for theme toggle
+    themeToggle.addEventListener('click', toggleTheme);
+
+    // Progress check functionality (no localStorage)
+    const input = document.getElementById('q-overview');
+    const feedback = document.getElementById('feedback-overview');
+    const checkBtn = document.getElementById('checkBtn');
+
+    // Check progress function
+    function checkOverviewProgress() {
+      const answer = input.value.trim().toLowerCase();
+      
+      let feedbackText = '';
+      let feedbackColor = '';
+
+      if (!answer) {
+        feedbackText = "❌ Please provide an answer.";
+        feedbackColor = 'red';
+      } else if (
+        (answer.includes("descriptive") || answer.includes("describe")) && 
+        (answer.includes("narrative") || answer.includes("story")) &&
+        (answer.includes("detail") || answer.includes("event") || answer.includes("tell"))
+      ) {
+        feedbackText = "✅ Correct! Descriptive writing focuses on details and imagery to paint a picture; narrative writing tells a story with a sequence of events.";
+        feedbackColor = 'green';
+      } else if (
+        answer.includes("descriptive") || 
+        answer.includes("narrative") || 
+        answer.includes("story") || 
+        answer.includes("detail")
+      ) {
+        feedbackText = "🤔 Close! Think about this: Descriptive writing = vivid details and imagery; Narrative writing = sequence of events that tells a story.";
+        feedbackColor = 'orange';
+      } else {
+        feedbackText = "❌ Try again. Consider how descriptive writing uses details while narrative writing tells a story.";
+        feedbackColor = 'red';
+      }
+
+      // Display feedback
+      feedback.textContent = feedbackText;
+      feedback.style.color = feedbackColor;
+    }
+
+    // Event listeners
+    checkBtn.addEventListener('click', checkOverviewProgress);
+    
+    // Allow Enter key to check answer
+    input.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        checkOverviewProgress();
+      }
+    });
+
+    // Initialize theme when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      initializeTheme();
+    });
+
+    // Also initialize immediately (in case DOMContentLoaded already fired)
+    initializeTheme();
+  </script>
+</body>
+</html>
+       
+

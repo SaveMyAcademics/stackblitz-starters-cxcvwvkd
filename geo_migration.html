@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Migration 🚶‍♂️🌎 — IGCSE Geography</title>
+  <style>
+    /* --- Base Variables --- */
+    :root{
+      --bg:#f4f7fb;
+      --card-shadow: 0 6px 18px rgba(15,23,42,0.08);
+      --accent: #2b6cb0;
+      --text:#1f2937;
+      --muted:#556077;
+      --maxw:1100px;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      transition: background .25s ease, color .25s ease;
+      padding-bottom:40px;
+    }
+    body.dark{
+      --bg:#0f1724;
+      --card-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --accent:#60a5fa;
+      --text:#e6eef8;
+      --muted:#9fb5d6;
+    }
+
+    /* --- Header --- */
+    header{
+      max-width:var(--maxw);
+      margin:18px auto;
+      padding:18px 20px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .brand h1{
+      margin:0;
+      font-size:1.25rem;
+      letter-spacing: -0.2px;
+    }
+    nav.toplinks a{
+      margin-left:12px;
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+    }
+    nav.toplinks a.active{ color:var(--accent); text-decoration:underline; }
+
+    .theme-toggle{
+      padding:8px 12px;
+      border-radius:10px;
+      border:none;
+      background:#fff;
+      color:var(--accent);
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .theme-toggle{
+      background: rgba(255,255,255,0.04);
+      color: var(--accent);
+    }
+
+    /* --- Main Container --- */
+    main.container{
+      max-width:var(--maxw);
+      margin: 12px auto;
+      padding: 0 20px;
+    }
+
+    /* --- Intro --- */
+    .intro{
+      background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));
+      border-radius:14px;
+      padding:18px;
+      box-shadow: var(--card-shadow);
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    body.dark .intro{ background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03)); }
+
+    .intro .left { flex:1; }
+    .intro h2{ margin:0 0 6px 0; font-size:1.25rem; }
+    .intro p{ margin:0; color:var(--muted); }
+
+    /* --- Card styling (with specific topic color) --- */
+    .topic-card{
+      border-radius:12px;
+      padding:18px;
+      margin: 14px 0;
+      box-shadow: var(--card-shadow);
+      transition: transform .18s ease, box-shadow .18s ease;
+      text-decoration:none;
+    }
+    .topic-card:hover{ transform: translateY(-6px); box-shadow: 0 16px 30px rgba(2,6,23,0.08); }
+
+    .topic-card h3, .topic-card h4 { margin:0 0 10px 0; font-size:1.1rem; }
+    .topic-card h4 { font-size: 1rem; margin-top: 15px; }
+    .topic-card p, .topic-card ul{ margin:0 0 8px 0; font-size:0.95rem; line-height:1.6; color: rgba(0,0,0,0.7); }
+    .topic-card ul { padding-left: 20px; }
+    .topic-card li { margin-bottom: 4px; }
+    .topic-card strong { color: rgba(0,0,0,0.85); }
+
+
+    /* --- Specific color for Migration --- */
+    .migration-topic {
+        background: linear-gradient(135deg,#ffd1fc,#ff9bd6); /* Light mode */
+        color:#111;
+    }
+    body.dark .migration-topic {
+        background: linear-gradient(135deg,#7a2b4d,#b03a6b); /* Dark mode */
+        color:var(--text); /* Use --text for dark mode content */
+    }
+    /* Ensure text within dark mode cards is readable */
+    body.dark .topic-card p, body.dark .topic-card ul, body.dark .topic-card strong {
+        color: var(--text);
+    }
+
+
+    /* Exam tip style */
+    .exam-tip {
+      background: rgba(0,0,0,0.05);
+      border-left: 4px solid var(--accent);
+      padding: 10px 15px;
+      margin-top: 15px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: var(--muted);
+    }
+    body.dark .exam-tip {
+      background: rgba(255,255,255,0.05);
+      border-left-color: var(--accent);
+      color: var(--muted);
+    }
+
+    /* --- Progress Check --- */
+    .progress{
+      margin-top:28px;
+      padding:18px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.9));
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .progress{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04)); }
+
+    .progress label{ display:block; margin-top:10px; font-weight:700; }
+    .progress input[type="text"]{ width:100%; padding:8px; border-radius:8px; border:1px solid rgba(0,0,0,0.12); margin-top:6px; }
+    body.dark .progress input[type="text"]{ border-color: rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); color:var(--text); }
+
+    .progress button{
+      margin-top:12px;
+      padding:10px 14px;
+      border-radius:9px;
+      border:none;
+      background:var(--accent);
+      color:white;
+      cursor:pointer;
+      font-weight:800;
+    }
+    .progress button:hover { opacity: 0.9; }
+    .feedback{ margin-top:10px; font-weight:700; }
+
+    /* --- Footer --- */
+    footer{
+      max-width:var(--maxw);
+      margin:28px auto 60px;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* small screen tweaks */
+    @media (max-width:520px){
+      .intro{ flex-direction:column; text-align:center; gap:8px;}
+      .theme-toggle { position:static; margin-top:6px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div style="font-size:22px">🌍</div>
+      <div>
+        <h1>IGCSE Geography</h1>
+        <div style="font-size:0.85rem; color:var(--muted)">Clear topic guides • exam tips • progress checks</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <nav class="toplinks">
+        <a href="geo.html">Back to Topics</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="left">
+        <h2 id="intro-title">Migration — Detailed Topic</h2>
+        <p>Explore the concepts, types, causes, patterns, and impacts of human migration.</p>
+      </div>
+      <div style="text-align:right; min-width:140px;">
+        <div style="font-weight:800; color:var(--muted)">Topic</div>
+        <div style="font-weight:700; font-size:0.95rem;">Migration</div>
+      </div>
+    </section>
+
+    <div class="topic-card migration-topic">
+      <h3>1. Definition & Types of Migration</h3>
+      <p><strong>Migration:</strong> The movement of people from one place to another with the intention of settling permanently or semi-permanently in a new location.</p>
+      <ul>
+        <li><strong>Internal migration:</strong> Movement within a country.
+          <ul>
+            <li>Rural-to-urban: Common in LEDCs, leads to urbanisation.</li>
+            <li>Urban-to-rural: Often seen in MEDCs (counter-urbanisation).</li>
+          </ul>
+        </li>
+        <li><strong>International migration:</strong> Movement between countries.
+          <ul>
+            <li>Immigration: Moving into a new country.</li>
+            <li>Emigration: Moving out of one's home country.</li>
+          </ul>
+        </li>
+        <li><strong>Voluntary migration:</strong> Migrants choose to move, usually for economic or lifestyle reasons.</li>
+        <li><strong>Forced migration:</strong> Migrants are compelled to move due to external factors like conflict, natural disaster, or persecution.</li>
+      </ul>
+    </div>
+
+    <div class="topic-card migration-topic">
+      <h3>2. Push & Pull Factors</h3>
+      <p>Migration is driven by a combination of factors that either push people away from their current location or pull them towards a new one.</p>
+      <h4>Push Factors (reasons to leave):</h4>
+      <ul>
+        <li><strong>Economic:</strong> Unemployment, low wages, poverty.</li>
+        <li><strong>Social:</strong> Poor education/healthcare, lack of services, discrimination.</li>
+        <li><strong>Political:</strong> War, conflict, political instability, persecution.</li>
+        <li><strong>Environmental:</strong> Famine, drought, natural disasters (floods, earthquakes), pollution.</li>
+      </ul>
+      <h4>Pull Factors (reasons to attract):</h4>
+      <ul>
+        <li><strong>Economic:</strong> Job opportunities, higher wages, better living standards.</li>
+        <li><strong>Social:</strong> Better education/healthcare, family ties, safety, cultural amenities.</li>
+        <li><strong>Political:</strong> Political stability, peace, freedom.</li>
+        <li><strong>Environmental:</strong> Safer environment, pleasant climate, fertile land.</li>
+      </ul>
+      <div class="exam-tip">Exam tip: Always link push/pull factors to the specific type of migration and its causes. Use real-world examples to strengthen your answers.</div>
+    </div>
+
+    <div class="topic-card migration-topic">
+      <h3>3. Migration Patterns & Types of Migrants</h3>
+      <h4>Common Patterns:</h4>
+      <ul>
+        <li><strong>LEDC Rural → Urban:</strong> Driven by search for jobs, services (pull) and lack of opportunities (push) in rural areas. Leads to rapid urban growth and sometimes informal settlements (slums).</li>
+        <li><strong>MEDC Urban → Suburban/Rural:</strong> Desire for larger homes, quieter environment, less congestion (pull). Often facilitated by improved transport and remote work.</li>
+        <li><strong>International (LEDC → MEDC):</strong> Primarily economic migration for better job prospects and higher quality of life.</li>
+        <li><strong>International (MEDC → MEDC):</strong> For lifestyle, retirement, study, or specific high-skill jobs.</li>
+      </ul>
+      <h4>Types of Migrants:</h4>
+      <ul>
+        <li><strong>Economic Migrant:</strong> Moves voluntarily for work or better economic opportunities.</li>
+        <li><strong>Refugee:</strong> Someone forced to leave their country due to war, persecution, or natural disaster, and who has crossed an international border. Protected by international law.</li>
+        <li><strong>Asylum Seeker:</strong> A person who has left their country and applied for asylum (international protection) in another country, but whose claim has not yet been decided.</li>
+        <li><strong>Internally Displaced Person (IDP):</strong> Someone forced to flee their home but remains within their country's borders.</li>
+      </ul>
+      <div class="exam-tip">Exam tip: Clearly distinguish between a refugee (who has a legal status) and an asylum seeker (whose claim is pending).</div>
+    </div>
+
+    <div class="topic-card migration-topic">
+      <h3>4. Impacts of Migration (Source & Host Countries)</h3>
+      <p>Migration has significant impacts on both the country people leave (source) and the country they arrive in (host).</p>
+      <h4>Impacts on Source Countries:</h4>
+      <ul>
+        <li><strong>Positive:</strong>
+          <ul>
+            <li><strong>Remittances:</strong> Money sent home by migrants, boosting national income and family welfare.</li>
+            <li>Reduced pressure on jobs and resources (e.g., schools, hospitals).</li>
+            <li>Migrants may return with new skills and ideas.</li>
+          </ul>
+        </li>
+        <li><strong>Negative:</strong>
+          <ul>
+            <li><strong>Brain Drain:</strong> Loss of skilled workers (doctors, engineers), impacting development.</li>
+            <li>Reduced workforce, especially in agriculture.</li>
+            <li>Breakup of families, social issues.</li>
+            <li>Ageing population if mostly young people leave.</li>
+          </ul>
+        </li>
+      </ul>
+      <h4>Impacts on Host Countries:</h4>
+      <ul>
+        <li><strong>Positive:</strong>
+          <ul>
+            <li><strong>Labour Supply:</strong> Fills labour shortages (e.g., in low-skill or highly-skilled sectors).</li>
+            <li>Increases working-age population, contributing to taxes and economic growth.</li>
+            <li>Cultural enrichment and diversity.</li>
+            <li>New businesses and innovations.</li>
+          </ul>
+        </li>
+        <li><strong>Negative:</strong>
+          <ul>
+            <li>Increased pressure on public services (housing, healthcare, education).</li>
+            <li>Potential for social tensions or xenophobia.</li>
+            <li>Downward pressure on wages for low-skilled jobs.</li>
+            <li>Environmental pressure from increased population.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="exam-tip">Exam tip: When asked for impacts, provide balanced arguments, including both positive and negative effects on relevant stakeholders (e.g., host country's economy, source country's social structure).</div>
+    </div>
+
+    <div class="topic-card migration-topic">
+      <h3>5. Case Studies</h3>
+      <ul>
+        <li><strong>Bangladesh → UAE (Economic Migration):</strong>
+          <ul>
+            <li><strong>Push:</strong> High unemployment, low wages in Bangladesh.</li>
+            <li><strong>Pull:</strong> Construction jobs, higher wages in UAE.</li>
+            <li><strong>Impacts:</strong> Remittances for Bangladesh, cheap labour for UAE, sometimes exploitation issues for migrants.</li>
+          </ul>
+        </li>
+        <li><strong>Syria → Europe (Forced Migration/Refugees):</strong>
+          <ul>
+            <li><strong>Push:</strong> Civil war, persecution, lack of safety in Syria.</li>
+            <li><strong>Pull:</strong> Safety, asylum, better living conditions in Europe (e.g., Germany, Sweden).</li>
+            <li><strong>Impacts:</strong> Humanitarian crisis, strain on European countries' resources, integration challenges, but also potential workforce contribution long-term.</li>
+          </ul>
+        </li>
+        <li><strong>China Rural → Urban (Internal Migration):</strong>
+          <ul>
+            <li><strong>Push:</strong> Poverty, limited land, few opportunities in rural areas.</li>
+            <li><strong>Pull:</strong> Factory jobs, better services in cities (e.g., Shanghai, Beijing).</li>
+            <li><strong>Impacts:</strong> Rapid urban growth, increased traffic/pollution, rural depopulation and aging, significant economic development.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <section class="progress" aria-labelledby="progress-title">
+      <h3 id="progress-title">Quick Progress Check — Migration</h3>
+      <p>Give one economic push factor and one economic pull factor related to international migration.</p>
+
+      <label for="ans">Your answer (e.g., "Push: high unemployment, Pull: better jobs")</label>
+      <input id="ans" type="text" placeholder="Your answer here">
+
+      <button id="checkBtn">Check answer</button>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2025 SaveMyLife — IGCSE Geography | Migration.
+  </footer>
+
+  <script>
+    // Theme persistence across pages using localStorage
+    const themeToggle = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('sml_theme'); // sml = SaveMyLife
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.body.classList.add('dark');
+        themeToggle.textContent = '☀️';
+      } else {
+        document.body.classList.remove('dark');
+        themeToggle.textContent = '🌙';
+      }
+    }
+
+    // Initialize
+    if (saved === 'dark') applyTheme('dark');
+    else applyTheme('light');
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      localStorage.setItem('sml_theme', isDark ? 'dark' : 'light');
+      applyTheme(isDark ? 'dark' : 'light');
+    });
+
+    // Progress check logic for Migration
+    document.getElementById('checkBtn').addEventListener('click', () => {
+      const input = document.getElementById('ans').value.trim().toLowerCase();
+      const feedbackEl = document.getElementById('feedback');
+
+      const keywordsPush = ['unemployment', 'low wages', 'poverty', 'lack of jobs'];
+      const keywordsPull = ['better jobs', 'higher wages', 'job opportunities', 'economic opportunity'];
+
+      let pushFound = false;
+      for (const keyword of keywordsPush) {
+        if (input.includes(keyword)) {
+          pushFound = true;
+          break;
+        }
+      }
+
+      let pullFound = false;
+      for (const keyword of keywordsPull) {
+        if (input.includes(keyword)) {
+          pullFound = true;
+          break;
+        }
+      }
+
+      if (input.length < 10) { // Basic check for minimum answer length
+        feedbackEl.textContent = 'Please provide a more complete answer for both push and pull factors.';
+        feedbackEl.style.color = '#d9480f';
+      } else if (pushFound && pullFound) {
+        feedbackEl.textContent = '✅ Correct! Examples: Push - high unemployment, Pull - better job opportunities.';
+        feedbackEl.style.color = '#16a34a';
+      } else if (pushFound) {
+        feedbackEl.textContent = '❌ You identified a push factor, but try to also include an economic pull factor.';
+        feedbackEl.style.color = '#dc2626';
+      } else if (pullFound) {
+        feedbackEl.textContent = '❌ You identified a pull factor, but try to also include an economic push factor.';
+        feedbackEl.style.color = '#dc2626';
+      } else {
+        feedbackEl.textContent = '❌ Not quite. Think about specific *economic* reasons that would push people away and pull them towards a new country.';
+        feedbackEl.style.color = '#dc2626';
+      }
+    });
+  </script>
+</body>
+</html>

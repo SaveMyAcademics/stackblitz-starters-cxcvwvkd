@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fieldwork & Skills 📊🧭 — IGCSE Geography</title>
+  <style>
+    /* --- Base Variables --- */
+    :root{
+      --bg:#f4f7fb;
+      --card-shadow: 0 6px 18px rgba(15,23,42,0.08);
+      --accent: #2b6cb0;
+      --text:#1f2937;
+      --muted:#556077;
+      --maxw:1100px;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      transition: background .25s ease, color .25s ease;
+      padding-bottom:40px;
+    }
+    body.dark{
+      --bg:#0f1724;
+      --card-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --accent:#60a5fa;
+      --text:#e6eef8;
+      --muted:#9fb5d6;
+    }
+
+    /* --- Header --- */
+    header{
+      max-width:var(--maxw);
+      margin:18px auto;
+      padding:18px 20px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .brand h1{
+      margin:0;
+      font-size:1.25rem;
+      letter-spacing: -0.2px;
+    }
+    nav.toplinks a{
+      margin-left:12px;
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+    }
+    nav.toplinks a.active{ color:var(--accent); text-decoration:underline; }
+
+    .theme-toggle{
+      padding:8px 12px;
+      border-radius:10px;
+      border:none;
+      background:#fff;
+      color:var(--accent);
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .theme-toggle{
+      background: rgba(255,255,255,0.04);
+      color: var(--accent);
+    }
+
+    /* --- Main Container --- */
+    main.container{
+      max-width:var(--maxw);
+      margin: 12px auto;
+      padding: 0 20px;
+    }
+
+    /* --- Intro --- */
+    .intro{
+      background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));
+      border-radius:14px;
+      padding:18px;
+      box-shadow: var(--card-shadow);
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    body.dark .intro{ background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03)); }
+
+    .intro .left { flex:1; }
+    .intro h2{ margin:0 0 6px 0; font-size:1.25rem; }
+    .intro p{ margin:0; color:var(--muted); }
+
+    /* --- Card styling (with specific topic color) --- */
+    .topic-card{
+      border-radius:12px;
+      padding:18px;
+      margin: 14px 0;
+      box-shadow: var(--card-shadow);
+      transition: transform .18s ease, box-shadow .18s ease;
+      text-decoration:none;
+    }
+    .topic-card:hover{ transform: translateY(-6px); box-shadow: 0 16px 30px rgba(2,6,23,0.08); }
+
+    .topic-card h3, .topic-card h4 { margin:0 0 10px 0; font-size:1.1rem; }
+    .topic-card h4 { font-size: 1rem; margin-top: 15px; }
+    .topic-card p, .topic-card ul, .topic-card table, .topic-card code{ margin:0 0 8px 0; font-size:0.95rem; line-height:1.6; color: rgba(0,0,0,0.7); }
+    .topic-card ul { padding-left: 20px; }
+    .topic-card li { margin-bottom: 4px; }
+    .topic-card strong { color: rgba(0,0,0,0.85); }
+
+
+    /* --- Specific color for Fieldwork - MATCHING geo.html --- */
+    .fieldwork-topic {
+        background: linear-gradient(135deg,#d7e7ff,#a6c7ff); /* Light mode - matching geo.html */
+        color:#111; /* Default card text color from geo.html */
+    }
+    body.dark .fieldwork-topic {
+        background: linear-gradient(135deg,#3c619e,#5e8ad0); /* Dark mode - matching geo.html */
+        color:var(--text); /* Use --text for dark mode content */
+    }
+    /* Ensure text within dark mode cards is readable */
+    body.dark .topic-card p, body.dark .topic-card ul, body.dark .topic-card strong, body.dark .topic-card table, body.dark .topic-card code {
+        color: var(--text);
+    }
+    .icon { font-size: 1.3rem; margin-right: 8px; vertical-align: middle; }
+
+    /* Exam tip style */
+    .exam-tip {
+      background: rgba(0,0,0,0.05);
+      border-left: 4px solid var(--accent);
+      padding: 10px 15px;
+      margin-top: 15px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: var(--muted);
+    }
+    body.dark .exam-tip {
+      background: rgba(255,255,255,0.05);
+      border-left-color: var(--accent);
+      color: var(--muted);
+    }
+
+    /* Code styling within topic cards */
+    .topic-card code {
+        background: rgba(0,0,0,0.05);
+        padding: 2px 4px;
+        border-radius: 4px;
+        font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+    }
+    body.dark .topic-card code {
+        background: rgba(255,255,255,0.05);
+    }
+
+
+    /* --- Progress Check --- */
+    .progress{
+      margin-top:28px;
+      padding:18px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.9));
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .progress{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04)); }
+
+    .progress label{ display:block; margin-top:10px; font-weight:700; }
+    .progress input[type="text"], .progress textarea{ width:100%; padding:8px; border-radius:8px; border:1px solid rgba(0,0,0,0.12); margin-top:6px; }
+    body.dark .progress input[type="text"], body.dark .progress textarea{ border-color: rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); color:var(--text); }
+
+    .progress button{
+      margin-top:12px;
+      padding:10px 14px;
+      border-radius:9px;
+      border:none;
+      background:var(--accent);
+      color:white;
+      cursor:pointer;
+      font-weight:800;
+    }
+    .progress button:hover { opacity: 0.9; }
+    .feedback{ margin-top:10px; font-weight:700; white-space: pre-wrap; }
+
+
+    /* --- Footer --- */
+    footer{
+      max-width:var(--maxw);
+      margin:28px auto 60px;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* small screen tweaks */
+    @media (max-width:520px){
+      .intro{ flex-direction:column; text-align:center; gap:8px;}
+      .theme-toggle { position:static; margin-top:6px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div style="font-size:22px">🌍</div>
+      <div>
+        <h1>IGCSE Geography</h1>
+        <div style="font-size:0.85rem; color:var(--muted)">Clear topic guides • exam tips • progress checks</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <nav class="toplinks">
+        <a href="geo.html">Back to Topics</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="left">
+        <h2 id="intro-title">Fieldwork & Skills — Detailed Topic</h2>
+        <p>Master data collection, presentation, analysis, and evaluation essential for IGCSE Geography.</p>
+      </div>
+      <div style="text-align:right; min-width:140px;">
+        <div style="font-weight:800; color:var(--muted)">Topic</div>
+        <div style="font-weight:700; font-size:0.95rem;">Fieldwork & Skills</div>
+      </div>
+    </section>
+
+    <div class="topic-card fieldwork-topic">
+      <h3><span class="icon">🔍</span>1. Methods of Data Collection</h3>
+      <p>Data collection involves gathering information to answer geographical questions or test hypotheses.</p>
+      <h4>A. Primary Data <span style="font-size:0.9em; color:rgba(0,0,0,0.6);">(collected by you in the field)</span></h4>
+      <ul>
+        <li><strong>Observation / Field Sketches:</strong> Recording physical features (e.g., landforms, vegetation), land use (e.g., residential, commercial), human activity, and environmental quality.</li>
+        <li><strong>Questionnaires / Interviews:</strong> Gathering opinions, perceptions, attitudes, or behavior patterns from individuals or groups (e.g., asking residents about traffic problems).</li>
+        <li><strong>Measurements:</strong> Taking quantitative readings using equipment.
+          <ul>
+            <li><strong>Physical:</strong> River width/depth (tape measure/meter rule), flow velocity (float method/flow meter), wind speed (anemometer), temperature (thermometer), gradient (clinometer).</li>
+            <li><strong>Human:</strong> Pedestrian counts, traffic counts, environmental quality surveys.</li>
+          </ul>
+        </li>
+        <li><strong>Sampling Techniques:</strong> Used to select a representative subset of a population or area to study.
+          <ul>
+            <li><strong>Random Sampling:</strong> Every member of the population or area has an equal chance of being selected. Reduces bias but may miss important features. (e.g., random coordinates on a map).</li>
+            <li><strong>Systematic Sampling:</strong> Samples are taken at regular intervals (e.g., every 10m along a transect line, every 5th person). Ensures coverage across the study area.</li>
+            <li><strong>Stratified Sampling:</strong> The study area/population is divided into distinct subgroups (strata), and then samples are taken proportionally or equally from each stratum. Ensures representation of different characteristics (e.g., sampling from different land-use zones).</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h4>B. Secondary Data <span style="font-size:0.9em; color:rgba(0,0,0,0.6);">(collected by someone else)</span></h4>
+      <ul>
+        <li>Maps (OS maps, geological maps), satellite images, aerial photographs, census data, government reports, academic journals, newspapers, historical records, climate data.</li>
+      </ul>
+      <div class="exam-tip">When asked about a data collection method, always state what data it collects and *why* it is suitable for a particular investigation (e.g., 'A questionnaire is good for collecting people's opinions on local services').</div>
+    </div>
+
+    <div class="topic-card fieldwork-topic">
+      <h3><span class="icon">📊</span>2. Data Presentation</h3>
+      <p>Once data is collected, it needs to be presented clearly and effectively to reveal patterns and trends.</p>
+      <h4>A. Quantitative Data (Numerical)</h4>
+      <ul>
+        <li><strong>Tables:</strong> Organise raw numerical data for clarity.</li>
+        <li><strong>Graphs:</strong>
+          <ul>
+            <li><strong>Bar Charts:</strong> Compare discrete categories (e.g., types of land use).</li>
+            <li><strong>Line Graphs:</strong> Show trends over time or continuous changes (e.g., river discharge along its course).</li>
+            <li><strong>Pie Charts:</strong> Show proportions of a whole (e.g., percentage of different transport methods).</li>
+            <li><strong>Histograms:</strong> Show frequency distribution of continuous data (e.g., height of buildings in ranges).</li>
+            <li><strong>Scatter Plots:</strong> Show the relationship/correlation between two variables (e.g., river velocity vs. river depth).</li>
+            <li><strong>Population Pyramids:</strong> Show age and gender structure of a population.</li>
+          </ul>
+        </li>
+        <li><strong>Maps:</strong>
+          <ul>
+            <li><strong>Choropleth Maps:</strong> Use shades of color to show variations in density or averages over areas (e.g., population density).</li>
+            <li><strong>Isoline Maps:</strong> Connect points of equal value (e.g., contours for height, isotherms for temperature).</li>
+            <li><strong>Flow Maps:</strong> Use arrows of varying width to show movement and magnitude (e.g., migration, traffic flow).</li>
+            <li><strong>Proportional Symbols Maps:</strong> Use symbols (e.g., circles) of varying size to represent quantity (e.g., city population).</li>
+          </ul>
+        </li>
+      </ul>
+      <h4>B. Qualitative Data (Descriptive)</h4>
+      <ul>
+        <li><strong>Field Sketches / Annotated Diagrams:</strong> Visual representation of observations with labels explaining geographical features or processes.</li>
+        <li><strong>Photographs:</strong> Visual evidence of the study area, often annotated to highlight specific features.</li>
+        <li><strong>Written Descriptions:</strong> Detailed notes from observations or interviews.</li>
+      </ul>
+      <div class="exam-tip">Always remember the essential components of any graph or map: a clear title, labelled axes with units, a key/legend, and an accurate scale if applicable.</div>
+    </div>
+
+    <div class="topic-card fieldwork-topic">
+      <h3><span class="icon">🧐</span>3. Analysis & Interpretation</h3>
+      <p>Analysis involves examining the presented data to find meaning, patterns, and relationships.</p>
+      <ul>
+        <li><strong>Identify Patterns and Trends:</strong> Describe what the data shows (e.g., "River width increases downstream," "As income rises, family size decreases").</li>
+        <li><strong>Identify Anomalies:</strong> Point out data points that don't fit the general pattern and suggest reasons why (e.g., "An unusually high pedestrian count at location X due to a bus stop").</li>
+        <li><strong>Identify Correlations:</strong> Look for relationships between different variables (e.g., "There is a positive correlation between river velocity and discharge").</li>
+        <li><strong>Compare and Contrast:</strong> Highlight similarities and differences between different sets of data or locations.</li>
+        <li><strong>Link to Geographical Theory:</strong> Explain how your findings support or contradict known geographical theories or concepts.</li>
+      </ul>
+      <div class="exam-tip">Don't just describe the data; explain *what it means* in geographical terms. Use evidence (data values) to support your statements.</div>
+    </div>
+
+    <div class="topic-card fieldwork-topic">
+      <h3><span class="icon">✅</span>4. Evaluation</h3>
+      <p>Evaluation involves critically assessing the strengths and weaknesses of your investigation.</p>
+      <ul>
+        <li><strong>Reliability:</strong> Refers to whether the results would be consistent if the investigation were repeated.
+          <ul>
+            <li>Factors affecting reliability: Accuracy of equipment, precision of measurements, consistency of method, sufficient sample size.</li>
+          </ul>
+        </li>
+        <li><strong>Validity:</strong> Refers to whether the method actually measured what it intended to measure.
+          <ul>
+            <li>Factors affecting validity: Appropriate choice of method, control of variables.</li>
+          </ul>
+        </li>
+        <li><strong>Limitations / Difficulties Encountered:</strong>
+          <ul>
+            <li><strong>Human Error:</strong> Inaccurate reading of instruments, subjective judgments in observations.</li>
+            <li><strong>Environmental Factors:</strong> Weather conditions (wind affecting measurements, rain affecting questionnaires), accessibility (dense vegetation, private land).</li>
+            <li><strong>Time Constraints:</strong> Limited time for data collection leading to small sample sizes.</li>
+            <li><strong>Equipment Issues:</strong> Malfunctioning or unsuitable equipment.</li>
+            <li><strong>Bias:</strong> Unintentional bias in sampling or questioning.</li>
+          </ul>
+        </li>
+        <li><strong>Suggested Improvements:</strong>
+          <ul>
+            <li>Increase sample size or number of readings (e.g., measure river width at more points, conduct more questionnaires).</li>
+            <li>Repeat measurements and calculate averages to reduce error.</li>
+            <li>Use more accurate or calibrated equipment.</li>
+            <li>Standardize methods across different investigators.</li>
+            <li>Extend the study to different locations or times of day/year.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="exam-tip">When suggesting improvements, explain *how* the improvement would address a specific limitation and make the results more reliable or valid. E.g., 'Repeating measurements and averaging them would reduce the impact of random human error and improve reliability.'</div>
+    </div>
+
+    <div class="topic-card fieldwork-topic">
+      <h3><span class="icon">📝</span>5. Exam-writing Tips for Fieldwork Questions</h3>
+      <ul>
+        <li><strong>Structure your answers:</strong> Clearly separate methods, presentation, analysis, and evaluation.</li>
+        <li><strong>Be specific:</strong> Name actual methods, types of graphs, and specific geographical features.</li>
+        <li><strong>Use geographical terminology:</strong> Incorporate terms like "transect," "hypothesis," "anemometer," "correlation," "reliability," "validity."</li>
+        <li><strong>Justify choices:</strong> Explain *why* a particular method or presentation technique is appropriate.</li>
+        <li><strong>Provide examples:</strong> Use examples from your own fieldwork or hypothetical scenarios to illustrate points.</li>
+        <li><strong>Draw and label diagrams:</strong> If asked, be prepared to sketch simple graphs or field sketch representations, ensuring they are well-labelled.</li>
+        <li><strong>Link all parts:</strong> Ensure your analysis refers to your presentation, and your evaluation considers the whole investigation process.</li>
+      </ul>
+    </div>
+
+    <section class="progress" aria-labelledby="progress-title">
+      <h3 id="progress-title">Progress Check: Fieldwork & Skills</h3>
+      <p>Test your understanding. Answer the questions below and then click "Get Feedback".</p>
+
+      <form id="progressForm">
+        <label for="q1">1. You are investigating how river velocity changes downstream. Which sampling method would best ensure you cover the entire stretch of river equally?</label>
+        <input type="text" id="q1" name="q1" placeholder="Your answer (e.g., Random, Systematic, Stratified)...">
+
+        <label for="q2">2. You want to show the relationship between river discharge and width on a single graph. Which type of graph is most suitable?</label>
+        <input type="text" id="q2" name="q2" placeholder="Your answer (e.g., Bar, Line, Scatter)...">
+
+        <label for="q3">3. Identify one limitation of conducting a pedestrian count on a single weekday morning and suggest one improvement.</label>
+        <textarea id="q3" name="q3" rows="3" placeholder="Your answer..."></textarea>
+
+        <button type="submit">Get Feedback</button>
+      </form>
+      <div class="feedback" id="feedback"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 IGCSE Geography. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Theme Toggle Functionality
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    // Check for saved theme preference or set default
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      body.classList.add('dark');
+      themeToggle.textContent = '☀️';
+    } else {
+      themeToggle.textContent = '🌙';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark');
+      if (body.classList.contains('dark')) {
+        localStorage.setItem('theme', 'dark');
+        themeToggle.textContent = '☀️';
+      } else {
+        localStorage.setItem('theme', 'light');
+        themeToggle.textContent = '🌙';
+      }
+    });
+
+    // Progress Check Feedback
+    const progressForm = document.getElementById('progressForm');
+    const feedbackDiv = document.getElementById('feedback');
+
+    progressForm.addEventListener('submit', (event) => {
+      event.preventDefault(); // Prevent default form submission
+
+      const q1 = document.getElementById('q1').value.trim().toLowerCase();
+      const q2 = document.getElementById('q2').value.trim().toLowerCase();
+      const q3 = document.getElementById('q3').value.trim().toLowerCase();
+
+      let feedback = "<h4>Feedback:</h4>";
+      let score = 0;
+      let totalQuestions = 3;
+
+      // Question 1 Feedback
+      if (q1.includes('systematic')) {
+        feedback += "<p><strong>Q1: Correct!</strong> Systematic sampling (e.g., every 50m) ensures even coverage along the river.</p>";
+        score++;
+      } else {
+        feedback += "<p><strong>Q1: Review.</strong> For covering an area equally, 'systematic' sampling is usually best.</p>";
+      }
+
+      // Question 2 Feedback
+      if (q2.includes('scatter')) {
+        feedback += "<p><strong>Q2: Correct!</strong> A scatter plot is ideal for showing the relationship or correlation between two continuous variables.</p>";
+        score++;
+      } else {
+        feedback += "<p><strong>Q2: Review.</strong> A 'scatter plot' is best for showing the relationship between two variables.</p>";
+      }
+
+      // Question 3 Feedback
+      if (q3.includes('time') || q3.includes('day') || q3.includes('traffic') || q3.includes('busy')) {
+        feedback += "<p><strong>Q3: Good!</strong> You've identified a relevant limitation (e.g., not representative of other times/days) and a good improvement (e.g., count at different times or days).</p>";
+        score++;
+      } else if (q3.length > 10) {
+        feedback += "<p><strong>Q3: Good start.</strong> Ensure you identify a clear limitation (e.g., only one time of day) and a logical improvement (e.g., collect data at multiple times/days).</p>";
+      } else {
+        feedback += "<p><strong>Q3: Incomplete.</strong> Think about how one measurement at one time might not be representative.</p>";
+      }
+
+      feedback += `<p><strong>Overall Score: ${score} out of ${totalQuestions}.</strong> Keep practicing your fieldwork skills!</p>`;
+      feedbackDiv.innerHTML = feedback;
+    });
+  </script>
+</body>
+</html>

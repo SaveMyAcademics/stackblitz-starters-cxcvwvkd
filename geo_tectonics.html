@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tectonics 🌋🌍 — IGCSE Geography</title>
+  <style>
+    /* --- Base Variables --- */
+    :root{
+      --bg:#f4f7fb;
+      --card-shadow: 0 6px 18px rgba(15,23,42,0.08);
+      --accent: #2b6cb0;
+      --text:#1f2937;
+      --muted:#556077;
+      --maxw:1100px;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      transition: background .25s ease, color .25s ease;
+      padding-bottom:40px;
+    }
+    body.dark{
+      --bg:#0f1724;
+      --card-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --accent:#60a5fa;
+      --text:#e6eef8;
+      --muted:#9fb5d6;
+    }
+
+    /* --- Header --- */
+    header{
+      max-width:var(--maxw);
+      margin:18px auto;
+      padding:18px 20px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .brand h1{
+      margin:0;
+      font-size:1.25rem;
+      letter-spacing: -0.2px;
+    }
+    nav.toplinks a{
+      margin-left:12px;
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+    }
+    nav.toplinks a.active{ color:var(--accent); text-decoration:underline; }
+
+    .theme-toggle{
+      padding:8px 12px;
+      border-radius:10px;
+      border:none;
+      background:#fff;
+      color:var(--accent);
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .theme-toggle{
+      background: rgba(255,255,255,0.04);
+      color: var(--accent);
+    }
+
+    /* --- Main Container --- */
+    main.container{
+      max-width:var(--maxw);
+      margin: 12px auto;
+      padding: 0 20px;
+    }
+
+    /* --- Intro --- */
+    .intro{
+      background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));
+      border-radius:14px;
+      padding:18px;
+      box-shadow: var(--card-shadow);
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    body.dark .intro{ background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03)); }
+
+    .intro .left { flex:1; }
+    .intro h2{ margin:0 0 6px 0; font-size:1.25rem; }
+    .intro p{ margin:0; color:var(--muted); }
+
+    /* --- Card styling (with specific topic color) --- */
+    .topic-card{
+      border-radius:12px;
+      padding:18px;
+      margin: 14px 0;
+      box-shadow: var(--card-shadow);
+      transition: transform .18s ease, box-shadow .18s ease;
+      text-decoration:none;
+    }
+    .topic-card:hover{ transform: translateY(-6px); box-shadow: 0 16px 30px rgba(2,6,23,0.08); }
+
+    .topic-card h3, .topic-card h4 { margin:0 0 10px 0; font-size:1.1rem; }
+    .topic-card h4 { font-size: 1rem; margin-top: 15px; }
+    .topic-card p, .topic-card ul, .topic-card table, .topic-card code{ margin:0 0 8px 0; font-size:0.95rem; line-height:1.6; color: rgba(0,0,0,0.7); }
+    .topic-card ul { padding-left: 20px; }
+    .topic-card li { margin-bottom: 4px; }
+    .topic-card strong { color: rgba(0,0,0,0.85); }
+
+
+    /* --- Specific color for Tectonics --- */
+    .tectonics-topic {
+        background: linear-gradient(135deg,#ffcccb,#ff9b9a); /* Light mode */
+        color:#111;
+    }
+    body.dark .tectonics-topic {
+        background: linear-gradient(135deg,#8e4141,#c45e5e); /* Dark mode */
+        color:var(--text); /* Use --text for dark mode content */
+    }
+    /* Ensure text within dark mode cards is readable */
+    body.dark .topic-card p, body.dark .topic-card ul, body.dark .topic-card strong, body.dark .topic-card table, body.dark .topic-card code {
+        color: var(--text);
+    }
+    .icon { font-size: 1.3rem; margin-right: 8px; vertical-align: middle; }
+
+    /* Exam tip style */
+    .exam-tip {
+      background: rgba(0,0,0,0.05);
+      border-left: 4px solid var(--accent);
+      padding: 10px 15px;
+      margin-top: 15px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: var(--muted);
+    }
+    body.dark .exam-tip {
+      background: rgba(255,255,255,0.05);
+      border-left-color: var(--accent);
+      color: var(--muted);
+    }
+
+    /* Code styling within topic cards */
+    .topic-card code {
+        background: rgba(0,0,0,0.05);
+        padding: 2px 4px;
+        border-radius: 4px;
+        font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+    }
+    body.dark .topic-card code {
+        background: rgba(255,255,255,0.05);
+    }
+
+
+    /* --- Progress Check --- */
+    .progress{
+      margin-top:28px;
+      padding:18px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.9));
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .progress{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04)); }
+
+    .progress label{ display:block; margin-top:10px; font-weight:700; }
+    .progress input[type="text"], .progress textarea{ width:100%; padding:8px; border-radius:8px; border:1px solid rgba(0,0,0,0.12); margin-top:6px; }
+    body.dark .progress input[type="text"], body.dark .progress textarea{ border-color: rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); color:var(--text); }
+
+    .progress button{
+      margin-top:12px;
+      padding:10px 14px;
+      border-radius:9px;
+      border:none;
+      background:var(--accent);
+      color:white;
+      cursor:pointer;
+      font-weight:800;
+    }
+    .progress button:hover { opacity: 0.9; }
+    .feedback{ margin-top:10px; font-weight:700; white-space: pre-wrap; }
+
+
+    /* --- Footer --- */
+    footer{
+      max-width:var(--maxw);
+      margin:28px auto 60px;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* small screen tweaks */
+    @media (max-width:520px){
+      .intro{ flex-direction:column; text-align:center; gap:8px;}
+      .theme-toggle { position:static; margin-top:6px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div style="font-size:22px">🌍</div>
+      <div>
+        <h1>IGCSE Geography</h1>
+        <div style="font-size:0.85rem; color:var(--muted)">Clear topic guides • exam tips • progress checks</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <nav class="toplinks">
+        <a href="geo.html">Back to Topics</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="left">
+        <h2 id="intro-title">Tectonics — Detailed Topic</h2>
+        <p>Explore the forces shaping Earth's surface: tectonic plates, volcanoes, and earthquakes.</p>
+      </div>
+      <div style="text-align:right; min-width:140px;">
+        <div style="font-weight:800; color:var(--muted)">Topic</div>
+        <div style="font-weight:700; font-size:0.95rem;">Tectonics</div>
+      </div>
+    </section>
+
+    <div class="topic-card tectonics-topic">
+      <h3><span class="icon">🌍</span>1. Plate Tectonics</h3>
+      <p>Earth’s outer layer, the <strong>lithosphere</strong>, is broken into large pieces called <strong>tectonic plates</strong>. These plates float on the semi-molten <strong>asthenosphere</strong> below.</p>
+      <ul>
+        <li><strong>Plate types:</strong>
+          <ul>
+            <li><strong>Oceanic plates:</strong> thinner (5-10km), denser, made of basalt.</li>
+            <li><strong>Continental plates:</strong> thicker (30-70km), less dense, made of granite.</li>
+          </ul>
+        </li>
+        <li><strong>Plate boundaries:</strong> Where plates meet, most tectonic activity occurs.
+          <ul>
+            <li><strong>Constructive / Divergent boundary:</strong> Plates move <em>apart</em>. Magma rises, creating new crust. Features include mid-ocean ridges (e.g., Mid-Atlantic Ridge) and rift valleys.</li>
+            <li><strong>Destructive / Convergent boundary:</strong> Plates <em>collide</em>.
+              <ul>
+                <li>Oceanic-continental collision: Denser oceanic plate subducts under continental plate. Forms deep ocean trenches, volcanic mountain ranges (e.g., Andes Mountains, Peru-Chile Trench).</li>
+                <li>Oceanic-oceanic collision: One oceanic plate subducts under another. Forms island arcs (e.g., Mariana Islands, Mariana Trench).</li>
+                <li>Continental-continental collision: Plates buckle and fold, forming high fold mountains (e.g., Himalayas). No subduction or volcanic activity.</li>
+              </ul>
+            </li>
+            <li><strong>Conservative / Transform boundary:</strong> Plates slide <em>past</em> each other horizontally. Crust is neither created nor destroyed. Causes frequent, powerful earthquakes (e.g., San Andreas Fault, California).</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="exam-tip">When labelling diagrams of plate boundaries, always use arrows to show plate movement, identify the type of plate (oceanic/continental), and name specific landforms.</div>
+    </div>
+
+    <div class="topic-card tectonics-topic">
+      <h3><span class="icon">🌋</span>2. Volcanoes</h3>
+      <p>A volcano is a vent in the Earth's crust through which molten rock (magma), ash, and gases erupt.</p>
+      <ul>
+        <li><strong>Types of volcanoes:</strong>
+          <ul>
+            <li><strong>Composite / Stratovolcano:</strong>
+              <ul>
+                <li>Found at destructive plate boundaries.</li>
+                <li>Steep-sided cones built from alternating layers of lava and ash.</li>
+                <li>Lava is viscous (thick and sticky), flows slowly.</li>
+                <li>Eruptions are explosive, producing pyroclastic flows and ash clouds (e.g., Mount Fuji, Japan; Mount Vesuvius, Italy).</li>
+              </ul>
+            </li>
+            <li><strong>Shield volcano:</strong>
+              <ul>
+                <li>Found at constructive plate boundaries or over hotspots.</li>
+                <li>Gentle, sloping sides, resembling a warrior's shield.</li>
+                <li>Lava is runny (low viscosity), flows quickly over large distances.</li>
+                <li>Eruptions are effusive (less explosive), producing large lava flows (e.g., Mauna Loa, Hawaii).</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><strong>Volcanic Hazards:</strong>
+          <ul>
+            <li><strong>Primary hazards (direct result of eruption):</strong>
+              <ul>
+                <li><strong>Lava flows:</strong> Molten rock flowing down the volcano, destroying everything in its path.</li>
+                <li><strong>Pyroclastic flows:</strong> Fast-moving currents of hot gas, ash, and rock fragments (extremely dangerous).</li>
+                <li><strong>Ash fall:</strong> Volcanic ash can cover vast areas, collapsing roofs, damaging crops, and disrupting air travel.</li>
+                <li><strong>Volcanic bombs:</strong> Large fragments of rock ejected during explosive eruptions.</li>
+              </ul>
+            </li>
+            <li><strong>Secondary hazards (indirectly caused by eruption):</strong>
+              <ul>
+                <li><strong>Lahars:</strong> Volcanic mudflows, formed when ash mixes with water (rain or melted snow/ice).</li>
+                <li><strong>Flooding:</strong> Caused by melting glaciers or damming of rivers by lava/ash.</li>
+                <li><strong>Landslides:</strong> Instability of volcanic slopes can lead to mass movement.</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <div class="exam-tip">Be able to link the volcano type to its typical location (plate boundary), the viscosity of its lava, and the characteristics of its eruptions and associated hazards.</div>
+    </div>
+
+    <div class="topic-card tectonics-topic">
+      <h3><span class="icon"> tremors </span>3. Earthquakes</h3>
+      <p>An <strong>earthquake</strong> is the sudden violent shaking of the ground, caused by the movement of tectonic plates rubbing against each other and releasing built-up energy.</p>
+      <ul>
+        <li><strong>Causes:</strong> Most earthquakes occur at plate boundaries when stress builds up between plates that are stuck. When the stress exceeds the strength of the rocks, they suddenly slip, releasing seismic waves.</li>
+        <li><strong>Key terms:</strong>
+          <ul>
+            <li><strong>Focus / Hypocenter:</strong> The point <em>underground</em> where the earthquake originates.</li>
+            <li><strong>Epicenter:</strong> The point on the Earth's surface directly <em>above</em> the focus. The strongest shaking is usually felt here.</li>
+          </ul>
+        </li>
+        <li><strong>Earthquake Hazards:</strong>
+          <ul>
+            <li><strong>Primary hazards:</strong>
+              <ul>
+                <li><strong>Ground shaking:</strong> Causes buildings and infrastructure to collapse.</li>
+                <li><strong>Ground rupture:</strong> The ground literally splits open, damaging structures, roads, and pipelines.</li>
+              </ul>
+            </li>
+            <li><strong>Secondary hazards:</strong>
+              <ul>
+                <li><strong>Tsunamis:</strong> Giant ocean waves caused by underwater earthquakes displacing large volumes of water.</li>
+                <li><strong>Landslides/Mudslides:</strong> Ground shaking can destabilise slopes.</li>
+                <li><strong>Liquefaction:</strong> Saturated soil loses strength and behaves like a liquid, causing buildings to sink or tilt.</li>
+                <li><strong>Fires:</strong> Caused by broken gas pipes and electrical lines.</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><strong>Measurement:</strong>
+          <ul>
+            <li><strong>Richter scale:</strong> Measures the <em>magnitude</em> (energy released) of an earthquake, a logarithmic scale.</li>
+            <li><strong>Mercalli scale:</strong> Measures the <em>intensity</em> (observed effects and damage) of an earthquake, based on eyewitness accounts and structural damage.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="exam-tip">When describing earthquake impacts, differentiate between primary effects (immediate, direct) and secondary effects (longer-term, indirect). Link the severity of impacts to factors like population density, building codes, and preparedness.</div>
+    </div>
+
+    <div class="topic-card tectonics-topic">
+      <h3><span class="icon">🏚️</span>4. Human & Environmental Impacts and Management</h3>
+      <p>Tectonic hazards have severe consequences for people and the environment, but various strategies can mitigate these impacts.</p>
+      <h4>Impacts:</h4>
+      <ul>
+        <li><strong>Human Impacts:</strong>
+          <ul>
+            <li><strong>Deaths and injuries:</strong> From collapsing buildings, pyroclastic flows, tsunamis.</li>
+            <li><strong>Displacement:</strong> People forced to evacuate homes, leading to refugee crises.</li>
+            <li><strong>Psychological trauma:</strong> Long-term stress and fear.</li>
+            <li><strong>Disruption to livelihoods:</strong> Loss of farms, fishing boats, businesses.</li>
+          </ul>
+        </li>
+        <li><strong>Economic Impacts:</strong>
+          <ul>
+            <li><strong>Destruction of infrastructure:</strong> Roads, bridges, communication networks, power lines.</li>
+            <li><strong>Cost of repairs and rebuilding:</strong> Can run into billions of dollars.</li>
+            <li><strong>Loss of tourism revenue:</strong> Areas affected by hazards may see a decline in visitors.</li>
+            <li><strong>Impact on agriculture:</strong> Ash fall can destroy crops; lava flows cover farmland.</li>
+          </ul>
+        </li>
+        <li><strong>Environmental Impacts:</strong>
+          <ul>
+            <li><strong>Habitat destruction:</strong> Lava flows, ash, and tsunamis wipe out ecosystems.</li>
+            <li><strong>Air pollution:</strong> Volcanic ash and gases reduce air quality and visibility.</li>
+            <li><strong>Fertile soils:</strong> Volcanic ash can eventually weather into very fertile soils, benefiting agriculture in the long term.</li>
+            <li><strong>Climate change:</strong> Large eruptions can temporarily cool the global climate.</li>
+          </ul>
+        </li>
+      </ul>
+      <h4>Management Strategies (Reduce risk):</h4>
+      <ul>
+        <li><strong>Prediction:</strong>
+          <ul>
+            <li><strong>Volcanoes:</strong> Monitoring seismic activity, ground deformation (tiltmeters, GPS), gas emissions (SO2), and changes in heat flow.</li>
+            <li><strong>Earthquakes:</strong> Difficult to predict precisely. Monitoring foreshocks, ground deformation, and changes in groundwater levels.</li>
+          </ul>
+        </li>
+        <li><strong>Preparedness:</strong>
+          <ul>
+            <li><strong>Education:</strong> Public awareness campaigns on what to do during an event.</li>
+            <li><strong>Evacuation plans:</strong> Establishing clear routes and shelters.</li>
+            <li><strong>Drills:</strong> Regular practice of emergency procedures.</li>
+            <li><strong>Emergency supplies:</strong> Stockpiling food, water, medical supplies.</li>
+          </ul>
+        </li>
+        <li><strong>Protection:</strong>
+          <ul>
+            <li><strong>Earthquake-resistant buildings:</strong> Using reinforced concrete, base isolation, cross-bracing.</li>
+            <li><strong>Hazard mapping:</strong> Identifying areas at highest risk to inform land-use planning.</li>
+            <li><strong>Tsunami warning systems:</strong> Buoys and seismic sensors to detect tsunamis and alert coastal areas.</li>
+            <li><strong>Lava diversion channels:</strong> (For volcanoes) Building barriers to steer lava away from populated areas.</li>
+            <li><strong>Land-use planning:</strong> Avoiding building in high-risk zones.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="exam-tip">For management questions, provide specific examples of each strategy. Remember the 3 P's: Prediction, Protection, Preparedness.</div>
+    </div>
+
+    <div class="topic-card tectonics-topic">
+      <h3><span class="icon">🇮🇩</span>5. Case Study: Mount Merapi, Indonesia (2010 Eruption)</h3>
+      <p>Mount Merapi is one of Indonesia's most active volcanoes, located on a destructive plate boundary.</p>
+      <ul>
+        <li><strong>Location:</strong> Island of Java, Indonesia, on the destructive plate boundary where the Indo-Australian Plate subducts beneath the Eurasian Plate.</li>
+        <li><strong>Date:</strong> October-November 2010.</li>
+        <li><strong>Type of Volcano:</strong> Composite / Stratovolcano.</li>
+        <li><strong>Hazards:</strong>
+          <ul>
+            <li>Multiple, powerful <strong>pyroclastic flows</strong> reaching up to 15km.</li>
+            <li>Extensive <strong>ash fall</strong>, blanketing villages and farmland.</li>
+            <li><strong>Lahars</strong> (volcanic mudflows) in subsequent rainy seasons.</li>
+          </ul>
+        </li>
+        <li><strong>Impacts:</strong>
+          <ul>
+            <li><strong>Deaths:</strong> Approximately 353 people died, many from pyroclastic flows.</li>
+            <li><strong>Displacement:</strong> Over 350,000 people were evacuated and housed in temporary shelters.</li>
+            <li><strong>Infrastructure damage:</strong> Homes, roads, bridges, and power lines destroyed.</li>
+            <li><strong>Agricultural loss:</strong> Farmland ruined by ash, livestock killed.</li>
+            <li><strong>Environmental:</strong> Forests incinerated by pyroclastic flows.</li>
+          </ul>
+        </li>
+        <li><strong>Management:</strong>
+          <ul>
+            <li><strong>Prediction/Monitoring:</strong> Indonesian Centre for Volcanology and Geological Hazard Mitigation (BPPTKG) closely monitored seismic activity, ground deformation, and gas emissions, issuing warnings.</li>
+            <li><strong>Preparedness:</strong> Clear exclusion zones were established, and residents were educated on evacuation routes.</li>
+            <li><strong>Protection:</strong> Temporary shelters were set up, and emergency services were deployed. Lava diversion channels and bunds (small dams) were considered but proved difficult due to the scale of the eruption.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="exam-tip">For case studies, ensure you can name the location, describe the tectonic setting, list specific hazards, detail human and environmental impacts, and explain the management strategies used. Quantifiable data (e.g., number of deaths) adds strength to your answer.</div>
+    </div>
+
+    <div class="topic-card tectonics-topic">
+      <h3><span class="icon">📝</span>6. Exam-writing Tips for Tectonics</h3>
+      <ul>
+        <li><strong>Definitions:</strong> Always start with clear definitions of key terms like <code>ecosystem</code>, <code>plate boundary</code>, <code>focus</code>, <code>epicenter</code>, <code>lahar</code>, etc.</li>
+        <li><strong>Diagrams:</strong> Be prepared to draw and label simple diagrams for plate boundaries and volcano types. Use arrows to indicate movement.</li>
+        <li><strong>Cause & Effect:</strong> For questions about impacts or hazards, always explain the cause leading to the effect (e.g., "viscous lava prevents gas escape, leading to explosive eruptions").</li>
+        <li><strong>Specific Examples:</strong> Use named examples of places (e.g., Mid-Atlantic Ridge, Andes Mountains, Mount Merapi) and specific hazards (e.g., pyroclastic flows, lahars, liquefaction).</li>
+        <li><strong>Distinguish:</strong> Clearly differentiate between:
+          <ul>
+            <li>Oceanic vs. continental plates.</li>
+            <li>Constructive vs. destructive vs. conservative boundaries.</li>
+            <li>Composite vs. shield volcanoes.</li>
+            <li>Primary vs. secondary hazards.</li>
+            <li>Prediction, preparedness, and protection strategies.</li>
+          </ul>
+        </li>
+        <li><strong>Structure for longer answers:</strong> For 6-12 mark questions, structure your answer with an introduction, body paragraphs for impacts/management, and a conclusion. Use geographical terminology correctly.</li>
+      </ul>
+      <div class="exam-tip">Practice linking concepts. For instance, how does the type of plate boundary influence the type of volcano, which then determines the primary hazards?</div>
+    </div>
+
+    <section class="progress" aria-labelledby="progress-title">
+      <h3 id="progress-title">Progress Check: Tectonics</h3>
+      <p>Test your understanding of the topic. Try to answer these questions without looking back!</p>
+
+      <label for="q1">1. Describe the key characteristics of a destructive plate boundary involving an oceanic and a continental plate.</label>
+      <textarea id="q1" rows="3" placeholder="Your answer..."></textarea>
+
+      <label for="q2">2. Explain two differences between a composite volcano and a shield volcano.</label>
+      <textarea id="q2" rows="3" placeholder="Your answer..."></textarea>
+
+      <label for="q3">3. Identify and briefly describe one primary and one secondary hazard associated with earthquakes.</label>
+      <textarea id="q3" rows="3" placeholder="Your answer..."></textarea>
+
+      <label for="q4">4. Using a case study, describe the human impacts of a volcanic eruption.</label>
+      <textarea id="q4" rows="3" placeholder="Your answer..."></textarea>
+
+      <label for="q5">5. Suggest two ways in which people can protect themselves from the impacts of an earthquake.</label>
+      <textarea id="q5" rows="3" placeholder="Your answer..."></textarea>
+
+      <button onclick="checkProgress()">Check Answers</button>
+      <div id="feedback" class="feedback"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 IGCSE Geography Guide. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Theme toggle functionality
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    // Check for saved theme preference or set default
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    if (currentTheme === 'dark') {
+      body.classList.add('dark');
+      themeToggle.textContent = '☀️';
+    } else {
+      themeToggle.textContent = '🌙';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      if (body.classList.contains('dark')) {
+        body.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+        themeToggle.textContent = '🌙';
+      } else {
+        body.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        themeToggle.textContent = '☀️';
+      }
+    });
+
+    // Progress check functionality
+    function checkProgress() {
+      const answers = {
+        q1: "At a destructive oceanic-continental plate boundary, the denser oceanic plate subducts (sinks) beneath the less dense continental plate. This forms a deep ocean trench and causes magma to rise, leading to the formation of volcanic mountain ranges (e.g., the Andes). Powerful earthquakes also occur.",
+        q2: "A composite volcano (stratovolcano) has steep sides, is built from alternating layers of lava and ash, and produces viscous (thick) lava with explosive eruptions. A shield volcano has gentle slopes, is built mainly from lava flows, and produces runny (low viscosity) lava with effusive (less explosive) eruptions.",
+        q3: "Primary hazard: Ground shaking, which causes buildings and infrastructure to collapse. Secondary hazard: Tsunami, which are large ocean waves caused by underwater earthquakes, leading to widespread coastal flooding.",
+        q4: "Using Mount Merapi (2010) as a case study: Human impacts included over 350 deaths, mainly from pyroclastic flows. Over 350,000 people were displaced, leading to temporary housing and significant psychological trauma. Farmland was destroyed by ash, affecting livelihoods and food security for local communities.",
+        q5: "Two ways to protect from earthquakes: 1. Building earthquake-resistant structures using reinforced concrete, base isolation, and cross-bracing to absorb seismic energy. 2. Implementing effective early warning systems and evacuation plans, including public education and regular drills, to ensure people know how to react safely."
+      };
+
+      let correctCount = 0;
+      let feedbackHTML = "<h4>Your Feedback:</h4>";
+
+      for (let i = 1; i <= 5; i++) {
+        const questionId = `q${i}`;
+        const userAnswer = document.getElementById(questionId).value.trim();
+        const correctAnswer = answers[questionId];
+
+        // Basic keyword check for feedback
+        // This is a simplified keyword check, for a real system, more robust NLP might be used
+        const keywords = correctAnswer.toLowerCase().split(/[.,;\s]+/).filter(word => word.length > 3);
+        const userWords = userAnswer.toLowerCase().split(/[.,;\s]+/).filter(word => word.length > 3);
+        const hasKeywords = keywords.some(kw => userWords.includes(kw));
+
+
+        if (userAnswer && hasKeywords) {
+          feedbackHTML += `<p style="color:green;"><strong>Q${i} - Good attempt!</strong> Your answer aligns with key concepts. <br><em>Model Answer:</em> ${correctAnswer}</p>`;
+          correctCount++;
+        } else if (userAnswer) {
+          feedbackHTML += `<p style="color:orange;"><strong>Q${i} - Consider refining.</strong> <br><em>Model Answer:</em> ${correctAnswer}</p>`;
+        } else {
+          feedbackHTML += `<p style="color:red;"><strong>Q${i} - No answer provided.</strong> <br><em>Model Answer:</em> ${correctAnswer}</p>`;
+        }
+      }
+
+      document.getElementById('feedback').innerHTML = feedbackHTML + `<p>You got ${correctCount} out of 5 key points!</p>`;
+    }
+  </script>
+</body>
+</html>

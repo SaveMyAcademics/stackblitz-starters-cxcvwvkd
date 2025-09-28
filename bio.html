@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IGCSE Biology — Topics</title>
+  <style>
+    /* --- Base Variables --- */
+    :root{
+      --bg:#f4f7fb;
+      --card-shadow: 0 6px 18px rgba(15,23,42,0.08);
+      --accent: #6c42f0; /* Defaulting to Biology accent */
+      --text:#1f2937;
+      --muted:#556077;
+      --maxw:1100px;
+
+      /* Subject-specific accents */
+      --geo-accent: #2b6cb0; /* Blue */
+      --chem-accent: #28a745; /* Green */
+      --bio-accent: #6c42f0; /* Purple */
+      --phys-accent: #f0a500; /* Orange */
+      --maths-accent: #e53e3e; /* Red */
+      --english-accent: #008080; /* Teal */
+
+      --geo-accent-dark: #60a5fa;
+      --chem-accent-dark: #6be082;
+      --bio-accent-dark: #a182f0;
+      --phys-accent-dark: #f0c54d;
+      --maths-accent-dark: #ff6b6b;
+      --english-accent-dark: #00a0a0;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      transition: background .25s ease, color .25s ease;
+      padding-bottom:40px;
+    }
+    body.dark{
+      --bg:#0f1724;
+      --card-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --accent:var(--bio-accent-dark); /* Use dark biology accent */
+      --text:#e6eef8;
+      --muted:#9fb5d6;
+    }
+
+    /* --- Header --- */
+    header{
+      max-width:var(--maxw);
+      margin:18px auto;
+      padding:18px 20px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .brand h1{
+      margin:0;
+      font-size:1.25rem;
+      letter-spacing: -0.2px;
+    }
+    nav.toplinks a{
+      margin-left:12px;
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      padding-bottom: 2px; /* For underline */
+    }
+    nav.toplinks a.active{ 
+      color:var(--accent); 
+      text-decoration:underline; 
+      text-decoration-color: var(--accent);
+      text-underline-offset: 4px;
+    }
+    /* Specific active link colors for each subject */
+    body.dark nav.toplinks a.geo.active { color: var(--geo-accent-dark); text-decoration-color: var(--geo-accent-dark); }
+    body.dark nav.toplinks a.chem.active { color: var(--chem-accent-dark); text-decoration-color: var(--chem-accent-dark); }
+    body.dark nav.toplinks a.bio.active { color: var(--bio-accent-dark); text-decoration-color: var(--bio-accent-dark); }
+    body.dark nav.toplinks a.phys.active { color: var(--phys-accent-dark); text-decoration-color: var(--phys-accent-dark); }
+    body.dark nav.toplinks a.math.active { color: var(--maths-accent-dark); text-decoration-color: var(--maths-accent-dark); }
+    body.dark nav.toplinks a.eng.active { color: var(--english-accent-dark); text-decoration-color: var(--english-accent-dark); }
+
+    nav.toplinks a.geo.active { color: var(--geo-accent); text-decoration-color: var(--geo-accent); }
+    nav.toplinks a.chem.active { color: var(--chem-accent); text-decoration-color: var(--chem-accent); }
+    nav.toplinks a.bio.active { color: var(--bio-accent); text-decoration-color: var(--bio-accent); }
+    nav.toplinks a.phys.active { color: var(--phys-accent); text-decoration-color: var(--phys-accent); }
+    nav.toplinks a.math.active { color: var(--maths-accent); text-decoration-color: var(--maths-accent); }
+    nav.toplinks a.eng.active { color: var(--english-accent); text-decoration-color: var(--english-accent); }
+
+    .theme-toggle{
+      padding:8px 12px;
+      border-radius:10px;
+      border:none;
+      background:#fff;
+      color:var(--accent);
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .theme-toggle{
+      background: rgba(255,255,255,0.04);
+      color: var(--accent);
+    }
+
+    /* --- Main Container --- */
+    main.container{
+      max-width:var(--maxw);
+      margin: 12px auto;
+      padding: 0 20px;
+    }
+
+    /* --- Intro --- */
+    .intro{
+      background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));
+      border-radius:14px;
+      padding:18px;
+      box-shadow: var(--card-shadow);
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    body.dark .intro{ background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03)); }
+
+    .intro .left { flex:1; }
+    .intro h2{ margin:0 0 6px 0; font-size:1.25rem; }
+    .intro p{ margin:0; color:var(--muted); }
+
+    /* --- Topic Cards Grid --- */
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .card{
+      border-radius:12px;
+      padding:14px;
+      color:#111; /* Default text color for light mode cards */
+      min-height:120px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      box-shadow: var(--card-shadow);
+      transition: transform .18s ease, box-shadow .18s ease;
+      text-decoration:none;
+    }
+    .card:hover{ transform: translateY(-6px); box-shadow: 0 16px 30px rgba(2,6,23,0.08); }
+
+    .card h3{ margin:0 0 6px 0; font-size:1.05rem; }
+    .card p{ margin:0; font-size:0.92rem; color: rgba(0,0,0,0.6); }
+
+    /* Example gradient sets for Biology (using similar scheme to Geography/Maths) */
+    .bio-card-1 { background: linear-gradient(135deg,#e6d4ff,#c4a6ff); } /* Purple Light */
+    .bio-card-2 { background: linear-gradient(135deg,#c5f7ff,#90e0ef); } /* Aqua Light */
+    .bio-card-3 { background: linear-gradient(135deg,#ffd1fc,#ff9bd6); } /* Pink Light */
+    .bio-card-4 { background: linear-gradient(135deg,#ffe8a3,#ffd166); } /* Yellow Light */
+    .bio-card-5 { background: linear-gradient(135deg,#b7f0c9,#6ee7b7); } /* Green Light */
+    .bio-card-6 { background: linear-gradient(135deg,#cfe3ff,#9ec5ff); } /* Blue Light */
+    .bio-card-7 { background: linear-gradient(135deg,#ffd6d6,#ffb1b1); } /* Red Light */
+    .bio-card-8 { background: linear-gradient(135deg,#dff7e2,#b6f2c3); } /* Light Green */
+    .bio-card-9 { background: linear-gradient(135deg,#ffcccb,#ff9b9a); } /* Coral Light */
+    .bio-card-10 { background: linear-gradient(135deg,#fdd7a3,#fcc266); } /* Orange Light */
+    .bio-card-11 { background: linear-gradient(135deg,#d7e7ff,#a6c7ff); } /* Light Blue */
+    .bio-card-12 { background: linear-gradient(135deg,#c4ffe6,#7fffd4); } /* Mint Light */
+    .bio-card-13 { background: linear-gradient(135deg,#fff5ba,#ffe066); } /* Pale Yellow */
+    .bio-card-14 { background: linear-gradient(135deg,#ffc9de,#ff90b3); } /* Rose Light */
+    .bio-card-15 { background: linear-gradient(135deg,#d6ffb9,#a4f68f); } /* Lime Green */
+    .bio-card-16 { background: linear-gradient(135deg,#ffd5a5,#ffaf66); } /* Peach Light */
+    .bio-card-17 { background: linear-gradient(135deg,#e0b3ff,#c77dff); } /* Lavender Light */
+    .bio-card-18 { background: linear-gradient(135deg,#a3d8f4,#6ec1e4); } /* Sky Blue */
+    .bio-card-19 { background: linear-gradient(135deg,#ffd6a5,#ffb347); } /* Darker Peach */
+    .bio-card-20 { background: linear-gradient(135deg,#b2f0e9,#66d9cc); } /* Turquoise Light */
+    .bio-card-21 { background: linear-gradient(135deg,#f4a261,#e76f51); } /* Terracotta */
+
+
+    /* Dark mode for topic colours - adapted to match the style of the Geography dark mode */
+    body.dark .bio-card-1 { background: linear-gradient(135deg,#5a3b8e,#8158c5); } /* Dark Purple */
+    body.dark .bio-card-2 { background: linear-gradient(135deg,#1b6b79,#3aa0b3); } /* Dark Aqua */
+    body.dark .bio-card-3 { background: linear-gradient(135deg,#7a2b4d,#b03a6b); } /* Dark Pink */
+    body.dark .bio-card-4 { background: linear-gradient(135deg,#6a5b23,#a07c21); } /* Dark Yellow */
+    body.dark .bio-card-5 { background: linear-gradient(135deg,#1b6b4b,#2bb07a); } /* Dark Green */
+    body.dark .bio-card-6 { background: linear-gradient(135deg,#1e4a78,#2b6fb5); } /* Dark Blue */
+    body.dark .bio-card-7 { background: linear-gradient(135deg,#7b2b2b,#b84242); } /* Dark Red */
+    body.dark .bio-card-8 { background: linear-gradient(135deg,#2d6b2f,#3fa64a); } /* Dark Light Green */
+    body.dark .bio-card-9 { background: linear-gradient(135deg,#8e4141,#c45e5e); } /* Dark Coral */
+    body.dark .bio-card-10 { background: linear-gradient(135deg,#7b5b2c,#b3833d); } /* Dark Orange */
+    body.dark .bio-card-11 { background: linear-gradient(135deg,#3c619e,#5e8ad0); } /* Dark Light Blue */
+    body.dark .bio-card-12 { background: linear-gradient(135deg,#1a6d61,#29a695); } /* Dark Mint */
+    body.dark .bio-card-13 { background: linear-gradient(135deg,#6b662a,#a89d3c); } /* Dark Pale Yellow */
+    body.dark .bio-card-14 { background: linear-gradient(135deg,#8d3d5f,#c55989); } /* Dark Rose */
+    body.dark .bio-card-15 { background: linear-gradient(135deg,#4a7d2b,#6eb542); } /* Dark Lime Green */
+    body.dark .bio-card-16 { background: linear-gradient(135deg,#8e5e2f,#c58c47); } /* Dark Peach */
+    body.dark .bio-card-17 { background: linear-gradient(135deg,#5e3d8e,#8b5ecd); } /* Dark Lavender */
+    body.dark .bio-card-18 { background: linear-gradient(135deg,#2e6e8e,#4ca2ce); } /* Dark Sky Blue */
+    body.dark .bio-card-19 { background: linear-gradient(135deg,#8e6e3e,#c5a25e); } /* Darker Dark Peach */
+    body.dark .bio-card-20 { background: linear-gradient(135deg,#3d8e87,#5ec3bd); } /* Dark Turquoise */
+    body.dark .bio-card-21 { background: linear-gradient(135deg,#9e5e3d,#c58d5e); } /* Dark Terracotta */
+
+
+    .card .go {
+      margin-top:12px;
+      display:inline-block;
+      padding:8px 10px;
+      border-radius:8px;
+      background:rgba(0,0,0,0.08);
+      color:inherit;
+      text-decoration:none;
+      font-weight:700;
+    }
+    .card .go:hover{ filter:brightness(.95) }
+
+    body.dark .card { color:var(--text); }
+    body.dark .card p { color:var(--text); }
+    body.dark .card .go { background: rgba(255,255,255,0.08); }
+
+    /* --- Progress Check (optional for topics overview page, but kept for consistency if you want one) --- */
+    .progress{
+      margin-top:22px;
+      padding:14px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.9));
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .progress{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04)); }
+
+    .progress label{ display:block; margin-top:10px; font-weight:700; }
+    .progress input[type="text"]{ width:100%; padding:8px; border-radius:8px; border:1px solid rgba(0,0,0,0.12); margin-top:6px; }
+    body.dark .progress input[type="text"]{ border-color: rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); color:var(--text); }
+
+    .progress button{
+      margin-top:12px;
+      padding:10px 14px;
+      border-radius:9px;
+      border:none;
+      background:var(--accent);
+      color:white;
+      cursor:pointer;
+      font-weight:800;
+    }
+    body.dark .progress button { background: var(--bio-accent-dark); } /* Use specific dark accent for button */
+    .progress button:hover { opacity: 0.9; }
+    .feedback{ margin-top:10px; font-weight:700; }
+
+    /* small screen tweaks */
+    @media (max-width:520px){
+      .intro{ flex-direction:column; text-align:center; gap:8px;}
+      .theme-toggle { position:static; margin-top:6px; }
+      .cards { grid-template-columns: 1fr; } /* Stack cards on small screens */
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div style="font-size:22px">🧬</div>
+      <div>
+        <h1>IGCSE Biology</h1>
+        <div style="font-size:0.85rem; color:var(--muted)">Clear topic guides • exam tips • progress checks</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <nav class="toplinks">
+        <a href="index.html">Home</a>
+        <a href="geo.html" class="geo">Geography</a>
+        <a href="chem.html" class="chem">Chemistry</a>
+        <a href="bio.html" class="active bio" aria-current="page">Biology</a>
+        <a href="physics.html" class="phys">Physics</a>
+        <a href="maths.html" class="math">Maths</a>
+        <a href="english.html" class="eng">English</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="left">
+        <h2 id="intro-title">Biology — Topic Overview</h2>
+        <p>Click a topic to open a full page with clear explanations, worked examples, exam tips and a progress check question.</p>
+      </div>
+      <div style="text-align:right; min-width:140px;">
+        <div style="font-weight:800; color:var(--muted)">Levels</div>
+        <div style="font-weight:700; font-size:0.95rem;">Core & Extended</div>
+      </div>
+    </section>
+
+    <section class="cards" aria-label="Biology topics">
+      <a class="card bio-card-1" href="bio_characteristics.html"><div><h3>Characteristics & Classification</h3><p>Life processes and classification into kingdoms.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-2" href="bio_organisation.html"><div><h3>Organisation of the Organism</h3><p>Levels of organisation, plant vs animal cells.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-3" href="bio_transport_cells.html"><div><h3>Movement Into and Out of Cells</h3><p>Diffusion, osmosis, active transport.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-4" href="bio_molecules.html"><div><h3>Biological Molecules</h3><p>Carbohydrates, proteins, lipids.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-5" href="bio_enzymes.html"><div><h3>Enzymes</h3><p>Functions and factors affecting enzyme activity.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-6" href="bio_plant_nutrition.html"><div><h3>Plant Nutrition</h3><p>Photosynthesis, mineral nutrition.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-7" href="bio_human_nutrition.html"><div><h3>Human Nutrition</h3><p>Digestive system, diet, absorption.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-8" href="bio_transport_plants.html"><div><h3>Transport in Plants</h3><p>Xylem, phloem, transpiration.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-9" href="bio_transport_animals.html"><div><h3>Transport in Animals</h3><p>Circulatory system, heart, blood.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-10" href="bio_diseases.html"><div><h3>Diseases & Immunity</h3><p>Pathogens, immune response, vaccines.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-11" href="bio_gas_exchange.html"><div><h3>Gas Exchange in Humans</h3><p>Respiratory system, alveoli, smoking effects.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-12" href="bio_respiration.html"><div><h3>Respiration</h3><p>Aerobic vs anaerobic, energy release.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-13" href="bio_excretion.html"><div><h3>Excretion in Humans</h3><p>Kidneys, urine, homeostasis.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-14" href="bio_coordination.html"><div><h3>Coordination & Response</h3><p>Nervous & endocrine systems, reflexes.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-15" href="bio_drugs.html"><div><h3>Drugs</h3><p>Medicinal vs recreational drugs, effects on body.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-16" href="bio_reproduction.html"><div><h3>Reproduction</h3><p>Asexual vs sexual, human reproductive system.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-17" href="bio_inheritance.html"><div><h3>Inheritance</h3><p>DNA, genes, Punnett squares, variation.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-18" href="bio_variation.html"><div><h3>Variation & Selection</h3><p>Mutation, natural & artificial selection.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-19" href="bio_environment.html"><div><h3>Organisms & Environment</h3><p>Food chains, energy flow, ecosystems.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-20" href="bio_human_influences.html"><div><h3>Human Influences</h3><p>Pollution, deforestation, climate change.</p></div><span class="go">Open →</span></a>
+      <a class="card bio-card-21" href="bio_biotech.html"><div><h3>Biotechnology & Genetic Modification</h3><p>GM crops, fermentation, applications.</p></div><span class="go">Open →</span></a>
+    </section>
+
+    <section class="progress" aria-labelledby="progress-title-overview">
+      <h3 id="progress-title-overview">Quick Check</h3>
+      <p>What are the seven characteristics of living organisms?</p>
+      <label for="q-overview">List the characteristics (e.g., Movement, Respiration...):</label>
+      <input type="text" id="q-overview" placeholder="Your answer...">
+      <button onclick="checkOverviewProgress()">Check Answer</button>
+      <div id="feedback-overview" class="feedback"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 IGCSE Maths Guide. All rights reserved.</p> <!-- Updated copyright year -->
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    if (currentTheme === 'dark') {
+      body.classList.add('dark');
+      themeToggle.textContent = '☀️';
+    } else {
+      themeToggle.textContent = '🌙';
+    }
+    themeToggle.addEventListener('click', () => {
+      if (body.classList.contains('dark')) {
+        body.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+        themeToggle.textContent = '🌙';
+      } else {
+        body.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        themeToggle.textContent = '☀️';
+      }
+    });
+
+    function checkOverviewProgress() {
+      const userAnswer = document.getElementById('q-overview').value.trim().toLowerCase();
+      const feedbackElement = document.getElementById('feedback-overview');
+      // The 7 characteristics: Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition (MRS GREN)
+      const correctKeywords = ["movement", "respiration", "sensitivity", "growth", "reproduction", "excretion", "nutrition"];
+      
+      let score = 0;
+      correctKeywords.forEach(keyword => {
+        if (userAnswer.includes(keyword)) {
+          score++;
+        }
+      });
+
+      if (score === correctKeywords.length) {
+        feedbackElement.style.color = 'green';
+        feedbackElement.textContent = `✅ Excellent! You've got all 7: Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition.`;
+      } else if (score > 0) {
+        feedbackElement.style.color = 'orange';
+        feedbackElement.textContent = `🤔 You've listed ${score} out of 7 correctly. The full list is: Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition.`;
+      } else if (userAnswer) {
+        feedbackElement.style.color = 'red';
+        feedbackElement.textContent = `❌ Try again! Hint: Think of MRS GREN.`;
+      } else {
+        feedbackElement.style.color = 'red';
+        feedbackElement.textContent = `❌ Please provide an answer.`;
+      }
+    }
+  </script>
+</body>
+</html>
+

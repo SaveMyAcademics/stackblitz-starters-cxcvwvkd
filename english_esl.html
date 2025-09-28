@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Writing Tasks Library 📝 — IGCSE English</title>
+  <style>
+    /* --- Base Variables --- */
+    :root{
+      --bg:#f4f7fb;
+      --card-shadow: 0 6px 18px rgba(15,23,42,0.08);
+      --accent: #008080;
+      --text:#1f2937;
+      --muted:#556077;
+      --maxw:1100px;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      transition: background .25s ease, color .25s ease;
+      padding-bottom:40px;
+    }
+    body.dark{
+      --bg:#0f1724;
+      --card-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --accent:#00a0a0;
+      --text:#e6eef8;
+      --muted:#9fb5d6;
+    }
+
+    /* --- Header --- */
+    header{
+      max-width:var(--maxw);
+      margin:18px auto;
+      padding:18px 20px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand { display:flex; gap:12px; align-items:center; }
+    .brand h1{ margin:0; font-size:1.25rem; letter-spacing: -0.2px; }
+    nav.toplinks a{
+      margin-left:12px;
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+    }
+    nav.toplinks a.active{
+      color:var(--accent);
+      text-decoration:underline;
+    }
+    .theme-toggle{
+      padding:8px 12px;
+      border-radius:10px;
+      border:none;
+      background:#fff;
+      color:var(--accent);
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .theme-toggle{
+      background: rgba(255,255,255,0.04);
+      color: var(--accent);
+    }
+
+    /* --- Main Container --- */
+    main.container{
+      max-width:var(--maxw);
+      margin: 12px auto;
+      padding: 0 20px;
+    }
+
+    /* --- Intro --- */
+    .intro{
+      background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));
+      border-radius:14px;
+      padding:18px;
+      box-shadow: var(--card-shadow);
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    body.dark .intro{
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03));
+    }
+    .intro .left { flex:1; }
+    .intro h2{ margin:0 0 6px 0; font-size:1.25rem; }
+    .intro p{ margin:0; color:var(--muted); }
+
+    /* --- Card styling (ESL color scheme) --- */
+    .topic-card{
+      border-radius:12px;
+      padding:18px;
+      margin: 14px 0;
+      box-shadow: var(--card-shadow);
+      transition: transform .18s ease, box-shadow .18s ease;
+      text-decoration:none;
+    }
+    .topic-card:hover{
+      transform: translateY(-6px);
+      box-shadow: 0 16px 30px rgba(2,6,23,0.08);
+    }
+    .topic-card h3, .topic-card h4 {
+      margin:0 0 10px 0;
+      font-size:1.1rem;
+    }
+    .topic-card h4 {
+      font-size: 1rem;
+      margin-top: 15px;
+    }
+    .topic-card p, .topic-card ul{
+      margin:0 0 8px 0;
+      font-size:0.95rem;
+      line-height:1.6;
+      color: rgba(0,0,0,0.7);
+    }
+    .topic-card ul {
+      padding-left: 20px;
+    }
+    .topic-card li {
+      margin-bottom: 4px;
+    }
+    .topic-card strong {
+      color: rgba(0,0,0,0.85);
+    }
+
+    /* --- ESL color scheme (matching the card from english.html) --- */
+    .esl-topic {
+      background: linear-gradient(135deg, #e0ffff, #b2d8d8); /* Light mode */
+      color:#111;
+    }
+    body.dark .esl-topic {
+      background: linear-gradient(135deg, #1a4d4d, #267373); /* Dark mode */
+      color:var(--text);
+    }
+
+    /* Ensure text within dark mode cards is readable */
+    body.dark .topic-card p,
+    body.dark .topic-card ul,
+    body.dark .topic-card strong {
+      color: var(--text);
+    }
+
+    .icon {
+      font-size: 1.3rem;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    /* Exam tip style */
+    .exam-tip {
+      background: rgba(0,0,0,0.05);
+      border-left: 4px solid var(--accent);
+      padding: 10px 15px;
+      margin-top: 15px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: var(--muted);
+    }
+    body.dark .exam-tip {
+      background: rgba(255,255,255,0.05);
+      border-left-color: var(--accent);
+      color: var(--muted);
+    }
+
+    /* Code/example blocks */
+    .example-block {
+      background: rgba(0,0,0,0.03);
+      border-radius: 8px;
+      padding: 12px;
+      margin: 10px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+    body.dark .example-block {
+      background: rgba(255,255,255,0.03);
+    }
+
+    .correct { color: #28a745; }
+    .incorrect { color: #dc3545; }
+
+    /* --- Progress Check --- */
+    .progress{
+      margin-top:28px;
+      padding:18px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.9));
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .progress{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04));
+    }
+    .progress label{
+      display:block;
+      margin-top:10px;
+      font-weight:700;
+    }
+    .progress input[type="text"]{
+      width:100%;
+      padding:8px;
+      border-radius:8px;
+      border:1px solid rgba(0,0,0,0.12);
+      margin-top:6px;
+    }
+    body.dark .progress input[type="text"]{
+      border-color: rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.02);
+      color:var(--text);
+    }
+    .progress button{
+      margin-top:12px;
+      padding:10px 14px;
+      border-radius:9px;
+      border:none;
+      background:var(--accent);
+      color:white;
+      cursor:pointer;
+      font-weight:800;
+    }
+    .progress button:hover { opacity: 0.9; }
+    .feedback{ margin-top:10px; font-weight:700; }
+
+    /* --- Footer --- */
+    footer{
+      max-width:var(--maxw);
+      margin:28px auto 60px;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* small screen tweaks */
+    @media (max-width:520px){
+      .intro{ flex-direction:column; text-align:center; gap:8px;}
+      .theme-toggle { position:static; margin-top:6px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div style="font-size:22px">📘</div>
+      <div>
+        <h1>IGCSE English</h1>
+        <div style="font-size:0.85rem; color:var(--muted)">Clear topic guides • exam tips • progress checks</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <nav class="toplinks">
+        <a href="english.html">Back to Topics</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="left">
+        <h2 id="intro-title">Writing Tasks Library — Comprehensive Edition</h2>
+        <p>A complete collection of sample tasks, model answers, paragraph-builders, vocabulary banks, and exam resources for IGCSE English writing.</p>
+      </div>
+      <div style="text-align:right; min-width:140px;">
+        <div style="font-weight:800; color:var(--muted)">Version</div>
+        <div style="font-weight:700; font-size:0.95rem;">1.0 — Expanded</div>
+      </div>
+    </section>
+
+    <div class="topic-card esl-topic">
+      <h3><span class="icon">📝</span>How to Use This Document</h3>
+      <p>This library collects sample tasks, model answers, paragraph-builders, vocabulary banks, reading practice, common mistakes, and teacher/student resources. Use it as a modular resource for lesson pages, printable handouts, classroom prompts, or website content.</p>
+      
+      <div class="exam-tip">
+        <strong>💡 Tip:</strong> Each section is designed to be used independently or combined for comprehensive writing instruction.
+      </div>
+    </div>
+
+    <div class="topic-card esl-topic">
+      <h3><span class="icon">📋</span>Table of Contents</h3>
+      <ul>
+        <li><strong>Advanced Models & Analysis</strong> - Abstract and Introduction models</li>
+        <li><strong>Paragraph Builders</strong> - Structure & Cohesion techniques</li>
+        <li><strong>Common Mistakes</strong> - Nominalization and error correction</li>
+        <li><strong>Vocabulary Lists</strong> - Research & Society terminology</li>
+        <li><strong>Reading Practice</strong> - The Myth of Meritocracy</li>
+        <li><strong>Expanded Samples</strong> - Report, Article, and Letter writing</li>
+        <li><strong>New Genres</strong> - Speech, Narrative, Descriptive, Review</li>
+        <li><strong>Exam Resources</strong> - Rubrics, Band Descriptors, Timed Writing Tips</li>
+        <li><strong>Task Bank</strong> - 50 prompts across genres</li>
+      </ul>
+    </div>
+
+    <div class="topic-card esl-topic">
+      <h3><span class="icon">✍️</span>Formal Letter: Complaint</h3>
+      <h4>Question:</h4>
+      <p>Write a formal letter to a municipal authority complaining about the poor condition of public parks in your local area and demanding immediate action for maintenance and safety improvements.</p>
+      
+      <h4>Component Guidance:</h4>
+      <ul>
+        <li><strong>Format:</strong> Include sender's address, date, recipient's address, salutation, body (3–4 paragraphs), closing, signature.</li>
+        <li><strong>Tone:</strong> Polite but firm; formal register.</li>
+        <li><strong>Key Vocabulary:</strong> deterioration, inadequate, hazardous, amenities, maintenance, allocate resources, implement, safeguard.</li>
+      </ul>
+
+      <div class="exam-tip">
+        <strong>📝 Structure Tip:</strong> Para 1: State purpose, Para 2: Describe problems, Para 3: Explain consequences, Para 4: Request action with timeline.
+      </div>
+    </div>
+
+    <div class="topic-card esl-topic">
+      <h3><span class="icon">📰</span>Paragraph Builders: The Inverted Pyramid</h3>
+      <p>Useful for articles, news reports, and speeches:</p>
+      
+      <h4>Structure:</h4>
+      <ul>
+        <li><strong>Lead:</strong> State the most important fact or main point immediately.</li>
+        <li><strong>Context:</strong> Provide background or explanation.</li>
+        <li><strong>Details:</strong> Expand with evidence, examples, or quotes.</li>
+        <li><strong>Conclusion:</strong> Wrap up with consequences or implications.</li>
+      </ul>
+
+      <h4>Example (Article on Air Pollution):</h4>
+      <div class="example-block">
+        <strong>Lead:</strong> Air quality in the city has dropped to its worst level in a decade.<br>
+        <strong>Context:</strong> Experts attribute the decline to increased industrial activity and weak regulation.<br>
+        <strong>Details:</strong> According to a recent WHO report, particulate levels exceed safety standards by 200%.<br>
+        <strong>Conclusion:</strong> Unless urgent reforms are made, residents will continue to face serious health risks.
+      </div>
+    </div>
+
+    <div class="topic-card esl-topic">
+      <h3><span class="icon">❌</span>Common Mistakes: Tense Consistency & Confusing Words</h3>
+      
+      <h4>A. Tense Consistency</h4>
+      <div class="example-block">
+        <span class="incorrect">❌ Incorrect:</span> She was going to the library every day and studies until late.<br>
+        <span class="correct">✅ Correct:</span> She went to the library every day and studied until late.
+      </div>
+      <p><strong>Tip:</strong> In narrative writing, keep past events in the past tense. Avoid mixing past and present.</p>
+
+      <h4>B. Confusing Words</h4>
+      <ul>
+        <li><strong>Affect</strong> (verb) vs <strong>Effect</strong> (noun)</li>
+        <li><strong>Compliment</strong> (praise) vs <strong>Complement</strong> (goes well with)</li>
+        <li><strong>Principal</strong> (head of school) vs <strong>Principle</strong> (moral rule)</li>
+        <li><strong>Stationary</strong> (not moving) vs <strong>Stationery</strong> (pens, paper)</li>
+      </ul>
+    </div>
+
+    <div class="topic-card esl-topic">
+      <h3><span class="icon">💼</span>Vocabulary Banks</h3>
+      
+      <h4>Technology Vocabulary</h4>
+      <ul>
+        <li>Algorithm</li>
+        <li>Innovation</li>
+        <li>Disruption</li>
+        <li>Digital divide</li>
+        <li>Cybersecurity</li>
+        <li>Artificial intelligence (AI)</li>
+        <li>Cloud computing</li>
+        <li>Sustainable tech</li>
+      </ul>
+
+      <h4>Literature Vocabulary</h4>
+      <ul>
+        <li>Metaphor</li>
+        <li>Allegory</li>
+        <li>Protagonist</li>
+        <li>Antagonist</li>
+        <li>Foreshadowing</li>
+        <li>Narrative arc</li>
+        <li>Symbolism</li>
+        <li>Dystopia</li>
+      </ul>
+
+      <h4>Environment Vocabulary</h4>
+      <ul>
+        <li>Renewable</li>
+        <li>Emissions</li>
+        <li>Biodiversity</li>
+        <li>Deforestation</li>
+        <li>Sustainable</li>
+        <li>Conservation</li>
+        <li>Carbon footprint</li>
+        <li>Ecosystem</li>
+      </ul>
+    </div>
+
+    <div class="topic-card esl-topic">
+      <h3><span class="icon">📖</span>Reading Practice: The Gig Economy</h3>
+      
+      <h4>Passage:</h4>
+      <p>The rise of the gig economy, characterized by short-term contracts and freelance work, has transformed labor markets across the world. Advocates argue it offers flexibility and autonomy to workers, enabling them to balance personal lives with employment. However, critics highlight its darker side: lack of job security, benefits, and long-term career progression. In some cases, gig workers face unpredictable income streams, no healthcare coverage, and minimal bargaining power. This dual nature of freedom and vulnerability forces policymakers to reconsider how labor protections should be updated for the 21st-century workforce.</p>
+
+      <h4>Guiding Questions:</h4>
+      <ul>
+        <li>What is the main argument presented in the passage?</li>
+        <li>What are two advantages and two disadvantages of the gig economy mentioned?</li>
+        <li>What does the phrase "dual nature of freedom and vulnerability" mean?</li>
+        <li>Why might policymakers need to intervene in this issue?</li>
+        <li>Rewrite the final sentence in simpler words.</li>
+      </ul>
+
+      <h4>Sample Answers:</h4>
+      <div class="example-block">
+        1. The gig economy changes work but comes with both pros and cons.<br>
+        2. Advantages: flexibility, autonomy. Disadvantages: lack of job security, unpredictable income.<br>
+        3. It means gig work provides both independence and risk.<br>
+        4. Because workers lack protections under old laws.<br>
+        5. Governments need to make new rules to protect modern workers.
+      </div>
+    </div>
+
+    <div class="topic-card esl-topic">
+      <h3><span class="icon">📝</span>TEEL Method & Argumentative Writing</h3>
+      
+      <h4>Sample Question:</h4>
+      <p>"Some people believe that technology makes our lives easier, while others argue that it makes us more dependent. Write an essay arguing for or against the statement."</p>
+
+      <h4>Model Introduction:</h4>
+      <div class="example-block">
+        In the 21st century, technology has become deeply woven into the fabric of everyday life. While critics suggest that society has grown excessively reliant on digital tools, it is undeniable that technology has improved healthcare, education, and communication. This essay will argue that technology, despite its risks of dependence, ultimately makes our lives more efficient, productive, and connected.
+      </div>
+
+      <h4>TEEL Structure:</h4>
+      <ul>
+        <li><strong>T (Topic Sentence):</strong> Introduces main idea.</li>
+        <li><strong>E (Evidence):</strong> Provides fact, statistic, or example.</li>
+        <li><strong>E (Explanation):</strong> Interprets evidence, adds reasoning.</li>
+        <li><strong>L (Link):</strong> Connects back to thesis.</li>
+      </ul>
+
+      <h4>Model Body Paragraph:</h4>
+      <div class="example-block">
+        <strong>Topic Sentence:</strong> One significant way in which technology makes life easier is through advances in healthcare.<br>
+        <strong>Evidence:</strong> For instance, modern diagnostic tools such as MRI machines allow early detection of diseases.<br>
+        <strong>Explanation:</strong> Early detection not only saves lives but also reduces the long-term financial burden on patients and health systems.<br>
+        <strong>Link:</strong> Thus, technology's contribution to medicine demonstrates its essential role in improving quality of life.
+      </div>
+    </div>
+
+    <div class="topic-card esl-topic">
+      <h3><span class="icon">📚</span>Reading Practice: The Origin of Coffee</h3>
+      
+      <h4>Passage:</h4>
+      <p>Legend traces the discovery of coffee to Ethiopia, where a goat herder noticed his animals becoming unusually energetic after eating berries from a certain bush. The practice of brewing these beans spread to the Arab world, where coffee houses—known as qahveh khaneh—emerged as centers of intellectual debate and social exchange. By the 17th century, coffee had reached Europe, sparking both enthusiasm and suspicion. Some clergymen condemned it as a "bitter invention of Satan," while others embraced it as a stimulating alternative to alcohol. Today, coffee remains one of the most consumed beverages worldwide, deeply intertwined with culture, commerce, and daily routines.</p>
+
+      <h4>Questions:</h4>
+      <ul>
+        <li>Where was coffee first discovered, according to legend?</li>
+        <li>What role did coffee houses play in Arab culture?</li>
+        <li>How was coffee received in Europe?</li>
+        <li>What does "stimulating alternative to alcohol" suggest?</li>
+        <li>Summarize the global significance of coffee in one sentence.</li>
+      </ul>
+    </div>
+
+    <div class="topic-card esl-topic">
+      <h3><span class="icon">🎯</span>Task Bank: 50 Prompts Across Genres</h3>
+      
+      <h4>Argumentative Essays:</h4>
+      <ul>
+        <li>"Homework should be banned."</li>
+        <li>"Space exploration is worth the cost."</li>
+        <li>"Social media does more harm than good."</li>
+      </ul>
+
+      <h4>Narrative Writing:</h4>
+      <ul>
+        <li>"The moment the lights went out..."</li>
+        <li>"I never expected to meet someone like that."</li>
+        <li>"The old photograph revealed a secret."</li>
+      </ul>
+
+      <h4>Descriptive Writing:</h4>
+      <ul>
+        <li>"Describe a crowded marketplace."</li>
+        <li>"Describe a storm at sea."</li>
+        <li>"Describe your ideal room."</li>
+      </ul>
+
+      <h4>Report Writing:</h4>
+      <ul>
+        <li>"Investigate how students spend their free time."</li>
+        <li>"Report on school recycling initiatives."</li>
+      </ul>
+
+      <h4>Article Writing:</h4>
+      <ul>
+        <li>"Is social media bringing us closer or further apart?"</li>
+        <li>"The benefits of learning a second language."</li>
+      </ul>
+
+      <h4>Speech Writing:</h4>
+      <ul>
+        <li>"Convince your audience to adopt eco-friendly habits."</li>
+        <li>"Persuade students to join a school club."</li>
+      </ul>
+
+      <h4>Review Writing:</h4>
+      <ul>
+        <li>"Write a review of a film or book you recently enjoyed."</li>
+        <li>"Review a restaurant or café in your area."</li>
+      </ul>
+    </div>
+
+    <div class="topic-card esl-topic">
+      <h3><span class="icon">⏱️</span>Exam-Focused Resources</h3>
+      
+      <h4>Timed Writing Tips:</h4>
+      <ul>
+        <li><strong>Planning (5 mins):</strong> Brainstorm, outline structure, identify key points</li>
+        <li><strong>Drafting (25 mins):</strong> Write steadily, focus on content over perfection</li>
+        <li><strong>Editing (10 mins):</strong> Check grammar, spelling, and coherence</li>
+      </ul>
+
+      <h4>Editing Checklist:</h4>
+      <ul>
+        <li>Tense consistency throughout</li>
+        <li>Appropriate word choice and register</li>
+        <li>Sentence variety (simple, compound, complex)</li>
+        <li>Clear paragraph structure and cohesion</li>
+        <li>Spelling and punctuation accuracy</li>
+      </ul>
+
+      <h4>Useful Sentence Starters:</h4>
+      <ul>
+        <li>"One significant aspect is..."</li>
+        <li>"It can be argued that..."</li>
+        <li>"On the other hand..."</li>
+        <li>"Therefore, it is evident that..."</li>
+        <li>"Furthermore, this demonstrates..."</li>
+        <li>"In conclusion, it is clear that..."</li>
+      </ul>
+
+      <div class="exam-tip">
+        <strong>🎯 Exam Strategy:</strong> Always read the question twice, identify the text type and audience, then plan your response structure before writing.
+      </div>
+    </div>
+
+    <section class="progress" aria-labelledby="progress-title">
+      <h3 id="progress-title">Quick Check</h3>
+      <p>What are the four components of the TEEL paragraph structure?</p>
+      <label for="q-writing">Your answer:</label>
+      <input type="text" id="q-writing" placeholder="List the four components...">
+      <button id="checkBtn">Check Answer</button>
+      <div id="feedback-writing" class="feedback"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 IGCSE English Guide. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Theme toggle functionality
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    // Initialize theme from localStorage or default to light
+    function initializeTheme() {
+      const savedTheme = localStorage.getItem('igcse-theme');
+      if (savedTheme === 'dark') {
+        body.classList.add('dark');
+        themeToggle.textContent = '☀️';
+      } else {
+        body.classList.remove('dark');
+        themeToggle.textContent = '🌙';
+      }
+    }
+
+    // Toggle theme function
+    function toggleTheme() {
+      if (body.classList.contains('dark')) {
+        body.classList.remove('dark');
+        localStorage.setItem('igcse-theme', 'light');
+        themeToggle.textContent = '🌙';
+      } else {
+        body.classList.add('dark');
+        localStorage.setItem('igcse-theme', 'dark');
+        themeToggle.textContent = '☀️';
+      }
+    }
+
+    // Event listener for theme toggle
+    themeToggle.addEventListener('click', toggleTheme);
+
+    // Progress check functionality
+    const input = document.getElementById('q-writing');
+    const feedback = document.getElementById('feedback-writing');
+    const checkBtn = document.getElementById('checkBtn');
+
+    // Check progress function
+    function checkWritingProgress() {
+      const answer = input.value.trim().toLowerCase();
+      
+      let feedbackText = '';
+      let feedbackColor = '';
+
+      if (!answer) {
+        feedbackText = "❌ Please provide an answer.";
+        feedbackColor = 'red';
+      } else if (
+        answer.includes("topic") && 
+        answer.includes("evidence") && 
+        answer.includes("explanation") && 
+        answer.includes("link")
+      ) {
+        feedbackText = "✅ Correct! TEEL stands for Topic sentence, Evidence, Explanation, and Link.";
+        feedbackColor = 'green';
+      } else if (
+        answer.includes("topic") || 
+        answer.includes("evidence") || 
+        answer.includes("explanation") || 
+        answer.includes("link")
+      ) {
+        feedbackText = "🤔 Close! TEEL = Topic sentence, Evidence, Explanation, Link. You're missing some components.";
+        feedbackColor = 'orange';
+      } else {
+        feedbackText = "❌ Try again. Think about the four parts of a well-structured paragraph: T-E-E-L.";
+        feedbackColor = 'red';
+      }
+
+      // Display feedback
+      feedback.textContent = feedbackText;
+      feedback.style.color = feedbackColor;
+    }
+
+    // Event listeners
+    checkBtn.addEventListener('click', checkWritingProgress);
+    
+    // Allow Enter key to check answer
+    input.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        checkWritingProgress();
+      }
+    });
+
+    // Initialize theme when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      initializeTheme();
+    });
+
+    // Also initialize immediately (in case DOMContentLoaded already fired)
+    initializeTheme();
+  </script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Urban Issues 🏙️🚦 — IGCSE Geography</title>
+  <style>
+    /* --- Base Variables --- */
+    :root{
+      --bg:#f4f7fb;
+      --card-shadow: 0 6px 18px rgba(15,23,42,0.08);
+      --accent: #2b6cb0;
+      --text:#1f2937;
+      --muted:#556077;
+      --maxw:1100px;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      transition: background .25s ease, color .25s ease;
+      padding-bottom:40px;
+    }
+    body.dark{
+      --bg:#0f1724;
+      --card-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --accent:#60a5fa;
+      --text:#e6eef8;
+      --muted:#9fb5d6;
+    }
+
+    /* --- Header --- */
+    header{
+      max-width:var(--maxw);
+      margin:18px auto;
+      padding:18px 20px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .brand h1{
+      margin:0;
+      font-size:1.25rem;
+      letter-spacing: -0.2px;
+    }
+    nav.toplinks a{
+      margin-left:12px;
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+    }
+    nav.toplinks a.active{ color:var(--accent); text-decoration:underline; }
+
+    .theme-toggle{
+      padding:8px 12px;
+      border-radius:10px;
+      border:none;
+      background:#fff;
+      color:var(--accent);
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .theme-toggle{
+      background: rgba(255,255,255,0.04);
+      color: var(--accent);
+    }
+
+    /* --- Main Container --- */
+    main.container{
+      max-width:var(--maxw);
+      margin: 12px auto;
+      padding: 0 20px;
+    }
+
+    /* --- Intro --- */
+    .intro{
+      background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));
+      border-radius:14px;
+      padding:18px;
+      box-shadow: var(--card-shadow);
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    body.dark .intro{ background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03)); }
+
+    .intro .left { flex:1; }
+    .intro h2{ margin:0 0 6px 0; font-size:1.25rem; }
+    .intro p{ margin:0; color:var(--muted); }
+
+    /* --- Card styling (with specific topic color) --- */
+    .topic-card{
+      border-radius:12px;
+      padding:18px;
+      margin: 14px 0;
+      box-shadow: var(--card-shadow);
+      transition: transform .18s ease, box-shadow .18s ease;
+      text-decoration:none;
+    }
+    .topic-card:hover{ transform: translateY(-6px); box-shadow: 0 16px 30px rgba(2,6,23,0.08); }
+
+    .topic-card h3, .topic-card h4 { margin:0 0 10px 0; font-size:1.1rem; }
+    .topic-card h4 { font-size: 1rem; margin-top: 15px; }
+    .topic-card p, .topic-card ul, .topic-card table, .topic-card code{ margin:0 0 8px 0; font-size:0.95rem; line-height:1.6; color: rgba(0,0,0,0.7); }
+    .topic-card ul { padding-left: 20px; }
+    .topic-card li { margin-bottom: 4px; }
+    .topic-card strong { color: rgba(0,0,0,0.85); }
+
+
+    /* --- Specific color for Urban --- */
+    .urban-topic {
+        background: linear-gradient(135deg,#fdd7a3,#fcc266); /* Light mode */
+        color:#111;
+    }
+    body.dark .urban-topic {
+        background: linear-gradient(135deg,#7b5b2c,#b3833d); /* Dark mode */
+        color:var(--text); /* Use --text for dark mode content */
+    }
+    /* Ensure text within dark mode cards is readable */
+    body.dark .topic-card p, body.dark .topic-card ul, body.dark .topic-card strong, body.dark .topic-card table, body.dark .topic-card code {
+        color: var(--text);
+    }
+    .icon { font-size: 1.3rem; margin-right: 8px; vertical-align: middle; }
+
+    /* Exam tip style */
+    .exam-tip {
+      background: rgba(0,0,0,0.05);
+      border-left: 4px solid var(--accent);
+      padding: 10px 15px;
+      margin-top: 15px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: var(--muted);
+    }
+    body.dark .exam-tip {
+      background: rgba(255,255,255,0.05);
+      border-left-color: var(--accent);
+      color: var(--muted);
+    }
+
+    /* Code styling within topic cards */
+    .topic-card code {
+        background: rgba(0,0,0,0.05);
+        padding: 2px 4px;
+        border-radius: 4px;
+        font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+    }
+    body.dark .topic-card code {
+        background: rgba(255,255,255,0.05);
+    }
+
+
+    /* --- Progress Check --- */
+    .progress{
+      margin-top:28px;
+      padding:18px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.9));
+      box-shadow: var(--card-shadow);
+    }
+    body.dark .progress{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04)); }
+
+    .progress label{ display:block; margin-top:10px; font-weight:700; }
+    .progress input[type="text"], .progress textarea{ width:100%; padding:8px; border-radius:8px; border:1px solid rgba(0,0,0,0.12); margin-top:6px; }
+    body.dark .progress input[type="text"], body.dark .progress textarea{ border-color: rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); color:var(--text); }
+
+    .progress button{
+      margin-top:12px;
+      padding:10px 14px;
+      border-radius:9px;
+      border:none;
+      background:var(--accent);
+      color:white;
+      cursor:pointer;
+      font-weight:800;
+    }
+    .progress button:hover { opacity: 0.9; }
+    .feedback{ margin-top:10px; font-weight:700; white-space: pre-wrap; }
+
+
+    /* --- Footer --- */
+    footer{
+      max-width:var(--maxw);
+      margin:28px auto 60px;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* small screen tweaks */
+    @media (max-width:520px){
+      .intro{ flex-direction:column; text-align:center; gap:8px;}
+      .theme-toggle { position:static; margin-top:6px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div style="font-size:22px">🌍</div>
+      <div>
+        <h1>IGCSE Geography</h1>
+        <div style="font-size:0.85rem; color:var(--muted)">Clear topic guides • exam tips • progress checks</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <nav class="toplinks">
+        <a href="geo.html">Back to Topics</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="left">
+        <h2 id="intro-title">Urban Issues — Detailed Topic</h2>
+        <p>Explore the causes and consequences of urbanization, and strategies for creating sustainable cities.</p>
+      </div>
+      <div style="text-align:right; min-width:140px;">
+        <div style="font-weight:800; color:var(--muted)">Topic</div>
+        <div style="font-weight:700; font-size:0.95rem;">Urban Issues</div>
+      </div>
+    </section>
+
+    <div class="topic-card urban-topic">
+      <h3><span class="icon">📈</span>1. Urbanization: Growth of Cities</h3>
+      <p><strong>Urbanization</strong> is the increasing proportion of a country's population living in urban areas (towns and cities) rather than in rural areas.</p>
+      <ul>
+        <li><strong>Causes of Urbanization:</strong>
+          <ul>
+            <li><strong>Rural-to-Urban Migration:</strong> People move from rural areas to cities for better opportunities.
+              <ul>
+                <li><strong>Push factors (from rural):</strong> Poverty, lack of jobs, poor services (healthcare, education), natural disasters (drought, floods), conflict.</li>
+                <li><strong>Pull factors (to urban):</strong> Perceived better job prospects, higher wages, better access to services, entertainment, perceived higher quality of life.</li>
+              </ul>
+            </li>
+            <li><strong>Natural Increase:</strong> Birth rates in cities often remain high, while death rates fall due to better healthcare, leading to population growth.</li>
+            <li><strong>Industrialization:</strong> Growth of factories and industries in cities creates jobs, attracting migrants.</li>
+            <li><strong>Globalization:</strong> Cities become global hubs for trade, finance, and services, attracting investment and people.</li>
+          </ul>
+        </li>
+        <li><strong>Patterns of Urbanization:</strong>
+          <ul>
+            <li>More rapid urbanization is occurring in Low-Income Countries (LICs) and Newly Industrialized Countries (NICs) due to rapid economic development and rural-urban migration.</li>
+            <li>High-Income Countries (HICs) generally have high levels of urbanization already, with slower growth or even counter-urbanization (people moving out of cities).</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="exam-tip">Distinguish clearly between push and pull factors. For cause-and-effect questions, ensure you explain the link (e.g., 'industrialization creates jobs, which acts as a pull factor for rural migrants').</div>
+    </div>
+
+    <div class="topic-card urban-topic">
+      <h3><span class="icon">🚧</span>2. Urban Challenges</h3>
+      <p>Rapid and unplanned urbanization can lead to significant social, economic, and environmental problems.</p>
+      <h4>A. Social Challenges:</h4>
+      <ul>
+        <li><strong>Housing Shortages & Slums:</strong> Inadequate affordable housing leads to the growth of informal settlements (slums/shanty towns) with poor construction, overcrowding, and lack of security of tenure (e.g., <strong>Dharavi, Mumbai</strong>).</li>
+        <li><strong>Health Problems:</strong> Overcrowding, poor sanitation, lack of clean water, and inadequate waste disposal contribute to the spread of diseases (e.g., cholera, typhoid).</li>
+        <li><strong>Access to Education:</strong> Overcrowded schools, lack of resources, and children needing to work can limit access to quality education.</li>
+        <li><strong>Crime Rates:</strong> High unemployment and poverty can sometimes contribute to increased crime.</li>
+      </ul>
+      <h4>B. Economic Challenges:</h4>
+      <ul>
+        <li><strong>Unemployment & Informal Sector:</strong> Not enough formal jobs for all migrants, leading to high unemployment or reliance on the informal sector (unregulated, low-wage jobs with no benefits).</li>
+        <li><strong>Traffic Congestion:</strong> Increased car ownership and inadequate infrastructure lead to severe traffic jams, wasting time, increasing fuel consumption, and reducing productivity.</li>
+        <li><strong>Strain on Services:</strong> Rapid population growth overwhelms public services like transport, healthcare, and utilities.</li>
+      </ul>
+      <h4>C. Environmental Challenges:</h4>
+      <ul>
+        <li><strong>Air Pollution:</strong> Vehicle emissions, industrial factories, and burning of waste release pollutants into the air, causing respiratory problems.</li>
+        <li><strong>Water Pollution:</strong> Untreated sewage and industrial waste discharged into rivers and water bodies contaminate water supplies.</li>
+        <li><strong>Waste Management:</strong> Cities produce vast amounts of waste; inadequate collection and disposal lead to overflowing landfills, illegal dumping, and health hazards.</li>
+        <li><strong>Urban Sprawl:</strong> Uncontrolled outward growth of cities consumes valuable agricultural land, destroys natural habitats, and increases commuting distances.</li>
+        <li><strong>Noise Pollution:</strong> Constant traffic, construction, and urban activity.</li>
+      </ul>
+      <div class="exam-tip">When discussing challenges, always explain *why* it is a problem and, if possible, give a named example. For instance, 'housing shortages lead to the growth of slums like Dharavi in Mumbai, which lack basic sanitation and pose health risks.'</div>
+    </div>
+
+    <div class="topic-card urban-topic">
+      <h3><span class="icon">🌱</span>3. Sustainable Cities</h3>
+      <p>A <strong>sustainable city</strong> is a city that meets the needs of the present generation without compromising the ability of future generations to meet their own needs. It aims for environmental protection, social equity, and economic viability.</p>
+      <h4>Strategies for Sustainable Urban Living:</h4>
+      <ul>
+        <li><strong>Sustainable Transport:</strong>
+          <ul>
+            <li>Investment in efficient, affordable <strong>public transport</strong> (buses, trains, trams).</li>
+            <li>Creation of dedicated <strong>cycle lanes</strong> and pedestrian-friendly areas.</li>
+            <li>Use of <strong>electric or hybrid vehicles</strong> for public fleets.</li>
+            <li>Implementation of <strong>congestion charges</strong> (e.g., London) or car-sharing schemes to reduce private car use.</li>
+          </ul>
+        </li>
+        <li><strong>Sustainable Housing:</strong>
+          <ul>
+            <li>Developing <strong>affordable housing</strong> schemes.</li>
+            <li><strong>Slum upgrading projects:</strong> Providing basic services (water, sanitation, electricity) and improving infrastructure in existing informal settlements.</li>
+            <li>Constructing <strong>energy-efficient buildings</strong> using renewable materials and incorporating features like green roofs.</li>
+          </ul>
+        </li>
+        <li><strong>Energy & Water Management:</strong>
+          <ul>
+            <li>Promoting <strong>renewable energy sources</strong> (solar panels, wind turbines) within the city.</li>
+            <li>Implementing <strong>water conservation</strong> measures (e.g., smart meters, low-flush toilets).</li>
+            <li><strong>Water recycling and rainwater harvesting</strong> for non-potable uses.</li>
+          </ul>
+        </li>
+        <li><strong>Waste Management:</strong>
+          <ul>
+            <li>Comprehensive <strong>recycling programs</strong> and composting initiatives.</li>
+            <li>Reducing waste generation through public education.</li>
+            <li>Converting waste to energy (incineration with energy recovery).</li>
+          </ul>
+        </li>
+        <li><strong>Green Spaces & Planning:</strong>
+          <ul>
+            <li>Protecting and creating <strong>parks, urban forests, and community gardens</strong> to improve air quality, reduce urban heat island effect, and provide recreational space.</li>
+            <li><strong>Brownfield site development:</strong> Reusing derelict urban land rather than developing greenfield sites.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="topic-card urban-topic">
+      <h3><span class="icon">🇧🇷</span>Case Study: Curitiba, Brazil</h3>
+      <p>Curitiba is often cited as a model for sustainable urban planning, implemented since the 1970s.</p>
+      <ul>
+        <li><strong>Integrated Bus Rapid Transit (BRT) System:</strong>
+          <ul>
+            <li>Dedicated bus lanes, unique tube-shaped stations for fast boarding, and articulated buses.</li>
+            <li>Highly efficient, affordable, and widely used, reducing traffic congestion and air pollution.</li>
+            <li>Result: 75% of commutersuse the system, saving 25% of fuel consumption compared to other Brazilian cities.</li>
+          </ul>
+        </li>
+        <li><strong>Waste Management:</strong>
+          <ul>
+            <li>"Garbage that is not garbage" program: Residents separate organic and inorganic waste, receiving bus tokens or food in exchange for recyclables.</li>
+            <li>Result: High recycling rates (around 70%), reduced landfill waste, and a cleaner city.</li>
+          </ul>
+        </li>
+        <li><strong>Green Spaces:</strong>
+          <ul>
+            <li>Transformed flood-prone areas into parks and lakes, which serve as natural flood control and recreational spaces.</li>
+            <li>More than 50 m² of green space per inhabitant.</li>
+            <li>Result: Improved environmental quality and quality of life for residents.</li>
+          </ul>
+        </li>
+        <li><strong>Social Housing:</strong>
+          <ul>
+            <li>Programs to relocate favela residents into affordable, serviced housing, often close to employment opportunities.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="exam-tip">When asked for a case study, focus on specific strategies and their *positive outcomes* or *impacts*. Quantifiable data (like the 75% commuter use for Curitiba's BRT) makes your answer stronger.</div>
+    </div>
+
+    <section class="progress" aria-labelledby="progress-title">
+      <h3 id="progress-title">Progress Check: Urban Issues</h3>
+      <p>Test your understanding. Answer the questions below and then click "Get Feedback".</p>
+
+      <form id="progressForm">
+        <label for="q1">1. Explain two push factors and two pull factors that contribute to rural-to-urban migration.</label>
+        <textarea id="q1" name="q1" rows="4" placeholder="Your answer..."></textarea>
+
+        <label for="q2">2. Describe two social and two environmental challenges faced by rapidly urbanizing cities.</label>
+        <textarea id="q2" name="q2" rows="4" placeholder="Your answer..."></textarea>
+
+        <label for="q3">3. With reference to a named example, explain how one strategy has helped a city become more sustainable.</label>
+        <textarea id="q3" name="q3" rows="4" placeholder="Your answer..."></textarea>
+
+        <button type="submit">Get Feedback</button>
+      </form>
+      <div class="feedback" id="feedback"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 IGCSE Geography. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Theme Toggle Functionality
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    // Check for saved theme preference or set default
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      body.classList.add('dark');
+      themeToggle.textContent = '☀️';
+    } else {
+      themeToggle.textContent = '🌙';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark');
+      if (body.classList.contains('dark')) {
+        localStorage.setItem('theme', 'dark');
+        themeToggle.textContent = '☀️';
+      } else {
+        localStorage.setItem('theme', 'light');
+        themeToggle.textContent = '🌙';
+      }
+    });
+
+    // Progress Check Feedback
+    const progressForm = document.getElementById('progressForm');
+    const feedbackDiv = document.getElementById('feedback');
+
+    progressForm.addEventListener('submit', (event) => {
+      event.preventDefault(); // Prevent default form submission
+
+      const q1 = document.getElementById('q1').value.trim();
+      const q2 = document.getElementById('q2').value.trim();
+      const q3 = document.getElementById('q3').value.trim();
+
+      let feedback = "<h4>Feedback:</h4>";
+      let score = 0;
+      let totalQuestions = 3;
+
+      // Question 1 Feedback
+      if (q1.length > 50 && (q1.toLowerCase().includes('poverty') || q1.toLowerCase().includes('lack of jobs')) && (q1.toLowerCase().includes('better jobs') || q1.toLowerCase().includes('services'))) {
+        feedback += "<p><strong>Q1: Good!</strong> You've identified valid push and pull factors. Make sure to explain them clearly.</p>";
+        score++;
+      } else if (q1.length > 10) {
+        feedback += "<p><strong>Q1: Review.</strong> Ensure you clearly separate two distinct push factors (e.g., poverty, conflict) and two distinct pull factors (e.g., jobs, education).</p>";
+      } else {
+        feedback += "<p><strong>Q1: Incomplete.</strong> Please provide an answer for push and pull factors.</p>";
+      }
+
+      // Question 2 Feedback
+      if (q2.length > 50 && (q2.toLowerCase().includes('slums') || q2.toLowerCase().includes('health')) && (q2.toLowerCase().includes('pollution') || q2.toLowerCase().includes('waste'))) {
+        feedback += "<p><strong>Q2: Excellent!</strong> You've covered key social and environmental challenges. Consider adding specific examples if possible.</p>";
+        score++;
+      } else if (q2.length > 10) {
+        feedback += "<p><strong>Q2: Review.</strong> Make sure to address *both* social and environmental challenges, providing at least two of each.</p>";
+      } else {
+        feedback += "<p><strong>Q2: Incomplete.</strong> Please describe urban social and environmental challenges.</p>";
+      }
+
+      // Question 3 Feedback
+      if (q3.length > 50 && q3.toLowerCase().includes('curitiba') && (q3.toLowerCase().includes('brt') || q3.toLowerCase().includes('waste management'))) {
+        feedback += "<p><strong>Q3: Great example!</strong> You've used Curitiba effectively. Remember to explain *how* the strategy made the city more sustainable.</p>";
+        score++;
+      } else if (q3.length > 10 && q3.toLowerCase().includes('city')) {
+        feedback += "<p><strong>Q3: Good start.</strong> Ensure you name a specific city and clearly link a strategy to its positive impact on sustainability.</p>";
+      } else {
+        feedback += "<p><strong>Q3: Incomplete.</strong> Please provide a named city and a sustainable strategy.</p>";
+      }
+
+      feedback += `<p><strong>Overall Score: ${score} out of ${totalQuestions}.</strong> Keep studying!</p>`;
+      feedbackDiv.innerHTML = feedback;
+    });
+  </script>
+</body>
+</html>
+```
+
+! 
